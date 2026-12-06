@@ -149,9 +149,21 @@ function StoryPanel({
   /** Bumped to play the current story again from the start. */
   const [replay, setReplay] = useState(0)
   const press = useRef<{ x: number; y: number; timer: number } | null>(null)
-  const running = !paused && !held && !hidden
+  /** The picture that finished loading; a story's time starts once its picture is in. */
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null)
+  const imageSrc = content.image?.src ?? null
+  const ready = imageSrc === null || loadedSrc === imageSrc
+  const running = ready && !paused && !held && !hidden
+  const nextImageSrc = useMemo(() => {
+    const next = stories[index + 1]
+    return next ? storyContent(next.html).image?.src : undefined
+  }, [stories, index])
 
   useEffect(() => onSeen(story.id), [onSeen, story.id])
+  // Fetch the next story's picture while this one plays, so it is in when its turn comes.
+  useEffect(() => {
+    if (nextImageSrc) new Image().src = nextImageSrc
+  }, [nextImageSrc])
   useEffect(() => {
     const sync = () => setHidden(document.visibilityState === 'hidden')
     document.addEventListener('visibilitychange', sync)
@@ -290,13 +302,27 @@ function StoryPanel({
                   aria-hidden="true"
                   src={content.image.src}
                   alt=""
-                  className="absolute inset-0 size-full scale-125 object-cover opacity-50 blur-2xl"
+                  className={cn(
+                    'absolute inset-0 size-full scale-125 object-cover blur-2xl transition-opacity duration-300',
+                    ready ? 'opacity-50' : 'opacity-0'
+                  )}
                 />
                 <img
+                  // A picture already in the cache may finish before React listens for `load`.
+                  ref={(img) => {
+                    if (img?.complete) setLoadedSrc(img.src)
+                  }}
                   src={content.image.src}
                   alt={content.image.alt}
                   draggable={false}
-                  className="absolute inset-0 size-full object-contain"
+                  aria-busy={!ready}
+                  // A picture that fails to load must not hold the story forever.
+                  onLoad={(event) => setLoadedSrc(event.currentTarget.src)}
+                  onError={(event) => setLoadedSrc(event.currentTarget.src)}
+                  className={cn(
+                    'absolute inset-0 size-full object-contain transition-opacity duration-300',
+                    ready ? 'opacity-100' : 'opacity-0'
+                  )}
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-substrate/70 px-5 py-4 backdrop-blur-md">
                   <p className="font-medium text-pretty text-substrate-hi">{story.text}</p>
