@@ -27,3 +27,21 @@ An issue labelled both `note` and `story` is both. The rules live in `apps/home/
 - **Expiry.** The site hides a moment as soon as its time is up. `.github/workflows/moments.yml` runs `apps/home/scripts/expire-moments.ts` every hour with the workflow's token and closes the issues whose moments have all expired. Run it by hand from the Actions tab (`workflow_dispatch`), or locally with `GITHUB_TOKEN=… pnpm --filter @stv/home expire:moments`.
 
 The labels `note`, `story` and the `ttl:*` labels you use must exist on the repository.
+
+## Stories from Telegram
+
+A bot copies the owner's posts in their Telegram channel (`@stv_diary`) into stories, asking first or offering an undo. It is a Worker of its own, `stv-stories-bot` (`apps/home/worker/index.ts`, configured in `apps/home/wrangler.jsonc`), which Telegram calls for every new or edited post ([ADR 007](../decisions/007-telegram-stories-bot.md)). The rules live in `apps/home/backend/src/domain/channel-post/` and `application/sync-channel-post.ts`.
+
+- **Review in a private chat.** The bot talks to the owner (`TELEGRAM_OWNER_ID`) in their private chat with it; every post it handles arrives there as a copy of the post with buttons under it. `STORY_SYNC_MODE` in `wrangler.jsonc` picks how:
+  - `approve` (default): the post waits (in the `PENDING_POSTS` KV namespace, for up to seven days) under **Sync to stories** and **Skip**. Sync makes it a story, using its latest edit; the buttons then become **View story** and **Undo**.
+  - `optimistic`: the post becomes a story at once, and the copy comes with **View story** and **Undo**. If the message cannot be sent (the owner never started the bot, or blocked it), the story stands and the log says why.
+  - **Undo** closes the story's issue as *not planned*, so it leaves the site, and offers **Restore**, which reopens it. A story keeps its original 24 hours either way.
+  - Only the owner's presses count. `/start` answers the owner with the channel and mode, and anyone else with their own Telegram id (how the owner finds theirs).
+- **What becomes a story.** Text posts and photo posts in the channel `TELEGRAM_CHANNEL` names. Reposts (anything forwarded, which carries `forward_origin`) are left out, as are videos, polls, files and other posts without text or a photo, and posts in any other channel the bot is added to.
+- **The issue.** The bot opens a `story` issue with the owner's token, so it is a moment like any other and lives 24 hours. The post's first line is the caption (the issue title; cut to GitHub's 256 characters, with the whole text kept in the body). The lines after it are the body, with bold, italic, underline, strikethrough, code, quotes and links kept, written as one line of HTML so Markdown characters in the post stay as typed. A photo without a caption is captioned with the channel's name. The body ends with a hidden comment naming the post (`<!-- stories-bot:telegram-message:<chat>/<message> … -->`).
+- **Albums.** An album makes one story, from its first post, and is asked about once.
+- **Edits.** Editing a post rewrites its story while the story is open, or the held post while it waits. An edit to a post whose story has expired or was undone, or that was skipped, changes nothing. Deleting a post does not reach the bot (Telegram does not tell bots); close the issue by hand.
+- **Photos.** The issue links to the photo at the Worker, `/photos/<file id>/<signature>`; the Worker signs the link with the bot's token, fetches the file from Telegram on request and keeps it in the data center's cache. GitHub's image proxy caches it too.
+- **Delivery.** Telegram retries an update until the Worker answers 2xx. The Worker answers 502 when GitHub fails, and the bot looks for an open story with the post's key before opening one, so a redelivered post makes no second story. Button presses are always answered and never redelivered; a failed one shows *Try again*. Each update is logged as one JSON line (`story.sync` with `result` and `reason`, `owner.button` with the action).
+
+[Setting up the bot](../operations/deployment.md#stories-bot)

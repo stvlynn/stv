@@ -1,8 +1,8 @@
 # Testing
 
-`pnpm check` runs Astro diagnostics, validates content schemas, typechecks the blog's Worker, runs the blog's Vitest unit tests (`apps/blog/src/**/*.test.ts`, such as the inline-comment format) and runs homepage typechecking, ESLint and Vitest. CI also checks homepage formatting, builds the static site and runs `pnpm test:build`.
+`pnpm check` runs Astro diagnostics, validates content schemas, typechecks the blog's Worker, runs the blog's Vitest unit tests (`apps/blog/src/**/*.test.ts`, such as the inline-comment format) and runs homepage typechecking (frontend and the stories bot Worker), ESLint and Vitest. CI also checks homepage formatting, builds the static site and runs `pnpm test:build`.
 
-The build tests read the generated files to verify homepage languages and links, canonical and alternate metadata, comments, search, OG images, RSS GUIDs, the sitemap and unchanged attachment bytes. They use the checked-in photo snapshot. Homepage unit tests cover the photo adapter with stubbed fetch, locale configuration, post link and date formatting, and motion text utilities.
+The build tests read the generated files to verify homepage languages and links, canonical and alternate metadata, comments, search, OG images, RSS GUIDs, the sitemap and unchanged attachment bytes. They use the checked-in photo snapshot. Homepage unit tests cover the photo adapter with stubbed fetch, the stories bot (Telegram update parsing, repost and channel filtering, story drafts, issue bodies, signed photo links, the webhook's answers), locale configuration, post link and date formatting, and motion text utilities.
 
 UI changes need a desktop and mobile browser check in light and dark themes. Verify redirects and any configured integrations at the actual Cloudflare hostname during [cutover](../operations/site-migration.md).
 

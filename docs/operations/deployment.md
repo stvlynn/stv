@@ -22,3 +22,30 @@ pnpm resolves the shared workspace and root lockfile from `apps/blog`. The homep
 Manual deployment from an authenticated checkout is `pnpm build && pnpm test:build && pnpm deploy`. The deploy command uploads the existing output. Use `pnpm preview` to test the asset routing and headers with Wrangler first.
 
 For the initial transition, see [migrating to stv.pm](site-migration.md). For routine rollbacks after migration, select a previous **unified** deployment in the Cloudflare dashboard. [Workers Builds configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [Worker rollbacks](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
+
+## Stories bot
+
+The Telegram stories bot is a separate Worker, `stv-stories-bot`, deployed from `apps/home` with Wrangler ([how it works](../project/home.md#stories-from-telegram)). It is not part of the site's Workers Builds.
+
+1. Create a bot with [@BotFather](https://t.me/BotFather) and add it to the channel as an administrator (it needs no rights beyond reading posts).
+2. Create a fine-grained GitHub token **as `stvlynn`** for the repository `stvlynn/stv` with *Issues: read and write*. Only issues the owner opens are moments, so a GitHub App or another account's token does not work.
+3. Check `TELEGRAM_CHANNEL` (`@stv_diary`) and `STORY_SYNC_MODE` (`approve` or `optimistic`) in `apps/home/wrangler.jsonc`.
+4. From `apps/home`, store the secrets and deploy. The first deploy creates the `PENDING_POSTS` KV namespace; keep the id Wrangler writes into `wrangler.jsonc`.
+
+   ```sh
+   pnpm exec wrangler secret put TELEGRAM_BOT_TOKEN
+   pnpm exec wrangler secret put TELEGRAM_WEBHOOK_SECRET   # any long random string
+   pnpm exec wrangler secret put TELEGRAM_OWNER_ID         # 0 until step 6
+   pnpm exec wrangler secret put GITHUB_TOKEN
+   pnpm bot:deploy
+   ```
+
+5. Point Telegram at the Worker. The script asks for channel posts, their edits, button presses and private messages, one at a time; run it again whenever that list changes:
+
+   ```sh
+   TELEGRAM_BOT_TOKEN=… TELEGRAM_WEBHOOK_SECRET=… pnpm bot:webhook https://stv-stories-bot.<account>.workers.dev
+   ```
+
+6. Open a private chat with the bot and send `/start`. While `TELEGRAM_OWNER_ID` is `0` it answers with your Telegram id; store that as `TELEGRAM_OWNER_ID`, and `/start` then answers with the channel and mode. The bot can only write to you after you have started it.
+
+Check delivery with `getWebhookInfo` (`https://api.telegram.org/bot<token>/getWebhookInfo`) and the Worker's logs. Rotating the bot token breaks the photo links of stories already posted.

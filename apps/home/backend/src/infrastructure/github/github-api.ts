@@ -8,3 +8,8 @@ export function githubHeaders(token?: string): Record<string, string> {
     ...(token ? { Authorization: `Bearer ${token}` } : {})
   }
 }
+
+/** An issue's page on github.com. */
+export function issueUrl(repository: string, id: number): string {
+  return `https://github.com/${repository}/issues/${id}`
+}

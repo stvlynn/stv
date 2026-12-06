@@ -29,14 +29,17 @@ export async function getJson(
   }
 }
 
-/** Send a JSON body with `method`, turning transport and status failures into `UpstreamError`. */
+/**
+ * Send a JSON body with `method` and return the JSON answer (null for an
+ * empty one), turning transport and status failures into `UpstreamError`.
+ */
 export async function sendJson(
   source: string,
   method: 'PATCH' | 'POST',
   url: string,
   body: unknown,
   headers: Record<string, string> = {}
-): Promise<void> {
+): Promise<unknown> {
   let response: Response
   try {
     response = await fetch(url, {
@@ -53,6 +56,14 @@ export async function sendJson(
       source,
       `${method} ${url} answered ${response.status} ${response.statusText}`
     )
+  }
+
+  const text = await response.text()
+  if (text.length === 0) return null
+  try {
+    return JSON.parse(text)
+  } catch (cause) {
+    throw new UpstreamError(source, `${method} ${url} did not return JSON`, { cause })
   }
 }
 

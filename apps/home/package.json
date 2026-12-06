@@ -2,17 +2,20 @@
   "name": "@stv/home",
   "version": "0.1.0",
   "private": true,
-  "description": "React components and build-time photo data for the stv.pm homepage.",
+  "description": "React components, build-time photo data and the Telegram stories bot for the stv.pm homepage.",
   "type": "module",
   "scripts": {
-    "typecheck": "tsc -p frontend --noEmit",
-    "lint": "eslint --max-warnings 0 frontend backend scripts",
+    "typecheck": "tsc -p frontend --noEmit && tsc -p worker",
+    "lint": "eslint --max-warnings 0 frontend backend scripts worker",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
     "check": "pnpm typecheck && pnpm lint && pnpm test",
     "refresh:photos": "node scripts/refresh-photos.ts",
-    "expire:moments": "node scripts/expire-moments.ts"
+    "expire:moments": "node scripts/expire-moments.ts",
+    "bot:dev": "wrangler dev",
+    "bot:deploy": "wrangler deploy",
+    "bot:webhook": "node scripts/set-telegram-webhook.ts"
   },
   "engines": {
     "node": ">=22.23.4"
@@ -38,7 +41,9 @@
     "typescript": "5.9.3",
     "vitest": "4.1.11",
     "astro": "7.4.13",
-    "typescript-eslint": "^8.59.0"
+    "typescript-eslint": "^8.59.0",
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "wrangler": "^4.149.0"
   },
   "exports": {
     ".": "./frontend/src/app/index.tsx",
