@@ -28,6 +28,16 @@ An issue labelled both `note` and `story` is both. The rules live in `apps/home/
 
 The labels `note`, `story` and the `ttl:*` labels you use must exist on the repository.
 
+## Playlist
+
+A raised music player sits directly under the intro bio (`features/play-music`), configured through GitHub issues labelled `music` on `stvlynn/stv`. Opening an issue adds a song immediately without a deploy; closing the issue removes it.
+
+- **Configuration.** Open an issue as `stvlynn` with the `music` label and paste a YouTube Music (or YouTube) link in the body. The issue title is for your own reference. Multiple open `music` issues form a playlist ordered by creation time, newest first (duplicate video ids keep the newest). Unlike moments, `music` issues never expire. The rules live in `apps/home/backend/src/domain/playlist/playlist.ts`.
+- **Resolution.** The browser shares the single GitHub open-issues request with moments (`shared/api/owner-issues.ts`), then resolves each video id through the site Worker's `GET /api/music/<videoId>` endpoint (cached a week at the edge), which uses `@stv/music/lookup` to fetch title, artist, duration, cover art and synced lyrics with translations.
+- **Playback.** Mirrors the blog's player (`@stv/music/youtube-embed`, Sunbeam raised panel, synced lyrics that open on play, floating capsule dock when scrolled out of view). When multiple songs are configured, the card shows previous/next controls, auto-advances to the next track when a song finishes, and includes an expandable playlist drawer.
+
+The `music` label must exist on the repository.
+
 ## Stories from Telegram
 
 A bot copies the owner's posts in their Telegram channel (`@stv_diary`) into stories, asking first or offering an undo. It is a Worker of its own, `stv-stories-bot` (`apps/home/worker/index.ts`, configured in `apps/home/wrangler.jsonc`), which Telegram calls for every new or edited post ([ADR 007](../decisions/007-telegram-stories-bot.md)). The rules live in `apps/home/backend/src/domain/channel-post/` and `application/sync-channel-post.ts`.

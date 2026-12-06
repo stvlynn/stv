@@ -16,10 +16,12 @@ export function parseLrc(source: string): LyricLine[] {
   const lines: LyricLine[] = [];
   for (const raw of source.split(/\r?\n/)) {
     const stamps = [...raw.matchAll(STAMP)];
-    if (!stamps.length || stamps[0].index !== 0) continue;
+    const firstStamp = stamps[0];
+    if (!firstStamp || firstStamp.index !== 0) continue;
     const last = stamps.at(-1)!;
     const text = raw.slice(last.index + last[0].length).trim();
     for (const [, minutes, seconds] of stamps) {
+      if (minutes === undefined || seconds === undefined) continue;
       const time = Number(minutes) * 60 + Number(seconds.replace(':', '.')) - offset;
       lines.push({ time: Math.max(0, round(time)), text });
     }
@@ -60,7 +62,7 @@ const wordsOf = (text: string) => text.toLowerCase().normalize('NFKC').replace(/
 
 /** One gap at most between lyrics, none at the end. */
 function trimGaps(lines: LyricLine[]): LyricLine[] {
-  const out = lines.filter((line, index) => line.text || (index > 0 && lines[index - 1].text));
+  const out = lines.filter((line, index) => line.text || (index > 0 && lines[index - 1]?.text));
   while (out.length && !out.at(-1)!.text) out.pop();
   return out;
 }

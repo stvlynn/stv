@@ -8,7 +8,7 @@
     "build": "pnpm --filter @stv/blog build",
     "deploy": "pnpm --filter @stv/blog deploy:worker",
     "preview": "pnpm --filter @stv/blog preview:worker",
-    "check": "pnpm --filter @stv/blog check && pnpm --filter @stv/home check",
+    "check": "pnpm --filter @stv/music check && pnpm --filter @stv/blog check && pnpm --filter @stv/home check",
     "test:build": "pnpm --filter @stv/blog test:build",
     "refresh:photos": "pnpm --filter @stv/home refresh:photos",
     "normalize": "pnpm --filter @stv/blog normalize"

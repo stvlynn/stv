@@ -1,4 +1,17 @@
-export { clock, hasTranslation, showsTranslation, type Artwork, type LyricLine, type Lyrics, type Track } from './model/track';
-export { parseLrc, withTranslations, withTranslationsByText } from './model/lrc';
-export { activeLine, lyricLanguage } from './model/timeline';
-export { youtubeMusicUrl, youtubeVideoId } from './model/video-id';
+// Songs and lyrics are shared with the homepage, so the model lives in `@stv/music`.
+export {
+  activeLine,
+  clock,
+  hasTranslation,
+  lyricLanguage,
+  parseLrc,
+  showsTranslation,
+  withTranslations,
+  withTranslationsByText,
+  youtubeMusicUrl,
+  youtubeVideoId,
+  type Artwork,
+  type LyricLine,
+  type Lyrics,
+  type Track,
+} from '@stv/music';

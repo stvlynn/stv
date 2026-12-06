@@ -10,11 +10,10 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createFetchJson, resolveSong, toTrack } from '@stv/music/lookup';
 import sharp from 'sharp';
-import { youtubeMusicUrl, youtubeVideoId, type Artwork, type Track } from '../../entities/track';
-import { fetchBytes, queued } from '../markdown/remote-fetch';
-import { findLyrics } from './lyrics-sources';
-import { fetchSong } from './youtube-music';
+import { youtubeVideoId, type Artwork, type Track } from '../../entities/track';
+import { fetchBytes, queued, REQUEST_TIMEOUT_MS, USER_AGENT } from '../markdown/remote-fetch';
 
 const APP = join(dirname(fileURLToPath(import.meta.url)), '../../..');
 const DATA_DIR = join(APP, 'embeds/music');
@@ -23,6 +22,7 @@ const ARTWORK_URL = '/embeds/music';
 /** Twice the largest size the player draws it at. */
 const ARTWORK_SIZE = 240;
 const IMAGE_LIMIT = 6_000_000;
+const fetchJson = createFetchJson({ timeoutMs: REQUEST_TIMEOUT_MS, limit: 2_000_000, userAgent: USER_AGENT });
 
 const jobs = new Map<string, Promise<Track>>();
 
@@ -40,11 +40,14 @@ export function loadTrack(link: string): Promise<Track> {
 async function load(id: string): Promise<Track> {
   const file = join(DATA_DIR, `${id}.json`);
   if (existsSync(file)) return JSON.parse(await readFile(file, 'utf8')) as Track;
-  const song = await fetchSong(id);
-  if (!song) throw new Error(`music: YouTube Music has no song ${id}, or could not be reached`);
-  const [artwork, lyrics] = await Promise.all([song.artworkUrl ? storeArtwork(id, song.artworkUrl) : null, findLyrics(song)]);
+  const resolved = await resolveSong(fetchJson, id);
+  if (!resolved) throw new Error(`music: YouTube Music has no song ${id}, or could not be reached`);
+  const { song, lyrics } = resolved;
+  // The largest cover, since the build cuts its own.
+  const cover = song.artworks.at(-1);
+  const artwork = cover ? await storeArtwork(id, cover.url) : null;
   if (!lyrics) console.warn(`music: no synced lyrics found for "${song.title}" by ${song.artist} (${id})`);
-  const track: Track = { id, url: youtubeMusicUrl(id), title: song.title, artist: song.artist, duration: song.duration, artwork, lyrics };
+  const track = toTrack(resolved, artwork);
   await mkdir(DATA_DIR, { recursive: true });
   await writeAtomic(file, Buffer.from(`${JSON.stringify(track, null, 2)}\n`));
   return track;

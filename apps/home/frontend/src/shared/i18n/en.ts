@@ -70,6 +70,20 @@ export const en = {
     close: 'Close stories',
     reply: 'Reply on GitHub'
   },
+  music: {
+    play: 'Play',
+    pause: 'Pause',
+    previous: 'Previous song',
+    next: 'Next song',
+    seek: 'Playback position',
+    lyrics: 'Lyrics',
+    playlist: 'Playlist',
+    showPlaylist: 'Show playlist',
+    hidePlaylist: 'Hide playlist',
+    listen: 'Listen on YouTube Music',
+    unavailable: 'This song can’t be played here',
+    backToPlayer: 'Back to the player'
+  },
   preferences: {
     open: 'Language and appearance',
     language: 'Language',

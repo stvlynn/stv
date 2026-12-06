@@ -1,13 +1,11 @@
-import { GitHubMomentRepository } from '@backend/infrastructure/github/github-moment-repository'
 import type { Moment } from '@/entities/moment'
-import { site } from '@/shared/config'
-
-const repository = new GitHubMomentRepository(site.moments)
+import { loadOwnerIssues } from '@/shared/api'
 
 /**
  * The owner's open moments, read by the reader's browser straight from
- * GitHub's public API: an issue posted shows up without a deploy.
+ * GitHub's public API (sharing the request with the homepage playlist).
  */
-export function listMoments(): Promise<Moment[]> {
-  return repository.listOpen()
+export async function listMoments(force = false): Promise<Moment[]> {
+  const { moments } = await loadOwnerIssues(force)
+  return moments
 }

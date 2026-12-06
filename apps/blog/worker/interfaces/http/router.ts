@@ -2,6 +2,7 @@ import type { Env } from '../../env';
 import { HIGHLIGHT_PARAM, isPostId, parseAnchor } from '../../domain/highlight';
 import { sharePage } from '../../application/share-page';
 import { getHighlights, HIGHLIGHTS_PATH, postHighlight } from './highlights';
+import { getTrack, MUSIC_ROUTE } from './music';
 import { getQuoteCard, QUOTE_CARD_ROUTE } from './quote-card';
 import { fail } from './respond';
 
@@ -21,6 +22,10 @@ export async function route(request: Request, env: Env, ctx: ExecutionContext): 
     return fail(405, 'METHOD_NOT_ALLOWED', 'Use GET or POST.');
   }
   if (url.pathname.startsWith('/blog/api/')) return fail(404, 'NOT_FOUND', 'No such endpoint.');
+
+  const song = url.pathname.match(MUSIC_ROUTE);
+  if (song && request.method === 'GET') return getTrack(request, ctx, song);
+  if (url.pathname.startsWith('/api/')) return fail(404, 'NOT_FOUND', 'No such endpoint.');
 
   const card = url.pathname.match(QUOTE_CARD_ROUTE);
   if (card && request.method === 'GET') return getQuoteCard(request, env, ctx, card);

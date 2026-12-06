@@ -1,6 +1,6 @@
 import { activeLine, clock, showsTranslation } from '@entities/track';
 import { prefersReducedMotion } from '@shared/lib';
-import { PlayerState, YouTubeEmbed } from './youtube-embed';
+import { PlayerState, YouTubeEmbed } from '@stv/music/youtube-embed';
 
 /** How close the player may come to the window before its iframe loads. */
 const PRELOAD_MARGIN = '400px';

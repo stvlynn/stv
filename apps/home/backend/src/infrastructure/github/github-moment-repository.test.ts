@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { UpstreamError } from '../../domain/shared/errors.ts'
-import { toMoments } from './github-moment-repository.ts'
+import { toMoments, toPlaylistEntry } from './github-moment-repository.ts'
 
 const issue = (overrides: Record<string, unknown> = {}) => ({
   number: 7,
@@ -48,5 +48,55 @@ describe('toMoments', () => {
 
   it('rejects a payload without labels', () => {
     expect(() => toMoments(issue({ labels: undefined }), 0, 'stvlynn')).toThrow(UpstreamError)
+  })
+})
+
+describe('toPlaylistEntry', () => {
+  it('maps a music-labelled issue with a YouTube Music link in body_html', () => {
+    const musicIssue = issue({
+      number: 12,
+      title: 'Hitchcock',
+      labels: [{ name: 'music' }],
+      body_html:
+        '<p><a href="https://music.youtube.com/watch?v=t7MBzMP4OzY&amp;si=xyz">link</a></p>',
+      html_url: 'https://github.com/stvlynn/stv/issues/12',
+      created_at: '2026-12-06T08:00:00Z'
+    })
+    expect(toPlaylistEntry(musicIssue, 0, 'stvlynn')).toEqual({
+      issueId: 12,
+      videoId: 't7MBzMP4OzY',
+      issueUrl: 'https://github.com/stvlynn/stv/issues/12',
+      createdAt: '2026-12-06T08:00:00Z'
+    })
+  })
+
+  it('ignores issues without the music label, without a valid link, PRs, or other authors', () => {
+    const musicLabels = [{ name: 'music' }]
+    expect(toPlaylistEntry(issue(), 0, 'stvlynn')).toBeNull()
+    expect(
+      toPlaylistEntry(issue({ labels: musicLabels, body_html: '<p>No link</p>' }), 0, 'stvlynn')
+    ).toBeNull()
+    expect(
+      toPlaylistEntry(
+        issue({
+          labels: musicLabels,
+          pull_request: {},
+          body_html: 'https://music.youtube.com/watch?v=t7MBzMP4OzY'
+        }),
+        0,
+        'stvlynn'
+      )
+    ).toBeNull()
+    expect(
+      toPlaylistEntry(
+        issue({
+          labels: musicLabels,
+          user: { login: 'other' },
+          body_html: 'https://music.youtube.com/watch?v=t7MBzMP4OzY'
+        }),
+        0,
+        'stvlynn'
+      )
+    ).toBeNull()
   })
 })

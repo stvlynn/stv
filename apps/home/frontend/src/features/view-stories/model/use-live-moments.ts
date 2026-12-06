@@ -16,8 +16,8 @@ export function useLiveMoments() {
   const loadedAt = useRef(0)
   const mounted = useRef(true)
 
-  const load = useCallback(() => {
-    listMoments().then(
+  const load = useCallback((force = false) => {
+    listMoments(force).then(
       (list) => {
         if (!mounted.current) return
         loadedAt.current = Date.now()
@@ -36,7 +36,7 @@ export function useLiveMoments() {
   }, [load])
 
   const refreshIfStale = useCallback(() => {
-    if (isStale(loadedAt.current, Date.now())) load()
+    if (isStale(loadedAt.current, Date.now())) load(true)
   }, [load])
 
   return { moments, refreshIfStale }

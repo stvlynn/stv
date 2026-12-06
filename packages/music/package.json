@@ -1,0 +1,21 @@
+{
+  "name": "@stv/music",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Songs and timed lyrics both sites play: the track model, the song and lyrics lookup, and the YouTube player protocol.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "pnpm typecheck && pnpm test"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./lookup": "./src/lookup/index.ts",
+    "./youtube-embed": "./src/youtube-embed.ts"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "4.1.11"
+  }
+}

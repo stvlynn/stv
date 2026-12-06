@@ -7,7 +7,8 @@ export function activeLine(lines: readonly Pick<LyricLine, 'time'>[], time: numb
   let found = -1;
   while (low <= high) {
     const middle = (low + high) >>> 1;
-    if (lines[middle].time <= time) {
+    const entry = lines[middle];
+    if (entry && entry.time <= time) {
       found = middle;
       low = middle + 1;
     } else {

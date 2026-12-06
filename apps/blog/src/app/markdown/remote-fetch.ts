@@ -1,7 +1,7 @@
 /** Build-time HTTP for the markdown pipeline: a few requests at a time, each with a deadline and a size cap. */
-const TIMEOUT_MS = 8_000;
+export const REQUEST_TIMEOUT_MS = 8_000;
 const CONCURRENCY = 6;
-const USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+export const USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 let active = 0;
 const waiting: Array<() => void> = [];
@@ -26,20 +26,13 @@ export interface Fetched {
   url: string;
 }
 
-/** What a request adds to a plain GET: a JSON body to POST, extra headers. */
-export interface RequestExtras {
-  json?: unknown;
-  headers?: Record<string, string>;
-}
-
 /** The body of a successful response, cut off at `limit` bytes; null for anything else. */
-export async function fetchBytes(url: string, accept: string, limit: number, extras: RequestExtras = {}): Promise<Fetched | null> {
+export async function fetchBytes(url: string, accept: string, limit: number): Promise<Fetched | null> {
   try {
     const response = await fetch(url, {
       redirect: 'follow',
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-      headers: { 'user-agent': USER_AGENT, accept, ...(extras.json === undefined ? {} : { 'content-type': 'application/json' }), ...extras.headers },
-      ...(extras.json === undefined ? {} : { method: 'POST', body: JSON.stringify(extras.json) }),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      headers: { 'user-agent': USER_AGENT, accept },
     });
     if (!response.ok) return null;
     const bytes = await readCapped(response, limit);

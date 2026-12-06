@@ -2,7 +2,7 @@
  * A YouTube player in an iframe, driven by the messages its embed page
  * exchanges with YouTube's IFrame API, so the page loads no script from
  * YouTube. The player is youtube-nocookie.com's, as the blog's video embeds
- * are. It reports its state and position several times a second; between
+ * are. One player can play several videos in turn (`load`). It reports its state and position several times a second; between
  * reports the position is counted forward on the page's clock, so lyrics can
  * follow it smoothly.
  */
@@ -96,6 +96,13 @@ export class YouTubeEmbed {
 
   pause() {
     this.command('pauseVideo');
+  }
+
+  /** Switches to another video, from its start; it plays at once unless `play` is false. */
+  load(videoId: string, play = true) {
+    this.reportedTime = 0;
+    this.reportedAt = performance.now();
+    this.command(play ? 'loadVideoById' : 'cueVideoById', [videoId, 0]);
   }
 
   seek(seconds: number) {

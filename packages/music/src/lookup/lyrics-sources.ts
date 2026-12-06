@@ -11,11 +11,12 @@
  * elsewhere (LRCLib's, for a music video), the translations are matched to
  * them by their words. Timing is taken as the source gives it, never made up.
  */
-import { lyricLanguage, parseLrc, withTranslations, withTranslationsByText, type LyricLine, type Lyrics } from '../../entities/track';
-import { fetchBytes } from '../markdown/remote-fetch';
+import { parseLrc, withTranslations, withTranslationsByText } from '../lrc';
+import { lyricLanguage } from '../timeline';
+import type { LyricLine, Lyrics } from '../track';
+import type { FetchJson } from './fetch-json';
 import type { Song } from './youtube-music';
 
-const JSON_LIMIT = 1_000_000;
 /** How far a candidate's length may be from the song's for its timing to be used, in seconds. */
 const LENGTH_TOLERANCE = 3;
 
@@ -24,8 +25,8 @@ interface Timed {
   lines: LyricLine[];
 }
 
-export async function findLyrics(song: Song): Promise<Lyrics | null> {
-  const [lrclib, netease] = await Promise.all([fromLrclib(song), fromNetease(song)]);
+export async function findLyrics(fetchJson: FetchJson, song: Song): Promise<Lyrics | null> {
+  const [lrclib, netease] = await Promise.all([fromLrclib(fetchJson, song), fromNetease(fetchJson, song)]);
   const translated = netease?.lines.some((line) => line.translation) ? netease : null;
   // NetEase's own timing carries its translations exactly; prefer it when it fits the song.
   const timed: Timed | null = (netease?.fits && translated ? netease : null) ?? lrclib ?? (netease?.fits ? netease : null);
@@ -45,7 +46,7 @@ const plain = (value: string) => value.toLowerCase().normalize('NFKC').replace(/
  */
 const titleNames = (title: string) => {
   const outside = title.replace(/\s*[([（【][^)\]）】]*[)\]）】]/g, '').trim();
-  const inside = [...title.matchAll(/[([（【]([^)\]）】]*)[)\]）】]/g)].map((match) => match[1]);
+  const inside = [...title.matchAll(/[([（【]([^)\]）】]*)[)\]）】]/g)].map((match) => match[1] ?? '');
   return [title, outside, ...inside, ...outside.split(/\s+[-–—/]\s+/)].map(plain).filter(Boolean);
 };
 
@@ -69,16 +70,6 @@ const sameArtist = (candidates: string[], credits: string[]) => {
 /** The title to search a catalog with: the shown one, without its brackets. */
 const searchTitle = (song: Song) => song.title.replace(/\s*[([（【][^)\]）】]*[)\]）】]/g, '').trim() || song.title;
 
-async function getJson<T>(url: string, headers?: Record<string, string>): Promise<T | null> {
-  const response = await fetchBytes(url, 'application/json', JSON_LIMIT, { headers });
-  if (!response) return null;
-  try {
-    return JSON.parse(response.bytes.toString('utf8')) as T;
-  } catch {
-    return null;
-  }
-}
-
 interface LrclibRecord {
   trackName: string;
   artistName: string;
@@ -87,9 +78,9 @@ interface LrclibRecord {
   syncedLyrics: string | null;
 }
 
-async function fromLrclib(song: Song): Promise<Timed | null> {
+async function fromLrclib(fetchJson: FetchJson, song: Song): Promise<Timed | null> {
   const query = new URLSearchParams({ track_name: searchTitle(song), artist_name: credited(song.artist)[0] ?? song.artist });
-  const records = (await getJson<LrclibRecord[]>(`https://lrclib.net/api/search?${query}`)) ?? [];
+  const records = (await fetchJson<LrclibRecord[]>(`https://lrclib.net/api/search?${query}`)) ?? [];
   const hit = records
     .filter((record) => record.syncedLyrics && !record.instrumental && sameTitle([record.trackName], song.titles) && sameArtist([record.artistName], song.artists))
     .filter((record) => Math.abs(record.duration - song.duration) <= LENGTH_TOLERANCE)
@@ -114,23 +105,23 @@ const NETEASE_HEADERS = { referer: 'https://music.163.com/' };
  * Yonezu); its artist search maps one to the other, so its first hit for the
  * credited name counts as the same artist.
  */
-async function neteaseArtist(song: Song): Promise<string | null> {
+async function neteaseArtist(fetchJson: FetchJson, song: Song): Promise<string | null> {
   const s = credited(song.artist)[0] ?? song.artist;
-  const found = await getJson<{ result?: { artists?: Array<{ name: string }> } }>(
+  const found = await fetchJson<{ result?: { artists?: Array<{ name: string }> } }>(
     `https://music.163.com/api/search/get?${new URLSearchParams({ s, type: '100', limit: '1' })}`,
-    NETEASE_HEADERS,
+    { headers: NETEASE_HEADERS },
   );
   return found?.result?.artists?.[0]?.name ?? null;
 }
 
 /** The song on NetEase, whatever its length; `fits` says whether its timing is the song's. */
-async function fromNetease(song: Song): Promise<(Timed & { fits: boolean }) | null> {
-  const known = await neteaseArtist(song);
+async function fromNetease(fetchJson: FetchJson, song: Song): Promise<(Timed & { fits: boolean }) | null> {
+  const known = await neteaseArtist(fetchJson, song);
   const artists = known ? [...song.artists, known] : song.artists;
   const searches = song.titles.flatMap((title) => artists.map((artist) => `${title} ${credited(artist)[0] ?? artist}`));
   const results = await Promise.all(
     [...new Set(searches)].map((s) =>
-      getJson<{ result?: { songs?: NeteaseSong[] } }>(`https://music.163.com/api/search/get?${new URLSearchParams({ s, type: '1', limit: '20' })}`, NETEASE_HEADERS),
+      fetchJson<{ result?: { songs?: NeteaseSong[] } }>(`https://music.163.com/api/search/get?${new URLSearchParams({ s, type: '1', limit: '20' })}`, { headers: NETEASE_HEADERS }),
     ),
   );
   const hit = results
@@ -141,7 +132,7 @@ async function fromNetease(song: Song): Promise<(Timed & { fits: boolean }) | nu
     .sort((a, b) => Math.abs(a.duration / 1000 - song.duration) - Math.abs(b.duration / 1000 - song.duration))[0];
   if (!hit) return null;
   const params = new URLSearchParams({ id: String(hit.id), lv: '1', tv: '-1' });
-  const lyric = await getJson<{ lrc?: { lyric?: string }; tlyric?: { lyric?: string } }>(`https://music.163.com/api/song/lyric?${params}`, NETEASE_HEADERS);
+  const lyric = await fetchJson<{ lrc?: { lyric?: string }; tlyric?: { lyric?: string } }>(`https://music.163.com/api/song/lyric?${params}`, { headers: NETEASE_HEADERS });
   const lines = withTranslations(parseLrc(lyric?.lrc?.lyric ?? ''), parseLrc(lyric?.tlyric?.lyric ?? ''));
   return { source: 'NetEase Cloud Music', lines, fits: Math.abs(hit.duration / 1000 - song.duration) <= LENGTH_TOLERANCE };
 }

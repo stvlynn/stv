@@ -1,5 +1,3 @@
-import type { Locale } from '@shared/i18n';
-
 /** One timed line of lyrics. An empty `text` marks an instrumental gap. */
 export interface LyricLine {
   /** Seconds from the start of the song. */
@@ -9,12 +7,12 @@ export interface LyricLine {
 }
 
 export interface Lyrics {
-  /** The service the lines came from, for whoever edits the cached file. */
+  /** The service the lines came from. */
   source: string;
   /** The language the lines are sung in, as a BCP 47 tag (`ja`, `en` …), or `und`. */
   lang: string;
   /** The language of the translations, when the lines carry any. */
-  translationLang?: Locale;
+  translationLang?: string;
   lines: LyricLine[];
 }
 
@@ -24,7 +22,7 @@ export interface Artwork {
   height: number;
 }
 
-/** A song set on a post or page with `music:`, as the build resolved it. */
+/** A song as YouTube Music and the lyric catalogs describe it: what the players draw. */
 export interface Track {
   /** The YouTube video id. */
   id: string;
@@ -50,7 +48,7 @@ export function hasTranslation(lyrics: Lyrics): boolean {
  * sung in the reader's own language.
  */
 export function showsTranslation(lyricsLang: string, translationLang: string, languages: readonly string[]): boolean {
-  const reader = languages[0]?.split('-')[0].toLowerCase();
+  const reader = languages[0]?.split('-')[0]?.toLowerCase();
   return reader === translationLang && reader !== lyricsLang;
 }
 

@@ -27,6 +27,7 @@
     "@resvg/resvg-wasm": "2.6.2",
     "@stv/design": "workspace:*",
     "@stv/home": "workspace:*",
+    "@stv/music": "workspace:*",
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.4.13",
     "clsx": "^2.1.1",

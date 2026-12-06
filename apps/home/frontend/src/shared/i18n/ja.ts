@@ -67,6 +67,20 @@ export const ja: Dictionary = {
     close: 'ストーリーズを閉じる',
     reply: 'GitHub で返信'
   },
+  music: {
+    play: '再生',
+    pause: '一時停止',
+    previous: '前の曲',
+    next: '次の曲',
+    seek: '再生位置',
+    lyrics: '歌詞',
+    playlist: 'プレイリスト',
+    showPlaylist: 'プレイリストを開く',
+    hidePlaylist: 'プレイリストを閉じる',
+    listen: 'YouTube Music で聴く',
+    unavailable: 'この曲はここでは再生できません',
+    backToPlayer: 'プレーヤーに戻る'
+  },
   preferences: {
     open: '言語と外観',
     language: '言語',

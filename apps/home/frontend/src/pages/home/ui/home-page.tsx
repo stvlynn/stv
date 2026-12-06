@@ -1,5 +1,6 @@
 import type { Photo } from '@/entities/photo'
 import type { Post } from '@/entities/post'
+import { HomeMusicPlayer } from '@/features/play-music'
 import type { Locale } from '@/shared/i18n'
 import { Reveal } from '@/shared/ui/motion'
 import { CoffeeChat } from '@/widgets/coffee-chat'
@@ -26,7 +27,10 @@ export function HomePage({ locale, posts, photos }: HomePageProps) {
     <div className="flex flex-col">
       <main className="flex-1">
         <div className="mx-auto w-full max-w-2xl space-y-16 px-5 pt-4 sm:px-6 sm:pt-12">
-          <Intro locale={locale} />
+          <div>
+            <Intro locale={locale} />
+            <HomeMusicPlayer locale={locale} />
+          </div>
           <Reveal delay={0.3}>
             <Work locale={locale} />
           </Reveal>

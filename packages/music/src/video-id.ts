@@ -17,4 +17,7 @@ export function youtubeVideoId(link: string): string | null {
   return id && ID.test(id) ? id : null;
 }
 
+/** Whether `value` has the shape of a YouTube video id. */
+export const isVideoId = (value: string) => ID.test(value);
+
 export const youtubeMusicUrl = (id: string) => `https://music.youtube.com/watch?v=${id}`;

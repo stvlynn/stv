@@ -66,6 +66,20 @@ export const zh: Dictionary = {
     close: '关闭快拍',
     reply: '在 GitHub 上回复'
   },
+  music: {
+    play: '播放',
+    pause: '暂停',
+    previous: '上一首',
+    next: '下一首',
+    seek: '播放进度',
+    lyrics: '歌词',
+    playlist: '播放列表',
+    showPlaylist: '展开播放列表',
+    hidePlaylist: '收起播放列表',
+    listen: '在 YouTube Music 收听',
+    unavailable: '这首歌不能在本页播放',
+    backToPlayer: '回到播放器'
+  },
   preferences: {
     open: '语言与外观',
     language: '语言',

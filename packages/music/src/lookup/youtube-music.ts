@@ -7,13 +7,12 @@
  * Yorushika in English); both are read, so lyric catalogs that file the song
  * under either can be matched.
  */
-import { fetchBytes } from '../markdown/remote-fetch';
+import type { FetchJson } from './fetch-json';
 
 const ENDPOINT = 'https://music.youtube.com/youtubei/v1/player?prettyPrint=false';
 const CLIENT = { clientName: 'WEB_REMIX', clientVersion: '1.20241211.01.00' };
 /** The first names the song as shown; the others only help find its lyrics. */
 const LANGUAGES = ['en', 'ja'];
-const JSON_LIMIT = 2_000_000;
 
 export interface Song {
   id: string;
@@ -24,8 +23,14 @@ export interface Song {
   artists: string[];
   /** Seconds. */
   duration: number;
-  /** The largest cover YouTube Music offers. */
-  artworkUrl: string | null;
+  /** The covers YouTube Music offers, smallest first. */
+  artworks: Thumbnail[];
+}
+
+export interface Thumbnail {
+  url: string;
+  width: number;
+  height: number;
 }
 
 interface Details {
@@ -33,26 +38,23 @@ interface Details {
   title: string;
   author: string;
   lengthSeconds: string;
-  thumbnail?: { thumbnails?: Array<{ url: string; width: number; height: number }> };
+  thumbnail?: { thumbnails?: Thumbnail[] };
 }
 
-async function fetchDetails(id: string, hl: string): Promise<Details | null> {
-  const response = await fetchBytes(ENDPOINT, 'application/json', JSON_LIMIT, {
+async function fetchDetails(fetchJson: FetchJson, id: string, hl: string): Promise<Details | null> {
+  const response = await fetchJson<{ videoDetails?: Details }>(ENDPOINT, {
     json: { videoId: id, context: { client: { ...CLIENT, hl } } },
     headers: { origin: 'https://music.youtube.com' },
   });
-  if (!response) return null;
-  const details = (JSON.parse(response.bytes.toString('utf8')) as { videoDetails?: Details }).videoDetails;
+  const details = response?.videoDetails;
   return details?.videoId === id ? details : null;
 }
 
 /** The song behind a video id, or null when YouTube Music does not know it. */
-export async function fetchSong(id: string): Promise<Song | null> {
-  const [shown, ...others] = await Promise.all(LANGUAGES.map((hl) => fetchDetails(id, hl)));
+export async function fetchSong(fetchJson: FetchJson, id: string): Promise<Song | null> {
+  const [shown, ...others] = await Promise.all(LANGUAGES.map((hl) => fetchDetails(fetchJson, id, hl)));
   if (!shown) return null;
   const all = [shown, ...others.filter((details): details is Details => details !== null)];
-  const thumbnails = shown.thumbnail?.thumbnails ?? [];
-  const largest = thumbnails.reduce<(typeof thumbnails)[number] | null>((best, item) => (!best || item.width > best.width ? item : best), null);
   return {
     id,
     title: shown.title,
@@ -60,6 +62,6 @@ export async function fetchSong(id: string): Promise<Song | null> {
     titles: [...new Set(all.map((details) => details.title))],
     artists: [...new Set(all.map((details) => details.author))],
     duration: Number(shown.lengthSeconds),
-    artworkUrl: largest?.url ?? null,
+    artworks: [...(shown.thumbnail?.thumbnails ?? [])].sort((a, b) => a.width - b.width),
   };
 }
