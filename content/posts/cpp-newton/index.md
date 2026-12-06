@@ -2,9 +2,11 @@
 title:
   zh: 使用C++计算3次牛顿插值法
   en: Cubic Newton Interpolation in C++
+  ja: "C++で3次ニュートン補間を計算する"
 summary:
   zh: 用 C++ 复现数值分析中的牛顿插值法：先生成均差表，再逐项累加求出插值多项式在给定点的值。
   en: Newton interpolation from numerical analysis in C++ — build the divided-difference table, then sum the terms to evaluate the polynomial at a point.
+  ja: "数値解析のニュートン補間法をC++で再現。差分商表を作成し、各項を足し合わせて任意の点における補間多項式の値を求める。"
 date: 2022-09-23
 tags: [Math]
 topics: [math-modeling, dev-practice]

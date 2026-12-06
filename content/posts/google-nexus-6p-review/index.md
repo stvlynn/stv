@@ -2,9 +2,11 @@
 title:
   zh: 一份迟到5年的Google Nexus 6P的主观评测
   en: A Five-Years-Late, Subjective Review of the Google Nexus 6P
+  ja: "5年遅れのGoogle Nexus 6P主観レビュー"
 summary:
   zh: Nexus 6P是Google Nexus系列的最后一款手机，虽然在2015年发布时配置顶尖，但随着时间推移，其Snapdragon 810处理器和续航表现不佳，影响了用户体验。尽管如此，它的独特设计和原生Android系统仍然给用户带来了快乐的回忆。整体而言，Nexus 6P是一款经典但并不出众的设备，主要因Google的品牌影响力而受到关注。
   en: The Nexus 6P was the last Nexus phone and top-tier in 2015, but its Snapdragon 810 and weak battery aged badly. Its distinctive design and stock Android still left happy memories. A classic rather than a standout, carried mostly by Google's name.
+  ja: "Nexusシリーズ最終機Nexus 6Pを改めて振り返る。2015年当時は最高峰のスペックだったがSnapdragon 810とバッテリーの弱さが響いた。それでも個性的なデザインと素のAndroidは今も楽しい記憶。"
 date: 2023-01-24
 tags: [Review, Device]
 topics: [gadgets]

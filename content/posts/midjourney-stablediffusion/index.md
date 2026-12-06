@@ -2,9 +2,11 @@
 title:
   zh: AI绘画非技术性入门：Midjourney与Stable Diffusion上手
   en: "AI Art Without the Tech: Getting Started with Midjourney and Stable Diffusion"
+  ja: "非エンジニア向けAIイラスト入門：MidjourneyとStable Diffusion"
 summary:
   zh: 本文从非技术性角度介绍了AI绘画工具Midjourney（MJ）和Stable Diffusion（SD）的使用经验。MJ因其高效和无需部署的特点适合初学者，而SD则提供本地和云GPU两种运行方案。文章详细讨论了MJ的订阅费用、使用方式以及SD的本地部署和云GPU租用，强调了提示词学习的重要性，并提供了相关资源链接。最后，作者指出由于时间和技术限制，文中未能提供完整教程，但旨在为新手提供参考。
   en: A non-technical guide to Midjourney and Stable Diffusion. Midjourney is fast and needs no setup, ideal for beginners; Stable Diffusion runs locally or on rented cloud GPUs. Subscriptions, workflows, prompt writing and resources — a starting point rather than a complete tutorial.
+  ja: "非技術的な視点からMidjourneyとStable Diffusionの使い心地を紹介。手軽なMJとローカル・クラウドGPUで動かせるSDの料金や手順、プロンプト学習の大切さと参考リソース。"
 date: 2023-05-08
 tags: [AI]
 topics: [ai-tools]

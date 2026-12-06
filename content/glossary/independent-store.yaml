@@ -1,6 +1,8 @@
 term:
   zh: "独立站"
   en: "Direct-to-consumer site"
+  ja: "自社ECサイト（D2Cサイト）"
 definition:
   zh: "品牌自己搭建、拥有独立域名的电商网站，区别于在亚马逊这类平台上开的店。流量要靠自己投广告和做内容获取，客户数据归品牌自己。"
   en: "A brand's own online store on its own domain, as opposed to a shop on a marketplace like Amazon. The brand has to bring traffic itself through ads and content, and owns the customer data."
+  ja: "Amazonのようなモールに出店するのではなく、ブランドが独自ドメインで構築・運営するオンラインストア。広告やコンテンツで自ら集客する必要がある一方、顧客データを自社で保有できる。"

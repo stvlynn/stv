@@ -1,7 +1,9 @@
 term:
   zh: "边际成本"
   en: "Marginal cost"
+  ja: "限界費用"
 definition:
   zh: "多生产一份产品要额外付出的成本。软件复制一份几乎零成本，AI 又把开发新软件的成本压低，于是功能本身越来越难卖出高价。"
   en: "The extra cost of producing one more unit. Copying software costs almost nothing, and AI is lowering the cost of building it, so features alone fetch lower prices."
+  ja: "製品をもう1単位追加生産する際にかかる追加コスト。ソフトウェアの複製コストはほぼゼロであり、AIが開発コストまで押し下げたため、機能そのものに高値をつけにくくなっている。"
 source: https://en.wikipedia.org/wiki/Marginal_cost

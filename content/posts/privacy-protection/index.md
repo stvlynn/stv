@@ -2,9 +2,11 @@
 title:
   zh: 大数据时代的隐私防护(基础篇)
   en: "Privacy in the Age of Big Data: The Basics"
+  ja: "ビッグデータ時代のプライバシー保護（基礎編）"
 summary:
   zh: 大数据时代如何保护个人隐私：从个人信息（匿名、多重身份、密码）、硬件（沙箱、非国行、清理）到网络（代理、HTTPS）三个层面的基础做法。
   en: "Basic privacy hygiene in the big-data era, at three levels: personal information (anonymity, separate identities, passwords), devices (sandboxing, region choice, cleanup) and the network (proxies and HTTPS)."
+  ja: "ビッグデータ時代に個人のプライバシーを守る基本習慣を、個人情報（匿名性・アカウント分離・パスワード）、ハードウェア（サンドボックス・端末選び・清掃）、ネットワーク（プロキシ・HTTPS）の3層で整理。"
 date: 2022-10-11
 tags: [Essay]
 topics: [web-infra]

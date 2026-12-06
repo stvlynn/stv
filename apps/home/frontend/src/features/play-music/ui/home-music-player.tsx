@@ -65,7 +65,7 @@ function PlaylistCard({ tracks, locale }: { tracks: readonly Track[]; locale: Lo
   const translated = lyrics ? hasTranslation(lyrics) : false
   const showTranslation =
     translated && lyrics?.translationLang
-      ? showsTranslation(lyrics.lang, lyrics.translationLang, navigator.languages)
+      ? showsTranslation(lyrics.lang, lyrics.translationLang, locale)
       : false
 
   const cardRef = useRef<HTMLElement>(null)

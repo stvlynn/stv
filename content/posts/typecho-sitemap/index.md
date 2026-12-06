@@ -2,9 +2,11 @@
 title:
   zh: Typecho启用sitemap插件，附404和500报错解决方法
   en: Enabling a Sitemap Plugin in Typecho, and Fixing 404 and 500 Errors
+  ja: "Typechoにsitemapプラグインを導入し、404・500エラーを直す"
 summary:
   zh: 安装 typecho-sitemap 插件、配置伪静态并启用，自动生成 sitemap.xml；附访问时 404、500 和空白页的排查方法。
   en: Install the typecho-sitemap plugin, set up URL rewriting and enable it to generate sitemap.xml — plus fixes for 404s, 500s and a blank page.
+  ja: "typecho-sitemapプラグインの導入とリライトルール設定によるsitemap.xml自動生成の手順に加え、404・500・白画面エラーの解決方法をまとめる。"
 date: 2022-09-15
 tags: [Web]
 topics: [web-infra]

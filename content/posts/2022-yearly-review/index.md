@@ -2,9 +2,11 @@
 title:
   zh: 我的2022年终小结
   en: My 2022 in Review
+  ja: "2022年の振り返り"
 summary:
   zh: 2022年对作者来说是充满挑战和失望的一年。年初购买了Nintendo Switch OLED，但很快失去了兴趣。专业分流时未能转专业，导致后续的后悔。经济上，由于美联储加息和币圈熊市，作者在投资中损失惨重。情感上，经历了一段短暂且无实质的网络恋情。学业和学生会工作也未能带来满足感。年末，面对国内经济下行和全球混乱，作者感到迷茫和困惑，开始质疑未来，并选择更加关注个人生活和及时行乐。
   en: A hard, disappointing year — a Switch OLED that soon gathered dust, a major I didn't switch out of and regretted, heavy crypto losses as the Fed raised rates, a brief online romance, and little satisfaction from classes or student government. At year's end, lost amid a slowing economy and a chaotic world, I stopped trusting the future and chose to live for now.
+  ja: "挑戦と失望が重なった一年。年初に買ったSwitch OLEDへの飽き、転科できなかった後悔、米利上げと暗号資産の冬による損失、短いネット恋愛、満たされなかった学業と学生会活動。年末、不透明な時代の中で未来を疑い始め、今この瞬間を生きることを選んだ記録。"
 date: 2022-12-26
 tags: [Essay]
 topics: [life]

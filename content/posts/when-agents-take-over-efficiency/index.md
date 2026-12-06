@@ -2,9 +2,11 @@
 title:
   zh: 当 Agent 把效率活干完，人往何处去
   en: When Agents Finish the Efficiency Work, Where Do People Go?
+  ja: "エージェントが効率の仕事を終えたあと、人はどこへ向かうのか"
 summary:
   zh: 智能体接手了搬运数据和写常规代码的体力活之后，技术比拼落到了通信架构和算力成本上。个人搭的小工具想给全公司用，得先把各部门的业务流程理顺；卖给企业的产品想收到钱，得去一线记录员工的真实操作，把看板接进老板每天的决策里。既然能算清楚的效率活都交给了机器，人就该去干定规矩、拿主意担责的事，或者回到机器难以替代的真实生活体验里。
   en: "Once measurable efficiency tasks are handed over to agents, technical competition returns to communication architecture and cost control, scaling personal scripts into company platforms requires business decoupling, and enterprise monetization hinges on field collection and decision-chain dashboards. When machines handle all quantifiable efficiency, human value anchors in mechanism design, final judgment, and tangible experience."
+  ja: "データ運搬や定型コードなどの効率作業をエージェントが引き受けたあと、技術競争は通信アーキテクチャと計算コストへ戻る。個人ツールを全社基盤にするには業務プロセスの整理が欠かせず、企業向け課金の鍵は現場の実操作の記録と経営判断への接続にある。測れる効率を機械に委ねた今、人の価値はルール設計、最終判断と責任、そして代替できない実体験に宿る。"
 date: 2026-09-01
 tags: [AI]
 topics: [ai-market, ai-product]

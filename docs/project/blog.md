@@ -2,7 +2,7 @@
 
 Steven Lynn's blog, served at <https://stv.pm/blog/>: a static site built from markdown in [`content/`](../../content) and served by the same Cloudflare Worker as the homepage.
 
-- Two locales: Chinese (`/blog/`) and English (`/blog/en/`). The interface, titles and summaries are translated; post bodies keep the language they were written in (`lang` in frontmatter).
+- Three locales: Chinese (`/blog/`), English (`/blog/en/`) and Japanese (`/blog/ja/`), sharing locale definitions with the homepage through `@stv/i18n`. The interface, titles, summaries and glossary terms are translated; post bodies keep the language they were written in (`lang` in frontmatter).
 - Content was exported once from the Notion database "Steven Lynn's Blog". The repository is now the source of truth; see [`operations/notion-export.md`](../operations/notion-export.md).
 - No database or user accounts. Comments live in GitHub Discussions of this repository through giscus, loaded only when a reader scrolls to them. No analytics.
 - One small runtime: the Worker script in `worker/` ([ADR 006](../decisions/006-highlight-worker.md)) draws highlight cards, rewrites link previews for shared highlights and fronts giscus for inline comments.
@@ -37,21 +37,21 @@ Assets live next to the post that uses them. Images go through Astro's image pip
 
 | URL | Route file |
 | --- | --- |
-| `/blog/`, `/blog/en/` | `src/app/pages/blog/[...locale]/index.astro` |
+| `/blog/`, `/blog/en/`, `/blog/ja/` | `src/app/pages/blog/[...locale]/index.astro` |
 | `/blog/posts/<slug>/` | `src/app/pages/blog/[...locale]/posts/[slug].astro` |
 | `/blog/topics/<topic>/` | `src/app/pages/blog/[...locale]/topics/[topic].astro` |
 | `/blog/archive/` | `src/app/pages/blog/[...locale]/archive.astro` |
 | `/blog/about/`, `/blog/projects/`, `/blog/friends/` | `src/app/pages/blog/[...locale]/[page].astro` |
-| `/blog/rss.xml`, `/blog/en/rss.xml` | `src/app/pages/blog/[...locale]/rss.xml.ts` |
+| `/blog/rss.xml`, `/blog/en/rss.xml`, `/blog/ja/rss.xml` | `src/app/pages/blog/[...locale]/rss.xml.ts` |
 | `/blog/search-index.json` | `src/app/pages/blog/search-index.json.ts` |
-| `/blog/og/site.jpg`, `/blog/og/posts/<slug>.jpg`, `/blog/og/pages/<id>.jpg` (and under `/blog/en/`) | `src/app/pages/blog/[...locale]/og/` |
+| `/blog/og/site.jpg`, `/blog/og/posts/<slug>.jpg`, `/blog/og/pages/<id>.jpg` (and under `/blog/en/`, `/blog/ja/`) | `src/app/pages/blog/[...locale]/og/` |
 | `/blog/giscus/light.css`, `/blog/giscus/dark.css` | `src/app/pages/blog/giscus/[scheme].css.ts` |
 | `/blog/posts/<slug>/text.json` | `src/app/pages/blog/posts/[slug]/text.json.ts` |
 | `/blog/og/quote-kit.json` | `src/app/pages/blog/og/quote-kit.json.ts` |
-| `/blog[/en]/og/quote/<og\|story>/<slug>/<anchor>.png` | Worker, `worker/interfaces/http/quote-card.ts` |
+| `/blog[/(en|ja)]/og/quote/<og\|story>/<slug>/<anchor>.png` | Worker, `worker/interfaces/http/quote-card.ts` |
 | `/blog/api/v1/highlights` (GET, POST) | Worker, `worker/interfaces/http/highlights.ts` |
 
-`[...locale]` is `undefined` for Chinese and `en` for English (`localeParams()` in `shared/i18n`). Post bodies are rendered once; links between posts are written locale-free (`/posts/<slug>`) and pointed at the reader's locale in the browser by `features/localize-links`.
+`[...locale]` is `undefined` for Chinese, `en` for English, and `ja` for Japanese (`localeParams()` in `shared/i18n`, backed by `@stv/i18n`). Post bodies are rendered once; links between posts are written locale-free (`/posts/<slug>`) and pointed at the reader's locale in the browser by `features/localize-links`.
 
 ## Module boundaries
 
@@ -81,7 +81,7 @@ Astro only routes files under `<srcDir>/pages`. `srcDir` is therefore `src/app`,
 
 ## Music player
 
-A post or page with `music:` shows a raised card under its header (`features/play-music`): the cover, the title linking to YouTube Music, the artist, a primary play button and a position slider. Once the song starts, its lyrics open below: the sung line in full text color, the others muted, the list gliding to keep the sung line a little above the middle, a translation under each line when the browser's first language is the translation's and not the lyrics'. A line seeks there. While the song plays, the cover gives way to the video, cut to the same square.
+A post or page with `music:` shows a raised card under its header (`features/play-music`): the cover, the title linking to YouTube Music, the artist, a primary play button and a position slider. Once the song starts, its lyrics open below: the sung line in full text color, the others muted, the list gliding to keep the sung line a little above the middle, a translation under each line when the page's active locale matches the translation's language and differs from the lyrics'. A line seeks there. While the song plays, the cover gives way to the video, cut to the same square.
 
 - **Player.** youtube-nocookie.com's player in an iframe, loaded as the card comes within 400px of the window. The page loads no script from YouTube: `@stv/music/youtube-embed` speaks the messages the IFrame API exchanges with the embed (`listening`, `command`, `infoDelivery`, `onStateChange`, `onError`), and counts the position forward between the player's reports so the lyrics move smoothly.
 - **Dock.** Once the song has started, scrolling the card out of view raises a capsule at the bottom of the window: the cover, the line being sung (title and artist between lines), and play/pause. Tapping the line returns to the card. Below the contents breakpoint it rides above the contents dock when that is shown.

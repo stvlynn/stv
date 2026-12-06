@@ -1,6 +1,8 @@
 term:
   zh: "编程智能体（Coding Agent）"
   en: "Coding agent"
+  ja: "コーディングエージェント"
 definition:
   zh: "专门写代码的 Agent：能读懂整个代码仓库，自己修改文件、运行测试、修复报错，直到完成一项开发任务。Claude Code、Codex、Cursor 都属于这一类。"
   en: "An agent built for programming: it reads a whole repository, edits files, runs tests and fixes errors on its own until a development task is done. Claude Code, Codex and Cursor are examples."
+  ja: "プログラミングに特化したエージェント。リポジトリ全体を読み、自らファイルを編集し、テストを実行してエラーを直しながら開発タスクを完遂する。Claude Code、Codex、Cursorなどが代表例。"

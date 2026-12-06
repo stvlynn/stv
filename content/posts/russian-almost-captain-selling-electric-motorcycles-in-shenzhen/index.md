@@ -2,9 +2,11 @@
 title:
   zh: 那位差点当上船长的俄罗斯青年，决定在深圳卖电动摩托
   en: The Russian Who Almost Became a Captain Now Sells Electric Motorcycles in Shenzhen
+  ja: "船長になりかけたロシアの青年は、深圳で電動バイクを売ることにした"
 summary:
   zh: 24 岁的俄罗斯青年 Mark 放弃了船长之路，在深圳一家只有两人的公司里，从零搭建电动摩托车品牌。一顿椰子鸡火锅，让我们聊起战争、签证、AI 与职场，也让我重新审视大厂里的安稳：当我还在为绩效和职级内耗，他已把充满变数的生活，过成了自己的创业课堂。
   en: Mark, 24, gave up a career at sea and is building an electric motorcycle brand from scratch in a two-person company in Shenzhen. Over coconut-chicken hotpot we talked about war, visas, AI and work — and it made me rethink the safety of big tech. While I was wearing myself down over reviews and levels, he had turned an uncertain life into his own startup school.
+  ja: "24歳のロシア人青年Markは船長への道を離れ、深圳の2人だけの会社でゼロから電動バイクブランドを立ち上げている。ココナッツチキン鍋を囲みながら戦争、ビザ、AI、働き方を語り合い、評価と等級に消耗していた大手での安定を見つめ直した夜。"
 date: 2026-10-25
 tags: [Essay, 职业, 反思, 跨境, AI]
 topics: [life]

@@ -1,7 +1,9 @@
 term:
   zh: "提示词（Prompt）"
   en: "Prompt"
+  ja: "プロンプト（Prompt）"
 definition:
   zh: "交给大模型的那段输入文字，用来说明任务、给出背景和要求。模型怎么回答，很大程度取决于提示词怎么写。"
   en: "The text you give a language model to describe the task, its background and requirements. How the model responds depends largely on how the prompt is written."
+  ja: "大規模言語モデルに与える入力テキスト。タスク内容、背景、制約条件を伝えるもので、モデルの応答品質はプロンプトの書き方に大きく左右される。"
 source: https://en.wikipedia.org/wiki/Prompt_engineering

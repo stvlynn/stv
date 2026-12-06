@@ -1,22 +1,44 @@
-import { blogBasePath } from '../config/site';
+import {
+  DEFAULT_BLOG_LOCALE,
+  LOCALE_META,
+  LOCALES,
+  blogLocaleBase,
+  blogLocaleOfPath,
+  blogLocalePath,
+  homeLocalePath,
+  isLocale,
+  siteLocaleOfPath,
+  stripBlogLocale,
+  type Locale,
+  type Localized,
+} from '@stv/i18n';
 
-export const locales = ['zh', 'en'] as const;
-export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = 'zh';
+export {
+  LOCALE_META,
+  blogLocaleBase,
+  homeLocalePath,
+  isLocale,
+  siteLocaleOfPath,
+  type Locale,
+  type Localized,
+};
 
-/** BCP 47 tags for `lang` attributes and date formatting. */
-export const languageTags: Record<Locale, string> = { zh: 'zh-CN', en: 'en' };
+export const locales = LOCALES;
+export const defaultLocale: Locale = DEFAULT_BLOG_LOCALE;
 
-/** Static paths for `[...locale]` routes: the default locale has no prefix. */
+/** BCP 47 tags for `lang` attributes and `hreflang` links. */
+export const languageTags: Record<Locale, string> = {
+  en: LOCALE_META.en.htmlLang,
+  ja: LOCALE_META.ja.htmlLang,
+  zh: LOCALE_META.zh.htmlLang,
+};
+
+/** Static paths for `[...locale]` routes: the default blog locale (`zh`) has no prefix. */
 export function localeParams() {
   return locales.map((locale) => ({
     params: { locale: locale === defaultLocale ? undefined : locale },
     props: { locale },
   }));
-}
-
-export function isLocale(value: string | undefined): value is Locale {
-  return (locales as readonly string[]).includes(value ?? '');
 }
 
 export function localeFromParam(param: string | undefined): Locale {
@@ -26,20 +48,10 @@ export function localeFromParam(param: string | undefined): Locale {
 }
 
 /** Builds the public URL path for a locale-independent blog route. */
-export function localizePath(locale: Locale, path: string): string {
-  const prefix = locale === defaultLocale ? blogBasePath : `${blogBasePath}/${locale}`;
-  return `${prefix}${path}`;
-}
+export const localizePath = blogLocalePath;
 
-/** The locale-independent part of a pathname. */
-export function stripLocale(pathname: string): string {
-  if (!pathname.startsWith(`${blogBasePath}/`)) return '/';
-  const path = pathname.slice(blogBasePath.length);
-  const [, first, ...rest] = path.split('/');
-  return first === 'en' ? `/${rest.join('/')}` : path;
-}
+/** The locale-independent part of a blog pathname. */
+export const stripLocale = stripBlogLocale;
 
-export function localeOfPath(pathname: string): Locale {
-  const first = pathname.split('/')[2];
-  return isLocale(first) ? first : defaultLocale;
-}
+/** Extracts the blog locale from a pathname. */
+export const localeOfPath = blogLocaleOfPath;

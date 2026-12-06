@@ -1,6 +1,8 @@
 term:
   zh: "B2A"
   en: "B2A (business to agent)"
+  ja: "B2A"
 definition:
   zh: "Business to Agent 的缩写，仿照 B2B、B2C 造的词。指企业的客户是 AI Agent：产品要能被 Agent 发现、读懂和调用，由 Agent 替人完成采购和使用。"
   en: "Coined after B2B and B2C: a business whose customers are AI agents. Its product has to be found, understood and called by agents, which buy and use it on people's behalf."
+  ja: "Business to Agent の略で、B2BやB2Cにならった造語。顧客がAIエージェントであるビジネスを指し、エージェントが製品を発見・理解・呼び出し、人の代わりに調達や利用まで行う。"

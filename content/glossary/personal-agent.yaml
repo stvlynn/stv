@@ -1,6 +1,8 @@
 term:
   zh: "个人智能体（Personal Agent）"
   en: "Personal agent"
+  ja: "パーソナルエージェント"
 definition:
   zh: "常驻在个人电脑或手机上的 Agent，能读取本机的文件、应用和上下文，替用户处理日常工作，比如整理资料、操作软件、写代码。"
   en: "An agent that lives on your own computer or phone, reads local files, apps and context, and handles everyday work for you, such as sorting documents, operating software or writing code."
+  ja: "個人のPCやスマートフォンに常駐するエージェント。ローカルのファイルやアプリ、文脈を読み取り、資料整理やソフト操作、コーディングなど日々の作業を代行する。"

@@ -2,9 +2,11 @@
 title:
   zh: 一道小学数学题引发的思考
   en: What a Primary-School Math Puzzle Taught Me
+  ja: "ある小学生の算数問題から考えたこと"
 summary:
   zh: 把 1 到 9 填进三个加法等式、每个数只用一次——一道小学题只能靠穷举。用 MATLAB 的 perms() 跑完 362880 种排列，结果是：无解。
   en: Fill 1 through 9 into three sums, each digit once — a primary-school puzzle that only brute force can settle. MATLAB's perms() runs all 362,880 permutations, and the answer is that there is no answer.
+  ja: "1から9を一度ずつ使って3つの足し算を成り立たせる小学生向けパズル。MATLABのperms()で362,880通りを全探索した結果、答えは「解なし」だった。"
 date: 2022-11-12
 tags: [Math]
 topics: [math-modeling]

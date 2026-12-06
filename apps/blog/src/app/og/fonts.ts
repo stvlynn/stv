@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import type { Font } from 'satori';
 import subsetFont from 'subset-font';
+import type { Locale } from '@shared/i18n';
 
 /**
  * Faces for the card, the same the site sets type in. Each is a fontsource
@@ -26,25 +27,39 @@ const plex = (wght: number): Face => ({
   file: (subset) => `ibm-plex-sans-${subset}-wght-normal.woff2`,
   axes: { wght },
 });
-const notoSerif = (wght: number): Face => ({
+const notoSerifSc = (wght: number): Face => ({
   package: '@fontsource-variable/noto-serif-sc',
   file: (subset) => `noto-serif-sc-${subset}-wght-normal.woff2`,
   axes: { wght },
 });
-const notoSans = (wght: number): Face => ({
+const notoSerifJp = (wght: number): Face => ({
+  package: '@fontsource-variable/noto-serif-jp',
+  file: (subset) => `noto-serif-jp-${subset}-wght-normal.woff2`,
+  axes: { wght },
+});
+const notoSansSc = (wght: number): Face => ({
   package: '@fontsource-variable/noto-sans-sc',
   file: (subset) => `noto-sans-sc-${subset}-wght-normal.woff2`,
   axes: { wght },
 });
+const notoSansJp = (wght: number): Face => ({
+  package: '@fontsource-variable/noto-sans-jp',
+  file: (subset) => `noto-sans-jp-${subset}-wght-normal.woff2`,
+  axes: { wght },
+});
 
-/** Latin faces first, so Latin runs in Chinese text keep the brand fonts, as on the site. */
-export const roles = {
-  /** Titles: the article title's settings (opsz 144, SOFT 40). */
-  display: [fraunces({ opsz: 144, wght: 400, SOFT: 40 }), notoSerif(500)],
-  label: [plex(500), notoSans(500)],
-} satisfies Record<string, Face[]>;
+/** Latin faces first, then the locale's preferred CJK face with the other CJK face as fallback. */
+export function rolesFor(locale: Locale): Record<Role, Face[]> {
+  const serif = locale === 'ja' ? [notoSerifJp(500), notoSerifSc(500)] : [notoSerifSc(500), notoSerifJp(500)];
+  const sans = locale === 'ja' ? [notoSansJp(500), notoSansSc(500)] : [notoSansSc(500), notoSansJp(500)];
+  return {
+    /** Titles: the article title's settings (opsz 144, SOFT 40). */
+    display: [fraunces({ opsz: 144, wght: 400, SOFT: 40 }), ...serif],
+    label: [plex(500), ...sans],
+  };
+}
 
-export type Role = keyof typeof roles;
+export type Role = 'display' | 'label';
 
 const require = createRequire(import.meta.url);
 const packageDir = (name: string) => dirname(require.resolve(`${name}/package.json`));
@@ -91,7 +106,8 @@ export interface LoadedFonts {
 }
 
 /** Fonts for the given text in each role. Throws on a character no face covers. */
-export async function loadFonts(text: Partial<Record<Role, string>>): Promise<LoadedFonts> {
+export async function loadFonts(text: Partial<Record<Role, string>>, locale: Locale): Promise<LoadedFonts> {
+  const roles = rolesFor(locale);
   const fonts: Font[] = [];
   const family = {} as Record<Role, string>;
 

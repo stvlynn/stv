@@ -1,7 +1,9 @@
 term:
   zh: "Electron"
   en: "Electron"
+  ja: "Electron"
 definition:
   zh: "用网页技术（HTML、CSS、JavaScript）开发桌面应用的开源框架，一套代码可以同时打包成 macOS、Windows 和 Linux 应用。VS Code、Slack 都基于它。"
   en: "An open-source framework for building desktop apps with web technologies (HTML, CSS, JavaScript), packaging one codebase for macOS, Windows and Linux. VS Code and Slack are built on it."
+  ja: "HTML・CSS・JavaScriptといったWeb技術でデスクトップアプリを作るオープンソースフレームワーク。ひとつのコードベースからmacOS・Windows・Linux向けにパッケージ化でき、VS CodeやSlackでも使われている。"
 source: https://en.wikipedia.org/wiki/Electron_(software_framework)

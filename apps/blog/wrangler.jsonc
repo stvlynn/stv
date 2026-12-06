@@ -13,6 +13,6 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
     // Everything else is served straight from the assets.
-    "run_worker_first": ["/api/*", "/blog/api/*", "/blog/posts/*", "/blog/en/posts/*", "/blog/og/quote/*", "/blog/en/og/quote/*"]
+    "run_worker_first": ["/api/*", "/blog/api/*", "/blog/posts/*", "/blog/en/posts/*", "/blog/ja/posts/*", "/blog/og/quote/*", "/blog/en/og/quote/*", "/blog/ja/og/quote/*"]
   }
 }

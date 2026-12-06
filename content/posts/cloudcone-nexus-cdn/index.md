@@ -2,9 +2,11 @@
 title:
   zh: Cloudcone Nexus CDN 踩坑&简评
   en: "Cloudcone Nexus CDN: Pitfalls and a Quick Review"
+  ja: "Cloudcone Nexus CDN 検証と簡易レビュー"
 summary:
   zh: Cloudcone推出了一款价格为$4.5/年的CDN，提供5GB的月流量，支持国内直连台湾中华电信节点，体验良好，并附带WAF防护。文中列出了不同流量套餐的购买链接和价格，同时提供了速度测试的结果和部署步骤，包括如何设置源站IP和域名解析等。
   en: Cloudcone's $4.5-a-year CDN gives 5 GB a month, reaches mainland China directly through Chunghwa Telecom nodes in Taiwan, and includes a WAF. Plans and prices, speed tests, and deployment — origin IP, hostname and CNAME.
+  ja: "年額4.5ドル・月間5GBのCloudcone製CDNを検証。台湾の中華電信ノード経由の直結やWAF対応、各プランの価格、速度テスト結果、オリジン設定とデプロイ手順をまとめる。"
 date: 2023-06-24
 tags: [Web]
 topics: [web-infra]

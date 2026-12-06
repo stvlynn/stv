@@ -2,9 +2,11 @@
 title:
   zh: BaiduCDN-Ping-Tool，一款测试百度云CDN节点延迟的工具
   en: "BaiduCDN-Ping-Tool: Measuring Latency to Baidu Cloud CDN Nodes"
+  ja: "BaiduCDN-Ping-Tool：百度雲CDNノードの遅延を測るツール"
 summary:
   zh: 一个测试百度云 CDN 各节点延迟的小工具：一行命令运行，每个节点 ping 十次取平均值。
   en: A small tool that measures latency to every Baidu Cloud CDN node — one command, ten pings per node, averages printed.
+  ja: "百度雲CDNの各ノードの応答遅延を計測する小さなツール。ワンコマンドで各ノードに10回pingを打ち、平均値を出力する。"
 date: 2020-03-19
 tags: [Web]
 topics: [web-infra]

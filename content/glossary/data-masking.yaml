@@ -1,7 +1,9 @@
 term:
   zh: "脱敏"
   en: "Data masking"
+  ja: "データマスキング"
 definition:
   zh: "在分享或上传数据前，把姓名、手机号、密钥这类敏感信息遮盖或替换掉，只保留排查问题需要的部分。"
   en: "Hiding or replacing sensitive details such as names, phone numbers and keys before data is shared or uploaded, keeping only what is needed to investigate a problem."
+  ja: "データを共有・アップロードする前に、氏名・電話番号・秘密鍵などの機密情報を伏せたり置き換えたりして、問題調査に必要な部分だけを残す処理。"
 source: https://en.wikipedia.org/wiki/Data_masking

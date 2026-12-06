@@ -2,9 +2,11 @@
 title:
   zh: 我与 Dify 的半年
   en: Six Months with Dify
+  ja: "Difyと過ごした半年"
 summary:
   zh: 在 Dify 实习半年的复盘：从技术文档转向社区与开发者生态，记录我在一家鼓励创造的 AI 初创公司里获得的成长与思考。
   en: Six months as an intern at the LLMOps startup Dify — moving from technical writing to community work in a culture that rewards making things and using generative AI tools. Why the culture fits, how documentation felt dull while community work turned out to be fun, and what comes next, including plans for a master's degree in Japan.
+  ja: "Difyでの半年間のインターンを振り返る。技術ドキュメント担当からコミュニティ・開発者エコシステムへと役割を広げ、ものづくりを歓迎するAIスタートアップで得た成長とこれからの計画。"
 date: 2025-03-08
 tags: [Essay]
 topics: [career]

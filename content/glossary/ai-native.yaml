@@ -1,6 +1,8 @@
 term:
   zh: "AI Native"
   en: "AI-native"
+  ja: "AIネイティブ"
 definition:
   zh: "从一开始就围绕 AI 设计的产品或团队：工作流程、分工和工具默认 AI 参与其中，而非在原有做法上加一个 AI 功能。"
   en: "A product or team designed around AI from the start, whose workflows, roles and tools assume AI takes part, rather than adding an AI feature to an existing way of working."
+  ja: "最初からAIを前提に設計された製品やチーム。既存のやり方にAI機能を後付けするのではなく、業務フロー・役割分担・ツールすべてにAIの参加が織り込まれている。"

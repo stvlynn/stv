@@ -24,7 +24,6 @@ const { locale } = Astro.props;
 const copy = getCopy(locale);
 const meta = LOCALE_META[locale];
 const canonical = new URL(localePath(locale), site.url);
-const blogLocale = locale === 'zh' ? 'zh' : 'en';
 const posts = (await getPosts()).slice(0, POST_LIMIT).map(({ id, data }) => ({
   slug: id,
   title: data.title,
@@ -46,7 +45,7 @@ const languages = LOCALES.map((option) => ({
     <link rel="canonical" href={canonical} />
     {LOCALES.map((option) => <link rel="alternate" hreflang={LOCALE_META[option].htmlLang} href={new URL(localePath(option), site.url)} />)}
     <link rel="alternate" hreflang="x-default" href={site.url + '/'} />
-    <link rel="alternate" type="application/rss+xml" title={copy.writing.title} href={localizePath(blogLocale, '/rss.xml')} />
+    <link rel="alternate" type="application/rss+xml" title={copy.writing.title} href={localizePath(locale, '/rss.xml')} />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="preload" as="image" href={OWNER_AVATAR.src} imagesrcset={OWNER_AVATAR.srcSet} />
     <meta property="og:type" content="profile" />
@@ -83,6 +82,6 @@ const languages = LOCALES.map((option) => ({
   <Home client:load locale={locale} posts={posts} photos={photos} />
   <!-- The blog's footer, set to the homepage's column (home-column in @stv/home's styles). -->
   <div class="home-column">
-    <SiteFooter locale={blogLocale} since={await firstYear()} />
+    <SiteFooter locale={locale} since={await firstYear()} />
   </div>
 </SiteShell>

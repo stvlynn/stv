@@ -11,8 +11,6 @@ export const zh = {
   'theme.dark': '深色模式',
   'preferences.open': '语言与外观',
   'locale.label': '语言',
-  'locale.zh': '中文',
-  'locale.en': 'English',
   'topics.all': '全部',
   'topics.label': '主题',
   'topics.more': '更多',

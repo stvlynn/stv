@@ -2,9 +2,11 @@
 title:
   zh: CEO-central 的团队为什么会成功，又会如何失败
   en: Why CEO-Central Teams Succeed, and How They Fail
+  ja: "CEO-centralなチームはなぜ成功し、どのように失敗するのか"
 summary:
   zh: 回顾在一家开源 AI 应用开发平台与大厂的工作经历：早期靠一线出身的创始人果断推行 CEO-central，帮团队省去了来回商量的内耗；可到了业务变复杂的后期，或是遇到缺乏一线经验、优柔寡断的决策者，单点集权反而会拖垮效率，到了成长期终归得完成过渡。
   en: "Looking back at CEO-central decision-making across an open-source AI platform startup and a big tech division: early on, a decisive founder with frontline roots spares the team from endless coordination; later on, or under an indecisive leader detached from the frontline, centralization turns inefficient and must transition."
+  ja: "オープンソースAIプラットフォームのスタートアップと大手テックでの経験から振り返る。初期に現場出身の創業者が断行するCEO-centralは調整コストを劇的に減らすが、事業が複雑化した後期や現場感覚のない優柔不断なリーダーのもとでは逆にボトルネックとなり、成長期には移行が不可欠になる。"
 date: 2026-09-09
 tags: [Essay]
 topics: [ai-market, career]

@@ -9,7 +9,7 @@ const output = (path) => readFile(new URL(path, dist), 'utf8');
 test('the homepage keeps three locales and links to published posts in the same build', async () => {
   for (const [path, lang, blog] of [
     ['', 'en', '/blog/en/'],
-    ['ja/', 'ja', '/blog/en/'],
+    ['ja/', 'ja', '/blog/ja/'],
     ['zh/', 'zh-CN', '/blog/'],
   ]) {
     const html = await output(`${path}index.html`);
@@ -18,7 +18,7 @@ test('the homepage keeps three locales and links to published posts in the same 
     assert.ok(html.includes(`href="${blog}"`));
     assert.match(html, /<astro-island\b/);
     assert.match(html, /https:\/\/images\.unsplash\.com\//);
-    const posts = [...html.matchAll(/href="(\/blog\/(?:en\/)?posts\/[^"]+\/)"/g)];
+    const posts = [...html.matchAll(/href="(\/blog\/(?:(?:en|ja)\/)?posts\/[^"]+\/)"/g)];
     assert.equal(posts.length, 5);
     for (const [, url] of posts) {
       assert.ok(url.startsWith(blog), url);
@@ -29,7 +29,11 @@ test('the homepage keeps three locales and links to published posts in the same 
 
 test('blog pages, alternate languages, search, OG and giscus point to the new URLs', async () => {
   const search = JSON.parse(await output('blog/search-index.json'));
-  for (const [prefix, lang] of [['blog/', 'zh-CN'], ['blog/en/', 'en']]) {
+  for (const [prefix, lang] of [
+    ['blog/', 'zh-CN'],
+    ['blog/en/', 'en'],
+    ['blog/ja/', 'ja'],
+  ]) {
     for (const path of ['', 'archive/', 'about/', 'projects/', 'friends/', 'topics/ai-product/']) {
       const html = await output(`${prefix}${path}index.html`);
       assert.ok(html.includes(`<html lang="${lang}"`));
@@ -39,6 +43,8 @@ test('blog pages, alternate languages, search, OG and giscus point to the new UR
     const html = await output(`${prefix}${post}index.html`);
     assert.ok(html.includes(`rel="canonical" href="https://stv.pm/${prefix}${post}"`));
     assert.ok(html.includes(`hreflang="en" href="https://stv.pm/blog/en/${post}"`));
+    assert.ok(html.includes(`hreflang="ja" href="https://stv.pm/blog/ja/${post}"`));
+    assert.ok(html.includes(`hreflang="zh-CN" href="https://stv.pm/blog/${post}"`));
     assert.ok(html.includes(`hreflang="x-default" href="https://stv.pm/blog/${post}"`));
     assert.ok(html.includes('href="/blog/posts/amex-debit-citic/"'));
     assert.ok(html.includes('data-term="amex-debit-cgbc"'));
@@ -47,6 +53,7 @@ test('blog pages, alternate languages, search, OG and giscus point to the new UR
     assert.equal(og.readUInt16BE(), 0xffd8);
   }
   assert.ok(JSON.stringify(search).includes('/blog/en/posts/amex-debit-cgbc/'));
+  assert.ok(JSON.stringify(search).includes('/blog/ja/posts/amex-debit-cgbc/'));
   assert.match(await output('blog/giscus/dark.css'), /@font-face/);
   assert.match(await output('404.html'), /name="robots" content="noindex"/);
   const og = await readFile(new URL('opengraph-image.png', dist));
@@ -54,20 +61,26 @@ test('blog pages, alternate languages, search, OG and giscus point to the new UR
   assert.equal(og.readUInt32BE(20), 630);
 });
 
-test('both feeds keep legacy item GUIDs and publish links at the new address', async () => {
-  for (const locale of ['', 'en/']) {
+test('all three feeds publish links at the new address and keep legacy GUIDs for zh/en', async () => {
+  for (const [locale, legacy] of [
+    ['', true],
+    ['en/', true],
+    ['ja/', false],
+  ]) {
     const rss = await output(`blog/${locale}rss.xml`);
     const items = [...rss.matchAll(/<item>.*?<\/item>/gs)];
     assert.ok(items.length > 0);
     for (const [item] of items) {
       const [, suffix] = item.match(/<link>https:\/\/stv\.pm\/blog\/([^<]+)<\/link>/) ?? [];
       assert.ok(suffix?.startsWith(`${locale}posts/`), item);
-      assert.ok(item.includes(`<guid isPermaLink="true">https://blog.stv.pm/${suffix}</guid>`));
+      const expectedGuid = legacy ? `https://blog.stv.pm/${suffix}` : `https://stv.pm/blog/${suffix}`;
+      assert.ok(item.includes(`<guid isPermaLink="true">${expectedGuid}</guid>`));
     }
   }
   const sitemap = await output('sitemap-0.xml');
   assert.ok(sitemap.includes('<loc>https://stv.pm/</loc>'));
   assert.ok(sitemap.includes('<loc>https://stv.pm/blog/en/</loc>'));
+  assert.ok(sitemap.includes('<loc>https://stv.pm/blog/ja/</loc>'));
   assert.ok(!sitemap.includes('blog.stv.pm'));
 });
 
@@ -99,7 +112,7 @@ test('each post publishes the text of its numbered blocks for highlight anchors'
     assert.deepEqual(numbers, numbers.map((_, i) => i), post.name);
     assert.equal(text.blocks.length, numbers.length, post.name);
     assert.ok(text.blocks.every((block) => typeof block === 'string'), post.name);
-    assert.ok(text.title.zh && text.title.en, post.name);
+    assert.ok(text.title.zh && text.title.en && text.title.ja, post.name);
   }
   const kit = JSON.parse(await output('blog/og/quote-kit.json'));
   for (const color of Object.values(kit.colors)) assert.match(color, /^#[\da-f]{3,6}$/i);

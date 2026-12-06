@@ -82,7 +82,7 @@ const { locale, title, summary, post } = Astro.props;
     letter-spacing: -0.025em;
     font-variation-settings: 'opsz' 144, 'SOFT' 40;
   }
-  :global(:lang(zh)) .title {
+  :global(:is(:lang(zh), :lang(ja))) .title {
     letter-spacing: 0;
   }
   .summary {

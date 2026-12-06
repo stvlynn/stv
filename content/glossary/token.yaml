@@ -1,7 +1,9 @@
 term:
   zh: "Token"
   en: "Token"
+  ja: "トークン（Token）"
 definition:
   zh: "大模型读写文字的最小单位，一个词、半个词或一个汉字都可能是一个 Token。模型按 Token 计费，也按 Token 计算上下文长度。"
   en: "The smallest unit of text a language model reads and writes: a word, part of a word, or a single Chinese character. Models are billed and their context is measured in tokens."
+  ja: "大規模言語モデルがテキストを読み書きする最小単位。1単語やその一部、あるいは漢字1文字が1トークンに相当し、課金やコンテキスト長の計測基準になる。"
 source: https://en.wikipedia.org/wiki/Large_language_model

@@ -6,8 +6,8 @@ Posts are CommonMark + GFM, with math and a few directives. The pipeline lives i
 
 ```yaml
 ---
-title: { zh: 标题, en: Title }
-summary: { zh: 摘要, en: Summary }
+title: { zh: 标题, en: Title, ja: タイトル }
+summary: { zh: 摘要, en: Summary, ja: 要約 }
 date: 2026-08-07
 topics: [agent-engineering, dev-practice]   # slugs from entities/topic
 cover: ./cover.jpg                           # required, named cover.<ext>, next to index.md
@@ -36,7 +36,7 @@ The build resolves the song once (`apps/blog/src/app/music/`) and keeps it, as i
 - **Lyrics.** Line-synced lyrics from LRCLib and NetEase Cloud Music. A candidate must carry one of the song's titles and one of its artists (for NetEase, also the artist its artist search returns first, which maps Kenshi Yonezu to 米津玄師), so covers are never taken for it. Its timing is used only within 3 seconds of the song's length. NetEase's lyrics win when they fit and carry Chinese translations; otherwise LRCLib's, with NetEase's translations matched to them by their words (a music video runs longer than the album take NetEase times). Leading credits (`作词 : …`) are dropped. Timing is the source's own. A song with no synced lyrics plays without them, and the build prints a warning.
 - **Corrections.** The JSON is the source of truth once written: fix a line, its time or its translation there. `lyrics.lang` (judged from the script) sets each line's `lang`; `translationLang` says what the translations are in.
 
-Translations are in the page but shown only when the browser's first language (`navigator.languages`) is theirs (Chinese) and differs from the lyrics', whichever edition is open.
+Translations are in the page and shown when the page's active locale matches `translationLang` (currently Chinese) and differs from the lyrics' own language.
 
 ## Headings
 

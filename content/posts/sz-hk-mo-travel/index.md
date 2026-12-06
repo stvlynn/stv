@@ -2,9 +2,11 @@
 title:
   zh: 深圳·香港·澳门一星期单人行小记
   en: A Solo Week in Shenzhen, Hong Kong and Macau
+  ja: "深圳・香港・マカオ 1週間ひとり旅メモ"
 summary:
   zh: 一个人在深圳、香港、澳门晃了一周：从深圳湾到沙头角，从香港铁路博物馆到澳门老街咖啡，记录一路上的城市细节、食物与老友重逢。
   en: A week travelling alone through Shenzhen, Hong Kong and Macau — metro stamps, the giant rubber duck at Shenzhen Bay, the Sha Tau Kok border zone, the Hong Kong Railway Museum, cart noodles and Macau's Café Século. Food, sights, thanks to local friends, and how much a budget trip can hold.
+  ja: "深圳湾から沙頭角、香港鉄道博物館、マカオの路地裏カフェまで、深圳・香港・マカオをひとりで歩いた1週間。街の細部、食べ物、現地で再会した友人たちとの記録。"
 date: 2024-01-25
 tags: [Travel]
 topics: [travel]

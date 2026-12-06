@@ -1,7 +1,9 @@
 term:
   zh: "私有化部署"
   en: "On-premises deployment"
+  ja: "オンプレミス導入"
 definition:
   zh: "把软件装在客户自己的服务器或私有云里运行，数据留在客户内部。企业客户出于安全和合规常常要求这样交付，代价是每家的环境都要单独适配和维护。"
   en: "Installing software on the customer's own servers or private cloud so data stays in-house. Enterprises often require it for security and compliance, at the cost of adapting to and maintaining each customer's environment."
+  ja: "顧客自身のサーバーやプライベートクラウドにソフトウェアを導入し、データを社内に留める提供形態。大企業はセキュリティやコンプライアンスのため求めがちだが、環境ごとの個別対応と保守負担が大きい。"
 source: https://en.wikipedia.org/wiki/On-premises_software

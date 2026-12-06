@@ -2,9 +2,11 @@
 title:
   zh: Telegram Instant View即时预览适配过程记录
   en: Adding Telegram Instant View Support to a Blog
+  ja: "Telegram Instant View対応の実装記録"
 summary:
   zh: 为个人博客适配 Telegram Instant View 的完整过程：编写页面解析规则模板、调试排版细节并提交官方审核。
   en: How to make a site render in Telegram's Instant View — sign in to the Instant View editor, write a template of rules for your domain, then submit at least ten links for review. Templates are maintained by users, and Telegram picks the best one per site by ranking.
+  ja: "個人ブログをTelegram Instant Viewに対応させる全手順。ページ解析テンプレートの作成、レイアウト調整、公式審査への提出まで。"
 date: 2023-08-07
 tags: [Web]
 topics: [web-infra]

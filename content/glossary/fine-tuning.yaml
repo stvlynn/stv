@@ -1,7 +1,9 @@
 term:
   zh: "微调"
   en: "Fine-tuning"
+  ja: "ファインチューニング"
 definition:
   zh: "在已经训练好的模型基础上，用一小批特定数据继续训练，让它更贴合某个任务或某个人的习惯，比如听懂某种口音。"
   en: "Training an already-trained model further on a small, specific dataset so it fits a task or a person better, such as understanding a particular accent."
+  ja: "学習済みモデルに対し、少量の特定データで追加学習を行う手法。特定のタスクや個人の癖（たとえば特定のアクセントの聞き取り）にモデルを適応させる。"
 source: https://en.wikipedia.org/wiki/Fine-tuning_(deep_learning)

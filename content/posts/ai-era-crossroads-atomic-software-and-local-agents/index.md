@@ -2,9 +2,11 @@
 title:
   zh: 当每个人的电脑里都有一个 Agent
   en: When Everyone's Computer Has an Agent
+  ja: "すべての人のパソコンにエージェントが宿るとき"
 summary:
   zh: 几个运行场景乘上几类用户习惯，往往会裂变出几千种细碎需求，让软件开发失去重点。随着轻量高速模型的普及，人人都有一个趁手可用的个人 Agent 已成为新的基础假设。开发者不再需要包办端到端的效果，只需交付包含确定性技术选型、基础规范与组件的原子化标准件，甚至连语音识别模型都能通过日常键盘纠错在本地演进，让用户直接为自己的终端体验与效果负责。
   en: A few runtime environments multiplied by a few kinds of user habits splinter into thousands of small requirements, and software loses its focus. With fast, light models everywhere, a capable personal agent on every machine is the new baseline. Developers no longer own the end-to-end result; they ship atomic standard parts — settled technology choices, conventions and components — and even a speech model can evolve locally from everyday keyboard corrections, so users own their own experience.
+  ja: "わずかな実行環境と利用習慣の組み合わせが何千もの細かい要望を生み、ソフトウェアの焦点をぼやけさせてきた。軽量で高速なモデルが普及した今、個人の手元にエージェントがあることが新しい前提になる。開発者はエンドツーエンドを抱え込むのではなく、確かな技術選定と規約・部品を備えた原子的な標準パーツを届け、ユーザー自身が端末体験に責任を持つ時代へ。"
 date: 2026-11-09
 tags: [AI, Agent, 产品, 微调, 反思]
 topics: [ai-product, agent-engineering, dev-practice]

@@ -17,8 +17,22 @@ import { locales, localizePath, t } from '@shared/i18n';
 </section>
 
 <script is:inline>
-  // GitHub Pages serves one 404 page for every locale; read the locale from the URL.
-  if (location.pathname.startsWith('/en/')) document.documentElement.lang = 'en';
+  // One static 404 page serves every locale; derive the document language from the URL.
+  (() => {
+    const path = location.pathname;
+    const lang = path.startsWith('/blog/') || path === '/blog'
+      ? path.startsWith('/blog/en/') || path === '/blog/en'
+        ? 'en'
+        : path.startsWith('/blog/ja/') || path === '/blog/ja'
+          ? 'ja'
+          : 'zh-CN'
+      : path.startsWith('/ja/') || path === '/ja'
+        ? 'ja'
+        : path.startsWith('/zh/') || path === '/zh'
+          ? 'zh-CN'
+          : 'en';
+    document.documentElement.lang = lang;
+  })();
 </script>
 
 <style>
@@ -61,7 +75,8 @@ import { locales, localizePath, t } from '@shared/i18n';
   }
   /* Only the reader's language shows; the document's lang is set from the URL. */
   :global(html:lang(zh-CN)) .message:not(:lang(zh)),
-  :global(html:lang(en)) .message:not(:lang(en)) {
+  :global(html:lang(en)) .message:not(:lang(en)),
+  :global(html:lang(ja)) .message:not(:lang(ja)) {
     display: none;
   }
   h1 {

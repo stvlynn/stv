@@ -1,7 +1,9 @@
 term:
   zh: "业务本体（Ontology）"
   en: "Ontology"
+  ja: "オントロジー（業務本体）"
 definition:
   zh: "把一家企业的业务梳理成一张结构化的地图：有哪些核心对象（客户、订单、合同……），它们之间怎样关联，各自遵守什么规则。AI 有了这张图，才能准确访问和操作业务数据。"
   en: "A structured map of a business: its core objects (customers, orders, contracts…), how they relate, and the rules each follows. With this map, AI can read and act on business data accurately."
+  ja: "企業の業務を構造化した地図。顧客・注文・契約といった主要オブジェクトと、それらの関係性やルールを定義する。この地図があることで、AIは業務データを正確に読み書きできる。"
 source: https://en.wikipedia.org/wiki/Ontology_(information_science)

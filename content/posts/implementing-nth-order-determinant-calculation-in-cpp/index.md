@@ -2,9 +2,11 @@
 title:
   zh: 使用C++实现n阶行列式的计算
   en: Computing an n-th Order Determinant in C++
+  ja: "C++でn次行列式の計算を実装する"
 summary:
   zh: 按 n 阶行列式的定义，用 n 位 n 进制数遍历所有取法、以逆序数决定符号，用 C++ 实现任意阶行列式的计算，以及踩过的几个坑。
   en: Computing a determinant of any order in C++ straight from the definition — enumerating every selection as an n-digit base-n number and taking the sign from the inversion count — plus the bugs along the way.
+  ja: "n次行列式の定義に従い、n桁のn進数ですべての順列を列挙し転倒数から符号を決定するC++実装と、途中で踏んだバグの記録。"
 date: 2022-10-01
 tags: [Math]
 topics: [math-modeling, dev-practice]

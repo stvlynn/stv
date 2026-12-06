@@ -1,7 +1,9 @@
 term:
   zh: "分叉（Fork）"
   en: "Fork"
+  ja: "フォーク（Fork）"
 definition:
   zh: "开源项目里，有人复制一份代码另起炉灶、独立发展。原项目收紧许可证时，社区或大厂常常基于最后一个开源版本分叉出一个新项目。"
   en: "In open source, copying a project's code to develop it independently. When a project tightens its license, the community or a large vendor often forks the last open version."
+  ja: "オープンソースプロジェクトのコードを複製し、独立して開発を進めること。元のプロジェクトがライセンスを厳格化した際、コミュニティや大手ベンダーが最後のオープン版からフォークする例がよくある。"
 source: https://en.wikipedia.org/wiki/Fork_(software_development)

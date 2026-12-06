@@ -2,9 +2,11 @@
 title:
   zh: 项目
   en: Projects
+  ja: "プロジェクト"
 summary:
   zh: 开源产品、Agent 工具链与开发者社区。
   en: Open-source products, agent tooling, and developer communities.
+  ja: "オープンソース製品、エージェントツール、開発者コミュニティ。"
 order: 2
 lang: zh
 notion: 1343fe3de6dc8061bbf8e4fb38a7c6f2

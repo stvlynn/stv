@@ -1,7 +1,9 @@
 term:
   zh: "职务作品"
   en: "Work for hire"
+  ja: "職務著作"
 definition:
   zh: "员工为完成工作任务而创作的作品。按法律和劳动合同，著作权或使用权通常归公司，离职后带走的只有经验。"
   en: "Work an employee creates as part of their job. By law and contract the rights usually belong to the employer, so the employee leaves with only the experience."
+  ja: "従業員が業務として制作した著作物。法律や雇用契約により著作権や利用権は原則として会社に帰属し、退職時に持ち出せるのは経験だけになる。"
 source: https://en.wikipedia.org/wiki/Work_for_hire

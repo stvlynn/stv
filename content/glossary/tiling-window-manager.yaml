@@ -1,7 +1,9 @@
 term:
   zh: "平铺式窗口管理器"
   en: "Tiling window manager"
+  ja: "タイル型ウィンドウマネージャ"
 definition:
   zh: "自动把窗口排成互不重叠的格子、主要靠键盘操作的窗口管理方式，常见于 Linux 桌面，比如 i3、Hyprland。"
   en: "A window manager that arranges windows in non-overlapping tiles and is driven mainly from the keyboard, common on Linux desktops, such as i3 and Hyprland."
+  ja: "ウィンドウを重ならない格子状に自動配置し、主にキーボードで操作するウィンドウ管理方式。i3やHyprlandなどLinuxデスクトップでよく使われる。"
 source: https://en.wikipedia.org/wiki/Tiling_window_manager

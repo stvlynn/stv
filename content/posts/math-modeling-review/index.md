@@ -2,9 +2,11 @@
 title:
   zh: 第一次数学建模比赛的心得分享
   en: Lessons from My First Mathematical Modeling Contest
+  ja: "初めての数理モデリングコンテスト体験記"
 summary:
   zh: 第一次参加数学建模亚太赛后的经验总结：赛前的自我评估、组队与指导老师、学习路线，比赛中的审题、时间分配、信息与数据获取，以及赛后的整理与复盘。
   en: "What I learned from my first APMCM contest: assessing yourself, building a team and choosing an advisor, what to study, then reading the problem, splitting the time, finding information and data — and what to keep afterwards."
+  ja: "APMCM数理モデリング大会初参加の振り返り。事前の自己評価、チーム編成と指導教員選び、学習ルートから、本番の問題読解・時間配分・データ収集、終了後の復習まで。"
 date: 2022-12-24
 tags: [Essay]
 topics: [learning, math-modeling]

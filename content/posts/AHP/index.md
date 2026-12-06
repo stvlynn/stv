@@ -2,9 +2,11 @@
 title:
   zh: 数学建模-层次分析法(AHP)
   en: "Mathematical Modeling: The Analytic Hierarchy Process (AHP)"
+  ja: "数理モデリング：階層分析法（AHP）"
 summary:
   zh: 层次分析法通过两两比较构造判断矩阵，做一致性检验，再用算术平均、几何平均或特征值法求出各因素的权重，最终完成决策。
   en: AHP builds judgment matrices from pairwise comparisons, checks their consistency, and derives weights by arithmetic mean, geometric mean or the principal eigenvector to reach a decision.
+  ja: "階層分析法（AHP）は一対比較から判断行列を作成し、整合性検定を行ったうえで、算術平均・幾何平均・固有ベクトル法により各要素の重みを求めて意思決定を行う手法。"
 date: 2022-10-12
 tags: [Math]
 topics: [math-modeling]

@@ -2,9 +2,11 @@
 title:
   zh: 微分方程初值问题及matlab代码
   en: Initial Value Problems for ODEs, with MATLAB Code
+  ja: "微分方程式の初期値問題とMATLABコード"
 summary:
   zh: 一阶常微分方程初值问题的三种数值解法：欧拉法、改进欧拉公式与四阶龙格-库塔法，附公式推导结果与 MATLAB 实现。
   en: "Three numerical methods for first-order initial value problems — Euler's method, the improved Euler formula and fourth-order Runge–Kutta — with formulas and MATLAB implementations."
+  ja: "1階常微分方程式の初期値問題に対する3つの数値解法——オイラー法、改良オイラー法、4次ルンゲ＝クッタ法——の数式とMATLAB実装を解説。"
 date: 2022-10-26
 tags: [Math]
 topics: [math-modeling]

@@ -1,13 +1,13 @@
 import type { Env } from '../../env';
-import { HIGHLIGHT_PARAM, isPostId, parseAnchor } from '../../domain/highlight';
+import { DEFAULT_BLOG_LOCALE, HIGHLIGHT_PARAM, isLocale, isPostId, parseAnchor, type Locale } from '../../domain/highlight';
 import { sharePage } from '../../application/share-page';
 import { getHighlights, HIGHLIGHTS_PATH, postHighlight } from './highlights';
 import { getTrack, MUSIC_ROUTE } from './music';
 import { getQuoteCard, QUOTE_CARD_ROUTE } from './quote-card';
 import { fail } from './respond';
 
-/** `/blog[/en]/posts/<post>/` */
-const POST_PAGE = /^\/blog(?:\/(en))?\/posts\/([^/]+)\/$/;
+/** `/blog[/(en|ja)]/posts/<post>/` */
+const POST_PAGE = /^\/blog(?:\/(en|ja))?\/posts\/([^/]+)\/$/;
 
 /**
  * The Worker runs first only on the paths `wrangler.jsonc` lists
@@ -33,7 +33,8 @@ export async function route(request: Request, env: Env, ctx: ExecutionContext): 
   const post = url.pathname.match(POST_PAGE);
   const anchor = parseAnchor(url.searchParams.get(HIGHLIGHT_PARAM));
   if (post && anchor && isPostId(post[2]) && request.method === 'GET') {
-    return sharePage(env, request, post[1] ? 'en' : 'zh', post[2], anchor);
+    const locale: Locale = isLocale(post[1]) ? post[1] : DEFAULT_BLOG_LOCALE;
+    return sharePage(env, request, locale, post[2], anchor);
   }
 
   return env.ASSETS.fetch(request);

@@ -2,9 +2,11 @@
 title:
   zh: 关于
   en: About
+  ja: "私について"
 summary:
   zh: 关于我，以及留在这个角落里的一些文字。
   en: A few words about me and the notes kept in this corner.
+  ja: "私自身について、そしてこの片隅に残したいくつかの言葉。"
 order: 1
 lang: zh
 notion: 1333fe3de6dc813f82d0c7266d0067c1

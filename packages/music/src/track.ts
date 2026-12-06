@@ -43,12 +43,12 @@ export function hasTranslation(lyrics: Lyrics): boolean {
 }
 
 /**
- * Translations are shown to readers whose browser prefers their language
- * (`navigator.languages`, first entry, primary subtag), and never for lyrics
- * sung in the reader's own language.
+ * Translations are shown when the page's active locale matches the
+ * translation's language (primary subtag), and never for lyrics already sung
+ * in that language.
  */
-export function showsTranslation(lyricsLang: string, translationLang: string, languages: readonly string[]): boolean {
-  const reader = languages[0]?.split('-')[0]?.toLowerCase();
+export function showsTranslation(lyricsLang: string, translationLang: string, locale: string): boolean {
+  const reader = locale.split('-')[0]?.toLowerCase();
   return reader === translationLang && reader !== lyricsLang;
 }
 

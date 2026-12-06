@@ -2,9 +2,11 @@
 title:
   zh: AI时代，战时经济下的大厂、初创、个人生存之道
   en: "Surviving AI's Wartime Economy: Big Tech, Startups and Individuals"
+  ja: "AI時代の戦時経済における大手・スタートアップ・個人の生存戦略"
 summary:
   zh: AI 行业像一个战时补贴行业,投资人挑毛病也不会撤资,行业热而个人冷。大厂要想清楚自己在换什么,初创要看方向和位置,个人先稳住可控的部分,再在组织之外积累,并且保留在牌桌上。
   en: AI runs like a subsidized wartime industry — investors complain but never pull out, and the industry is hot while individuals feel cold. Big-tech employees should know what they are trading for, startup joiners should look at direction and position, and individuals should steady what they control, build outside the organization, and stay at the table.
+  ja: "AI業界は投資家が文句を言いながらも資金を引かない戦時補助金経済のようだ。業界は熱いのに個人は冷えている。大手にいるなら何と交換しているかを見極め、スタートアップなら方向と立ち位置を見る。個人は制御できる部分を固め、組織の外で積み上げ、テーブルに居続けること。"
 date: 2026-10-14
 tags: [Essay, AI 市场与组织]
 topics: [career, life]

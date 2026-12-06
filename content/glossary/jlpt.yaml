@@ -1,7 +1,9 @@
 term:
   zh: "日本语能力测试（JLPT）"
   en: "Japanese-Language Proficiency Test"
+  ja: "日本語能力試験（JLPT）"
 definition:
   zh: "面向非日语母语者的标准化日语考试，从 N5 到 N1 共五级，N1 最难。N2 大致对应能读懂报刊、应付日常工作的水平，常被日本大学和企业当作门槛。"
   en: "The standard Japanese exam for non-native speakers, with five levels from N5 to N1 (hardest). N2 roughly means reading newspapers and handling everyday work, and is a common bar for Japanese universities and employers."
+  ja: "日本語を母語としない人向けの標準試験で、N5から最難関のN1まで5段階。N2は新聞を読み日常業務をこなせる水準の目安とされ、日本の大学や企業でよく基準になる。"
 source: https://en.wikipedia.org/wiki/Japanese-Language_Proficiency_Test

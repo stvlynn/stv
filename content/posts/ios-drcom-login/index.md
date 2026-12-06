@@ -2,9 +2,11 @@
 title:
   zh: iOS设备利用快捷指令半自动登录Drcom校园网
   en: Semi-Automatic Drcom Campus Wi-Fi Login on iOS with Shortcuts
+  ja: "iOSショートカットでDrcomキャンパスWi-Fiに半自動ログインする"
 summary:
   zh: 用 iOS 快捷指令打开登录 URL，并设置连上校园 WiFi 时自动执行，实现 Drcom 校园网的半自动登录。
   en: An iOS Shortcut opens the Drcom login URL, and an automation runs it whenever the phone joins the campus Wi-Fi.
+  ja: "iOSのショートカットアプリでログインURLを開き、キャンパスWi-Fi接続時のオートメーションに設定してDrcom認証を半自動化する方法。"
 date: 2022-09-28
 tags: []
 topics: [self-hosting]

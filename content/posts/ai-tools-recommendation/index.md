@@ -2,9 +2,11 @@
 title:
   zh: 不仅仅是ChatGPT：分享一些AI时代的有力工具
   en: "Beyond ChatGPT: Useful Tools for the AI Era"
+  ja: "ChatGPTだけじゃない：AI時代の頼もしいツール紹介"
 summary:
   zh: 本文探讨了AI时代的工具和技术，强调AI技术的突破将简化人机交互，降低使用门槛。讨论了AI的潜在副作用，如专有化、数据控制和隐私侵犯等问题。作者认为，掌握AI工具是适应时代变革的关键，并推荐了一些实用的AI工具，包括ChatGPT、Notion AI、New Bing和Phind等，旨在帮助读者提高学习和工作效率。
   en: AI's breakthrough will make computers easier to use than ever, though it brings risks — proprietary lock-in, concentrated data, privacy abuse. Learning these tools is how to keep up. A tour of practical ones, from ChatGPT and Notion AI to New Bing, Phind and AI paper search.
+  ja: "AIの進歩が人とコンピュータのやり取りをどう変えるか、そして独占やプライバシーのリスクにも触れつつ、ChatGPT、Notion AI、New Bing、Phindなど学習と仕事の効率を上げる実用ツールを紹介。"
 date: 2023-02-27
 tags: [AI]
 topics: [ai-tools]

@@ -2,9 +2,11 @@
 title:
   zh: 记录雅思考试经历与一点学习心得
   en: Two IELTS Attempts and What I Learned
+  ja: "IELTS受験記録と学習のちょっとしたコツ"
 summary:
   zh: 两次雅思考试的复盘：从首考失利到二战提分，总结口语突破、机考与笔试取舍以及备考信息筛选的实用经验。
   en: Two IELTS sittings. The first went badly — little preparation, a fever, and weak speaking. Before the second came speaking lessons and practice tests, and every band rose. What helps most is a clear purpose, attention to grammar and expression, and lots of speaking — plus notes on computer vs. paper tests, sleep schedules and bad information online.
+  ja: "2回のIELTS受験を振り返る。準備不足と発熱で失敗した1回目から、スピーキング強化と模擬演習で全セクションを伸ばした2回目まで、PC受験と紙受験の選び方や情報収集の注意点も。"
 date: 2023-01-06
 tags: [Essay]
 topics: [learning]

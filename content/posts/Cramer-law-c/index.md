@@ -2,9 +2,11 @@
 title:
   zh: 使用C++实现克拉默法则(Cramer's law)
   en: "Cramer's Rule in C++"
+  ja: "C++でクラメルの公式を実装する"
 summary:
   zh: 结合之前写的 n 阶行列式计算代码，用 C++ 实现克拉默法则，求解 n 元一次方程组：x_i = D_i / D。
   en: Building on an earlier n-th order determinant routine, a C++ implementation of Cramer's rule that solves n linear equations as x_i = D_i / D.
+  ja: "以前実装したn次行列式の計算コードを応用し、C++でクラメルの公式を実装してn元連立一次方程式 x_i = D_i / D を解く。"
 date: 2022-10-05
 tags: [Math]
 topics: [math-modeling, dev-practice]

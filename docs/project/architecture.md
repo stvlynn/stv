@@ -5,6 +5,7 @@ content/       ─────► Astro collections ──► apps/blog (routes,
 apps/home/     ──────────────────────────► React homepage and photo snapshot
 Telegram channel ──► stv-stories-bot Worker (apps/home/worker) ──► story issues on stvlynn/stv
 packages/design/ ────────────────────────► Shared typography, colors, motion and material tokens
+packages/i18n/   ────────────────────────► Shared trilingual (en, ja, zh) locale metadata and route helpers
 packages/music/  ────────────────────────► Shared track model, song/lyrics lookup and YouTube embed protocol
 ```
 

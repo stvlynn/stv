@@ -13,8 +13,6 @@ export const en: Record<MessageKey, string> = {
   'theme.dark': 'Dark mode',
   'preferences.open': 'Language and appearance',
   'locale.label': 'Language',
-  'locale.zh': '中文',
-  'locale.en': 'English',
   'topics.all': 'All',
   'topics.label': 'Topics',
   'topics.more': 'More',

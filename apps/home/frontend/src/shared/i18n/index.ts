@@ -11,5 +11,13 @@ export function getCopy(locale: Locale): Dictionary {
   return DICTIONARIES[locale]
 }
 
-export { DEFAULT_LOCALE, isLocale, LOCALE_META, LOCALES, localePath, type Locale } from './locales'
+export {
+  DEFAULT_LOCALE,
+  isLocale,
+  LOCALE_META,
+  LOCALES,
+  localePath,
+  type Locale,
+  type Localized
+} from './locales'
 export type { Dictionary } from './types'

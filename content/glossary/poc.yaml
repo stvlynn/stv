@@ -1,7 +1,9 @@
 term:
   zh: "概念验证（PoC）"
   en: "Proof of concept"
+  ja: "概念実証（PoC）"
 definition:
   zh: "Proof of Concept 的缩写。用一个小规模的原型证明某个方案行得通，通常只跑通主流程，离能上线的生产系统还差很远。"
   en: "A small prototype that shows an approach can work. It usually covers only the main path and is a long way from a production system."
+  ja: "Proof of Concept の略。ある手法が成り立つかを小規模な試作で検証すること。通常は主要フローを通すだけで、本番運用できるシステムとは大きな隔たりがある。"
 source: https://en.wikipedia.org/wiki/Proof_of_concept

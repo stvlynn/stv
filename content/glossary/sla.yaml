@@ -1,7 +1,9 @@
 term:
   zh: "服务等级协议（SLA）"
   en: "Service-level agreement"
+  ja: "サービス品質保証（SLA）"
 definition:
   zh: "Service Level Agreement 的缩写。供应商和客户约定的服务标准，比如可用性要达到 99.9%、故障多久内响应，没做到要赔偿。"
   en: "A contract between a supplier and a customer that sets service standards, such as 99.9% availability or how fast incidents get a response, with compensation when they are missed."
+  ja: "Service Level Agreement の略。稼働率99.9%や障害時の応答時間など、提供者と顧客の間で合意するサービス基準。未達時の補償条件も定められる。"
 source: https://en.wikipedia.org/wiki/Service-level_agreement

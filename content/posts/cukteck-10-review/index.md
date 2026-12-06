@@ -2,9 +2,11 @@
 title:
   zh: 年轻人第一块电表：酷安人均一只酷态科10号移动电源简评&杂谈
   en: "A First Power Meter for Everyone: CUKTECH No. 10 Power Bank Review"
+  ja: "みんなの最初の電力計：CUKTECH 10号モバイルバッテリー簡易レビュー"
 summary:
   zh: 酷态科10号移动电源以其便携的设计和强大的功能受到好评。产品配备6A PD数据线，外观小巧，易于握持，具备120W大功率输出和实时电表显示，方便用户测量充电功率。尽管在实际测试中，三星S23的输出未达到宣传的35W，但整体性能仍能满足日常应急需求，尤其适合笔记本用户和极客。酷态科的产品理念与小米相似，期待未来推出更多优秀产品。
   en: "The CUKTECH No. 10 earns its reputation: a 6A PD cable in the box, a compact grip-friendly body, 120W output and a live power-meter display. A Galaxy S23 didn't reach the advertised 35W, but it covers everyday emergencies and suits laptop users and tinkerers alike."
+  ja: "6A PDケーブル付属、握りやすい小型ボディ、120W高出力とリアルタイム電力表示を備えたCUKTECH 10号をレビュー。Galaxy S23では公称35Wに届かなかったものの、ノートPCユーザーやガジェット好きの必携品。"
 date: 2023-12-12
 tags: [Review]
 topics: [gadgets]

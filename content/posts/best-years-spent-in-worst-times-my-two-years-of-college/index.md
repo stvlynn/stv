@@ -2,9 +2,11 @@
 title:
   zh: 最好的年华献给最糟糕的时光：我两年的大学生活
   en: "My Best Years, Spent on the Worst Times: Two Years of College"
+  ja: "最も良い季節を最も悪い時代へ：私の大学生活2年間"
 summary:
   zh: 这篇文章反思了作者两年的大学生活，表达了对传统教育路径的质疑和对机械行业前景的失望。尽管面临学业压力和个人挑战，作者逐渐找到了一些成长与成就，包括建立社交圈和发展新兴趣。最终，作者感到大学生活在许多方面是无意义的，认为如果没有主动追求兴趣和社交，大学生活将会非常单调和乏味。
   en: Looking back on two years of college — doubting the standard path through Chinese education and losing hope in mechanical engineering. Amid coursework and personal setbacks there was some growth, a circle of friends found online and new interests in AI. Without chasing those, college would have been empty.
+  ja: "大学2年間を振り返り、既定の教育ルートへの疑問と機械分野への失望を綴る。学業や挫折の中でもオンラインの仲間やAIへの関心から成長を見つけ、自ら動かなければ大学生活は空虚だったと気づく記録。"
 date: 2023-06-29
 tags: [Essay]
 topics: [life]

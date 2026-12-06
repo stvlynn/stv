@@ -1,7 +1,9 @@
 term:
   zh: "客户成功"
   en: "Customer success"
+  ja: "カスタマーサクセス"
 definition:
   zh: "企业软件公司里负责客户签约之后的团队，帮客户把产品真正用起来、用出效果，从而续约和增购。"
   en: "The team at an enterprise software company that takes over after a deal is signed, helping customers adopt the product and get results so they renew and buy more."
+  ja: "法人向けソフトウェア企業で契約後の顧客を担当するチーム。製品の定着と成果創出を支援し、継続利用や追加契約につなげる。"
 source: https://en.wikipedia.org/wiki/Customer_success

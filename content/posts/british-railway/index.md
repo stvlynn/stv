@@ -2,9 +2,11 @@
 title:
   zh: 英国铁路系统体验小结
   en: Notes on Riding Britain's Railways
+  ja: "イギリスの鉄道システム体験メモ"
 summary:
   zh: 在英国两周的地铁与火车观察：从 Oyster 卡计费、Piccadilly 与 Elizabeth Line 的反差，到无安检站台背后的社会信任机制。
   en: Two weeks on the London Underground and British trains — a little history, the Oyster card and fares, the Piccadilly and Elizabeth lines, deep city stations and open suburban ones, and how a high-trust society makes stations run without security checks.
+  ja: "イギリス滞在2週間で見えた地下鉄と鉄道の観察記。Oysterカードの運賃設計、ピカデリー線とエリザベス線の対比、手荷物検査のない駅の背後にある社会の信頼構造について。"
 date: 2023-10-27
 tags: [Travel]
 topics: [travel]

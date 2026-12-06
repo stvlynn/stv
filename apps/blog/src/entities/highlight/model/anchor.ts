@@ -1,3 +1,5 @@
+import type { Localized } from '@stv/i18n';
+
 /**
  * A highlight names a passage of a post by position: the block it starts in
  * and the character offset there, the block it ends in and the offset there.
@@ -84,7 +86,7 @@ export function truncate(text: string, length: number): string {
 /** The two highlight cards: `og`, the link preview, and `story`, the portrait card a reader saves. */
 export type QuoteCardLayout = 'og' | 'story';
 
-/** Path of a highlight card under a locale's blog base (`/blog` or `/blog/en`); the Worker draws it. */
+/** Path of a highlight card under a locale's blog base (`/blog`, `/blog/en` or `/blog/ja`); the Worker draws it. */
 export const quoteCardPath = (localeBase: string, layout: QuoteCardLayout, id: string, anchor: Anchor) =>
   `${localeBase}/og/quote/${layout}/${id}/${serializeAnchor(anchor)}.png`;
 
@@ -93,7 +95,7 @@ export const postTextPath = (blogBase: string, id: string) => `${blogBase}/posts
 
 /** What `postTextPath` serves. */
 export interface PostText {
-  title: Record<'zh' | 'en', string>;
-  summary: Record<'zh' | 'en', string>;
+  title: Localized<string>;
+  summary: Localized<string>;
   blocks: string[];
 }

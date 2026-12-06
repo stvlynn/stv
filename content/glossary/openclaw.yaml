@@ -1,7 +1,9 @@
 term:
   zh: "OpenClaw"
   en: "OpenClaw"
+  ja: "OpenClaw"
 definition:
   zh: "一个开源的个人 Agent 项目，以龙虾为吉祥物，2026 年初在国内走红，“装龙虾”就是安装它的俗称。它常驻在本机，通过聊天软件接收指令，替用户操作电脑。"
   en: "An open-source personal agent with a lobster mascot that took off in China in early 2026, where installing it was nicknamed \"installing the lobster\". It runs on your machine and takes instructions through chat apps."
+  ja: "ロブスターをマスコットとするオープンソースの個人向けエージェント。2026年初頭に中国で話題となり、導入することは「ロブスターを入れる」と俗称された。ローカル端末に常駐し、チャットアプリ経由で指示を受けPCを操作する。"
 source: https://stv.pm/blog/posts/openclaw-insights/

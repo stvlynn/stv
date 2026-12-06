@@ -2,9 +2,11 @@
 title:
   zh: AI 时代，开源产品的商业化之路
   en: Monetizing Open Source in the AI Era
+  ja: "AI時代におけるオープンソース製品の商業化の道"
 summary:
   zh: AI 让代码不再稀缺，“开源、免费”也不再构成差异。开源产品要靠什么收费、如何面对大厂：判明并承接真实需求，把系统送进生产，为业务结果负责，并把每一次交付沉淀为持续转动的商业飞轮与难以复现的壁垒。
   en: "When AI makes code abundant, “open source and free” stops being a differentiator. What open-source products can charge for, and how they stand up to big tech: find and own real demand, get systems into production, take responsibility for business outcomes, and turn every delivery into a flywheel and a moat that others can't copy in time."
+  ja: "AIがコードをありふれたものにした今、「オープンソース・無料」は差別化にならない。何に対価をもらい、どう大手に立ち向かうか——本物の需要を見極めて本番へ届け、事業成果に責任を持ち、すべてのデリバリーをフライホイールと堀に変える戦略。"
 date: 2026-11-18
 tags: [AI, Essay]
 topics: [ai-product, ai-market]

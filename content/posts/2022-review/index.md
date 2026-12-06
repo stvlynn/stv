@@ -2,9 +2,11 @@
 title:
   zh: 主观向的2022年度排行榜
   en: My Very Subjective Best of 2022
+  ja: "超主観的な2022年ベストランキング"
 summary:
   zh: 2022年度排行榜由Steven评选，涵盖最佳移动设备（iPhone 13 mini）、最佳穿戴设备（小米手环6nfc）、最佳电脑配件（电脑散热器）、最佳智能家具（小米扫地机器人）、最佳动漫（Lycoris Recoil）、最佳游戏（Stray）、最佳数学工具（SPSSPRO）、最佳社交媒体（Mastodon）、最佳发明（NovelAI和ChatGPT）、最怨种设备（Switch OLED版）、最烂动画（三体）和最烂剧（Stranger Things）。各项评选基于个人体验和主观喜好。
   en: "A personal, unserious ranking of 2022: best phone (iPhone 13 mini), wearable (Mi Band 6 NFC), laptop accessory (a cooling pad), smart home device (a Xiaomi robot vacuum), anime (Lycoris Recoil), game (Stray), math tool (SPSSPRO), social network (Mastodon), inventions (NovelAI and ChatGPT) — plus the biggest regret (Switch OLED), worst animation and worst series."
+  ja: "個人的な体験と好みだけで選んだ2022年ランキング。ベストスマホ（iPhone 13 mini）、ウェアラブル（Mi Band 6 NFC）、PC周辺機器（冷却台）、スマート家電（Xiaomiロボット掃除機）、アニメ（リコリス・リコイル）、ゲーム（Stray）、数理ツール（SPSSPRO）、SNS（Mastodon）、発明（NovelAIとChatGPT）、そして最大の後悔（Switch OLED）やワースト作品まで。"
 date: 2025-01-15
 tags: [Review]
 topics: [culture, gadgets]

@@ -1,5 +1,5 @@
 ---
-import { clock, hasTranslation, type Track } from '@entities/track';
+import { clock, hasTranslation, showsTranslation, type Track } from '@entities/track';
 import { t, type Locale } from '@shared/i18n';
 import { BrandIcon, Icon } from '@shared/ui';
 
@@ -10,8 +10,9 @@ interface Props {
 
 const { locale, track } = Astro.props;
 const { lyrics } = track;
-// Rendered whenever they exist; the browser's language decides whether they show.
+// Translations follow the page's active locale.
 const translated = lyrics ? hasTranslation(lyrics) : false;
+const showTranslation = Boolean(translated && lyrics?.translationLang && showsTranslation(lyrics.lang, lyrics.translationLang, locale));
 const lyricLang = lyrics && lyrics.lang !== 'und' ? lyrics.lang : undefined;
 const labels = { 'data-label-play': t(locale, 'music.play'), 'data-label-pause': t(locale, 'music.pause') };
 const external = { target: '_blank', rel: 'noopener' };
@@ -24,8 +25,7 @@ const external = { target: '_blank', rel: 'noopener' };
     data-music-player
     data-video={track.id}
     data-title={`${track.title} · ${track.artist}`}
-  data-lyrics-lang={lyrics?.lang}
-  data-translation-lang={translated ? lyrics?.translationLang : undefined}
+    data-show-translation={showTranslation ? '' : undefined}
     aria-labelledby="music-title"
   >
     <div class="head">
@@ -92,7 +92,7 @@ const external = { target: '_blank', rel: 'noopener' };
   </section>
 </div>
 
-<div class="dock material-panel" data-material="raised" data-music-dock inert>
+<div class="dock material-panel" data-material="raised" data-music-dock data-show-translation={showTranslation ? '' : undefined} inert>
   {track.artwork && <img class="dock-art" src={track.artwork.src} alt="" width="36" height="36" decoding="async" />}
   <button type="button" class="dock-line" data-dock-return aria-label={t(locale, 'music.backToPlayer')}>
     <span class="dock-now">

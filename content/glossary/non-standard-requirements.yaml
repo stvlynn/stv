@@ -1,6 +1,8 @@
 term:
   zh: "非标需求"
   en: "Custom requests"
+  ja: "個別カスタマイズ要件"
 definition:
   zh: "标准产品覆盖之外、只有个别客户需要的定制要求。接得越多，交付和维护的负担越重，产品也越难保持统一。"
   en: "Requirements outside the standard product that only particular customers need. The more a team takes on, the heavier delivery and maintenance become, and the harder the product is to keep coherent."
+  ja: "標準製品の枠を超え、特定の顧客だけが求める個別の要望。引き受けるほど納品と保守の負荷が増え、製品の一貫性を保ちにくくなる。"

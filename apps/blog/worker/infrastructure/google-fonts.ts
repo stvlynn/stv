@@ -1,3 +1,4 @@
+import type { Locale } from '@stv/i18n';
 import type { Font } from 'satori-worker/standalone';
 
 /**
@@ -13,18 +14,34 @@ interface Face {
   family: string;
 }
 
-export const faces = {
-  display: [
-    { name: 'Fraunces', family: 'Fraunces:opsz,wght,SOFT,WONK@72,400,40,0' },
-    { name: 'Noto Serif SC', family: 'Noto Serif SC:wght@500' },
-  ],
-  label: [
-    { name: 'IBM Plex Sans', family: 'IBM Plex Sans:wght@500' },
-    { name: 'Noto Sans SC', family: 'Noto Sans SC:wght@500' },
-  ],
-} satisfies Record<string, Face[]>;
+const facesFor = (locale: Locale): Record<Role, Face[]> => {
+  const serif =
+    locale === 'ja'
+      ? [
+          { name: 'Noto Serif JP', family: 'Noto Serif JP:wght@500' },
+          { name: 'Noto Serif SC', family: 'Noto Serif SC:wght@500' },
+        ]
+      : [
+          { name: 'Noto Serif SC', family: 'Noto Serif SC:wght@500' },
+          { name: 'Noto Serif JP', family: 'Noto Serif JP:wght@500' },
+        ];
+  const sans =
+    locale === 'ja'
+      ? [
+          { name: 'Noto Sans JP', family: 'Noto Sans JP:wght@500' },
+          { name: 'Noto Sans SC', family: 'Noto Sans SC:wght@500' },
+        ]
+      : [
+          { name: 'Noto Sans SC', family: 'Noto Sans SC:wght@500' },
+          { name: 'Noto Sans JP', family: 'Noto Sans JP:wght@500' },
+        ];
+  return {
+    display: [{ name: 'Fraunces', family: 'Fraunces:opsz,wght,SOFT,WONK@72,400,40,0' }, ...serif],
+    label: [{ name: 'IBM Plex Sans', family: 'IBM Plex Sans:wght@500' }, ...sans],
+  };
+};
 
-export type Role = keyof typeof faces;
+export type Role = 'display' | 'label';
 
 const CSS_API = 'https://fonts.googleapis.com/css2';
 /** A day: the files behind a css2 URL do not change. */
@@ -36,7 +53,7 @@ async function faceFiles(face: Face, text: string): Promise<ArrayBuffer[]> {
   const css = await fetch(url, { cf: { cacheTtl: CACHE_SECONDS, cacheEverything: true } });
   if (!css.ok) throw new Error(`fonts: ${face.name} answered ${css.status}`);
   const sources = [...(await css.text()).matchAll(/src: url\(([^)]+)\) format\('truetype'\)/g)].map((match) => match[1]);
-  if (!sources.length) throw new Error(`fonts: no TrueType source for ${face.name}`);
+  if (!sources.length) return [];
   return Promise.all(
     sources.map(async (source) => {
       const file = await fetch(source, { cf: { cacheTtl: CACHE_SECONDS, cacheEverything: true } });
@@ -47,7 +64,8 @@ async function faceFiles(face: Face, text: string): Promise<ArrayBuffer[]> {
 }
 
 /** Fonts for each role's text, and the `font-family` list naming them in order. */
-export async function loadFonts(text: Record<Role, string>): Promise<{ fonts: Font[]; family: Record<Role, string> }> {
+export async function loadFonts(text: Record<Role, string>, locale: Locale): Promise<{ fonts: Font[]; family: Record<Role, string> }> {
+  const faces = facesFor(locale);
   const fonts: Font[] = [];
   const family = {} as Record<Role, string>;
   for (const role of Object.keys(faces) as Role[]) {
@@ -56,11 +74,13 @@ export async function loadFonts(text: Record<Role, string>): Promise<{ fonts: Fo
     await Promise.all(
       faces[role].map(async (face, order) => {
         const name = `${role} ${face.name}`;
-        for (const data of await faceFiles(face, chars)) fonts.push({ name, data, weight: 400, style: 'normal' });
+        const loaded = await faceFiles(face, chars);
+        if (!loaded.length) return;
+        for (const data of loaded) fonts.push({ name, data, weight: 400, style: 'normal' });
         names[order] = JSON.stringify(name);
       }),
     );
-    family[role] = names.join(', ');
+    family[role] = names.filter(Boolean).join(', ');
   }
   return { fonts, family };
 }

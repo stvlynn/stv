@@ -1,5 +1,5 @@
 import type { Env } from '../../env';
-import { COMMENT_TEXT_LENGTH, isPostId, NOTES_API_PATH, parseAnchor, site, type Locale } from '../../domain/highlight';
+import { COMMENT_TEXT_LENGTH, isLocale, isPostId, NOTES_API_PATH, parseAnchor, site } from '../../domain/highlight';
 import { addNote, listNotes, type AddNoteError } from '../../application/highlights';
 import { cached, forget } from '../../infrastructure/cache';
 import { GiscusError } from '../../infrastructure/giscus';
@@ -49,7 +49,7 @@ export async function postHighlight(request: Request, env: Env): Promise<Respons
     return fail(400, 'BAD_REQUEST', 'The body is not JSON.');
   }
   const anchor = typeof body.anchor === 'string' ? parseAnchor(body.anchor) : undefined;
-  const locale = body.locale === 'en' || body.locale === 'zh' ? (body.locale as Locale) : undefined;
+  const locale = typeof body.locale === 'string' && isLocale(body.locale) ? body.locale : undefined;
   if (typeof body.post !== 'string' || !isPostId(body.post) || !anchor || !locale || typeof body.text !== 'string' || typeof body.session !== 'string' || !body.session) {
     return fail(400, 'BAD_REQUEST', 'Expected `post`, `locale`, `anchor`, `text` and `session`.');
   }

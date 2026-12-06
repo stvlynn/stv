@@ -2,9 +2,11 @@
 title:
   zh: 数学建模-优劣解距离法(TOPSIS)
   en: "Mathematical Modeling: TOPSIS"
+  ja: "数理モデリング：TOPSIS法（理想解類似度法）"
 summary:
   zh: 优劣解距离法（TOPSIS）用于评价类问题：指标正向化、标准化，再按与最优、最劣方案的距离打分，可结合层次分析法给出的权重。
   en: "TOPSIS for evaluation problems: make every indicator benefit-type, normalize the matrix, then score each option by its distance to the ideal and anti-ideal — optionally weighted with AHP."
+  ja: "評価問題に使われるTOPSIS法の解説。指標の正方向化と正規化を行い、理想解・負理想解との距離から各案をスコアリングする。AHPの重み付けとの併用も可能。"
 date: 2022-10-26
 tags: [Math]
 topics: [math-modeling]

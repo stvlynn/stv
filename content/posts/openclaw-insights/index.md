@@ -2,9 +2,11 @@
 title:
   zh: OpenClaw 拆解：为什么一个 Coding Agent 能变成个人基础设施
   en: "Taking Apart OpenClaw: How a Coding Agent Becomes Personal Infrastructure"
+  ja: "OpenClaw解剖：なぜコーディングエージェントが個人インフラになり得るのか"
 summary:
   zh: 结合个人部署实践与源码架构，拆解 OpenClaw 背后的工程取舍：为什么用四个基础工具和 Markdown 技能包取代重型协议，文件化记忆与定时心跳怎样撑起持续在线的交互体验，以及代码成本归零之后开源生态面临的信任考验。
   en: "Drawing on a daily deployment and the source architecture, this teardown examines OpenClaw's core engineering choices: why four primitive tools and Markdown skills beat heavy protocols, how file-backed memory and periodic heartbeats sustain an always-on experience, and how near-zero code cost tests open-source trust."
+  ja: "日々の実運用とソースコードの読解からOpenClawの設計判断を紐解く。重いプロトコルではなく4つの基本ツールとMarkdownスキルを選んだ理由、ファイルベースの記憶と定期ハートビートが支える常駐体験、そしてコード生成コストがゼロに近づく中でのOSSへの信頼の試練。"
 date: 2026-03-01
 tags: [AI, Coding]
 topics: [agent-engineering]

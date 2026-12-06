@@ -2,9 +2,11 @@
 title:
   zh: Cloudflare设置301重定向，附常见问题和解决方法
   en: Setting Up 301 Redirects in Cloudflare, Plus Common Fixes
+  ja: "Cloudflareで301リダイレクトを設定する方法とトラブル対策"
 summary:
   zh: 用 Cloudflare 的 DNS 记录和页面规则设置 301 永久重定向：www 跳转根域名、整站更换域名，以及重定向不生效时的排查。
   en: "301 permanent redirects with Cloudflare DNS and Page Rules: www to the apex domain, moving a whole site to a new domain, and what to check when the redirect doesn't fire."
+  ja: "CloudflareのDNSとPage Rulesを使った301恒久リダイレクトの設定手順。wwwからルートドメインへの転送、サイト全体のドメイン移行、反映されないときの確認ポイント。"
 date: 2022-09-24
 tags: [Web]
 topics: [web-infra]

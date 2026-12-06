@@ -19,8 +19,13 @@ export async function GET(context: APIContext) {
       description: post.data.summary[locale],
       pubDate: post.data.date,
       link: localizePath(locale, postPath(post.id)),
-      // Readers use the original permalink as the item's permanent identifier.
-      customData: `<guid isPermaLink="true">${new URL(`${locale === 'en' ? '/en' : ''}${postPath(post.id)}`, legacyOrigin)}</guid>`,
+      // Chinese and English feeds preserve the original blog.stv.pm permalink as their permanent GUID;
+      // newer locales (ja) use their canonical stv.pm permalink.
+      customData: `<guid isPermaLink="true">${
+        locale === 'zh' || locale === 'en'
+          ? new URL(`${locale === 'en' ? '/en' : ''}${postPath(post.id)}`, legacyOrigin)
+          : new URL(localizePath(locale, postPath(post.id)), context.site!)
+      }</guid>`,
       categories: post.data.topics,
     })),
   });

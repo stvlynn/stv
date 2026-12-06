@@ -1,7 +1,9 @@
 term:
   zh: "黑客松"
   en: "Hackathon"
+  ja: "ハッカソン"
 definition:
   zh: "在一两天里集中组队、从零做出一个可演示作品的编程活动，结束时向评委展示并评奖。"
   en: "A programming event where teams build a working demo from scratch in a day or two, then present it to judges for prizes."
+  ja: "1〜2日の短期間でチームを組み、ゼロから動くプロトタイプを作り上げて審査員に発表し競い合う開発イベント。"
 source: https://en.wikipedia.org/wiki/Hackathon

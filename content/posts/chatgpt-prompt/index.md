@@ -2,9 +2,11 @@
 title:
   zh: ChatGPT调教指南
   en: A Playful Guide to Prompting ChatGPT
+  ja: "ChatGPTプロンプト遊びガイド"
 summary:
   zh: 本文介绍了一些有趣的ChatGPT调教玩法，包括解除使用限制的DAN角色、变身猫娘和野兽先辈的对话风格，以及填词游戏和中文互联网喷子的互动方式。这些玩法旨在展示ChatGPT在不同情境下的表现和创造性。
   en: A collection of playful ChatGPT prompts — the jailbreaking DAN persona, role-play voices from Chinese internet culture, a fill-in-the-blanks meme generator and a one-character troll — showing how the model behaves across scenarios.
+  ja: "制限解除系プロンプトのDANやロールプレイ、穴埋めネタ生成など、さまざまなプロンプトでChatGPTの応答や創造性を試してみた記録。"
 date: 2023-02-23
 tags: [LLM]
 topics: [ai-tools]

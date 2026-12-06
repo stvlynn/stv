@@ -31,9 +31,15 @@ importers:
       '@fontsource-variable/jetbrains-mono':
         specifier: 5.3.0
         version: 5.3.0
+      '@fontsource-variable/noto-sans-jp':
+        specifier: ^5.3.2
+        version: 5.3.2
       '@fontsource-variable/noto-sans-sc':
         specifier: 5.3.1
         version: 5.3.1
+      '@fontsource-variable/noto-serif-jp':
+        specifier: ^5.3.2
+        version: 5.3.2
       '@fontsource-variable/noto-serif-sc':
         specifier: 5.3.1
         version: 5.3.1
@@ -46,6 +52,9 @@ importers:
       '@stv/home':
         specifier: workspace:*
         version: link:../home
+      '@stv/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
       '@stv/music':
         specifier: workspace:*
         version: link:../../packages/music
@@ -173,6 +182,9 @@ importers:
       '@stv/design':
         specifier: workspace:*
         version: link:../../packages/design
+      '@stv/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
       '@stv/music':
         specifier: workspace:*
         version: link:../../packages/music
@@ -246,6 +258,15 @@ importers:
       '@fontsource-variable/jetbrains-mono':
         specifier: 5.3.0
         version: 5.3.0
+
+  packages/i18n:
+    devDependencies:
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: 4.1.11
+        version: 4.1.11(@types/node@22.19.1)(vite@8.4.0(@types/node@22.19.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
   packages/music:
     devDependencies:
@@ -816,8 +837,14 @@ packages:
   '@fontsource-variable/jetbrains-mono@5.3.0':
     resolution: {integrity: sha512-F32xpS2NsGYoQi2ADSkKTgpJj7ozajsGgDJ8woTnqjmIB+dxDIqImjl4pXZVEExu8UFZ2ndhmX18EBS/hdz3Lw==}
 
+  '@fontsource-variable/noto-sans-jp@5.3.2':
+    resolution: {integrity: sha512-cTSTDvPrhRmsn1Ks55chkQ364Tem6a0MVrFhgscMPf62CP6+vK27s3mLSZMyB0hwte7HafZ+g1EBtltPZGaJIA==}
+
   '@fontsource-variable/noto-sans-sc@5.3.1':
     resolution: {integrity: sha512-UB96JJ17HyD5ehEU7Em0hDdh7fvTMB4B4Hzmq5c4QaNwwSLqTrdM2S+coySeBqCkXwh0DxqXT0b0wMrmzorFpQ==}
+
+  '@fontsource-variable/noto-serif-jp@5.3.2':
+    resolution: {integrity: sha512-WS2yK5Em+pdX4omFmg81VdJwNe6tstdddYFX2tZDF80sFuGa5TEspIUhPpIbQDwEkcdJuanMf0WcoxKLipEBnw==}
 
   '@fontsource-variable/noto-serif-sc@5.3.1':
     resolution: {integrity: sha512-aIHcBaL13QctVaJFeT6wqfgO9Rq/cNtD5g2ob4ze59fYPYwacGthnIrHBe83kDpMEB/k6VGtGc6fS99RImcoSQ==}
@@ -4705,7 +4732,11 @@ snapshots:
 
   '@fontsource-variable/jetbrains-mono@5.3.0': {}
 
+  '@fontsource-variable/noto-sans-jp@5.3.2': {}
+
   '@fontsource-variable/noto-sans-sc@5.3.1': {}
+
+  '@fontsource-variable/noto-serif-jp@5.3.2': {}
 
   '@fontsource-variable/noto-serif-sc@5.3.1': {}
 

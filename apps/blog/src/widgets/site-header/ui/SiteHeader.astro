@@ -4,7 +4,7 @@ import { LocaleOptions } from '@features/switch-locale';
 import { ThemeToggle } from '@features/switch-theme';
 import { SearchTrigger } from '@features/search-posts';
 import { Icon, MenuPopover, Signature } from '@shared/ui';
-import { languageTags, locales, localizePath, stripLocale, t, type Locale, type MessageKey } from '@shared/i18n';
+import { LOCALE_META, homeLocalePath, locales, localizePath, stripLocale, t, type Locale } from '@shared/i18n';
 import { site } from '@shared/config';
 
 interface Props {
@@ -20,8 +20,8 @@ const nav = [
 ];
 const languages = locales.map((target) => ({
   href: localizePath(target, current),
-  lang: languageTags[target],
-  name: t(target, `locale.${target}` as MessageKey),
+  lang: LOCALE_META[target].htmlLang,
+  name: LOCALE_META[target].name,
   current: target === locale,
 }));
 ---
@@ -37,7 +37,7 @@ const languages = locales.map((target) => ({
 
     <nav class="nav" aria-label={t(locale, 'nav.primary')} id="site-menu" popover data-material="raised">
       <ul class="links">
-        <li><a href={locale === 'zh' ? '/zh/' : '/'} data-astro-reload>{t(locale, 'nav.home')}</a></li>
+        <li><a href={homeLocalePath(locale)} data-astro-reload>{t(locale, 'nav.home')}</a></li>
         {
           nav.map(({ path, label }) => {
             const active = current === path;

@@ -2,9 +2,11 @@
 title:
   zh: NotionNext：基于Notion和NextJS的开源博客
   en: "NotionNext: An Open-Source Blog Built on Notion and Next.js"
+  ja: "NotionNext：NotionとNext.jsで作るオープンソースブログ"
 summary:
   zh: 作者之前使用树莓派4B托管博客，但因忘记SSH密码和Typecho系统性能问题，决定迁移至Notion平台。选择Notion因其专注于写作且支持AI辅助，适合记录和分享内容。通过NotionNext项目，作者实现了自定义域名的博客搭建，并使用Cloudflare Pages进行部署，利用其全球加速节点提升性能。部署过程包括fork NotionNext仓库、配置环境变量和构建命令，最终实现静态页面的高效托管。
   en: "After forgetting the SSH password of the Raspberry Pi 4B hosting my Typecho blog, I moved writing to Notion — it keeps the focus on writing and has AI assistance built in. With NotionNext the blog runs on a custom domain, exported as static pages on Cloudflare Pages: fork the repo, set environment variables and the build command, deploy."
+  ja: "Raspberry Pi上のTypechoからNotionへ執筆環境を移行し、NotionNextとCloudflare Pagesで独自ドメインの静的ブログを構築・公開するまでの手順。"
 date: 2024-11-04
 tags: [Web]
 topics: [web-infra]

@@ -2,9 +2,11 @@
 title:
   zh: 写一个Python脚本来运行ChatGPT
   en: Calling ChatGPT from a Python Script
+  ja: "PythonスクリプトでChatGPT APIを動かす"
 summary:
   zh: 本文介绍了如何使用Python脚本调用OpenAI的ChatGPT API，包括获取API密钥、安装所需库、编写代码、设置参数以及可能的应用场景。通过示例代码，用户可以了解如何与ChatGPT进行交互，并探索其在客户服务、营销、教育、健康护理和娱乐等领域的潜在应用。
   en: Calling OpenAI's API from Python — getting a key, installing the library, writing the script and tuning its parameters — with example code and a look at uses in support, marketing, education, health care and entertainment.
+  ja: "APIキーの取得からライブラリの導入、コード実装、パラメータ調整まで、PythonからOpenAIのChatGPT APIを呼び出す基本手順と活用シーンを紹介。"
 date: 2023-03-03
 tags: [LLM, AI]
 topics: [ai-tools, dev-practice]

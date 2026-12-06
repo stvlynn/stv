@@ -24,10 +24,13 @@ export async function renderQuoteCard(env: Env, origin: string, { locale, layout
   if (!passage) return undefined;
 
   const title = text.title[locale];
-  const { fonts, family } = await loadFonts({
-    display: `${passage.before}${passage.quote}${passage.after}…`,
-    label: `${title}${kit.host}`,
-  });
+  const { fonts, family } = await loadFonts(
+    {
+      display: `${passage.before}${passage.quote}${passage.after}…`,
+      label: `${title}${kit.host}`,
+    },
+    locale,
+  );
   const qr = layout === 'story' ? encode(highlightUrl(postUrl(locale, id), anchor), { ecc: 'M', border: 0 }).data : undefined;
   return renderPng(quoteCard({ layout, passage, title, kit, family, qr }), CARD_LAYOUTS[layout], fonts);
 }

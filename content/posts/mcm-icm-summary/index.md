@@ -2,9 +2,11 @@
 title:
   zh: 数模美赛MCM/ICM简单小结
   en: A Quick Look Back at the MCM/ICM Modeling Contest
+  ja: "数理モデリング大会MCM/ICMの簡単な振り返り"
 summary:
   zh: 这篇文章总结了作者参加MCM/ICM数学建模比赛的经历，描述了准备不足、比赛期间的挑战以及使用ChatGPT的帮助。作者分享了比赛的各个阶段，包括选题、数据处理和论文撰写，强调了缺乏专业知识和时间压力对表现的影响，同时也反思了比赛的收获和改进之处。
   en: Five days at the MCM/ICM mathematical modeling contest — barely prepared, exams in the middle, and ChatGPT as a teammate. Choosing a problem, hand-labelling data, writing the paper in LaTeX, and what a lack of background and time cost us.
+  ja: "準備不足のまま臨み、試験とも重なった5日間のMCM/ICM参戦記。ChatGPTを相棒に進めた問題選定、データ処理、LaTeX執筆と、基礎と時間不足が響いた反省点。"
 date: 2023-02-21
 tags: [Essay]
 topics: [learning, math-modeling]

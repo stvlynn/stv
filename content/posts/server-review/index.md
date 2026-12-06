@@ -2,9 +2,11 @@
 title:
   zh: 盘点下我这些年用过的服务器（无推广，放心食用）
   en: Every VPS I've Used Over the Years (No Affiliate Links)
+  ja: "これまで使ってきたサーバー総まとめ（アフィリエイトなし）"
 summary:
   zh: 盘点用过的十来家云厂商与 VPS（Cloudcone、DMIT、RackNerd、Vultr、腾讯/阿里云国际及三大云），按稳定性、线路与性价比给出真实评价。
   en: Reviews of the VPS providers I've used — Cloudcone, RackNerd, DMIT, JustHost, Tencent Cloud and Alibaba Cloud International, Vultr, Google Cloud, Azure and AWS — with pros, cons, prices and fit. Cloudcone and DMIT come recommended; be careful with RackNerd and Vultr.
+  ja: "Cloudcone、DMIT、RackNerd、Vultr、Tencent/Alibaba Cloud国際版、三大クラウドまで、実際に契約してきた十数社のVPSを安定性・回線品質・コスパの観点で率直に評価。"
 date: 2023-01-11
 tags: [Review]
 topics: [web-infra]

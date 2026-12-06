@@ -2,9 +2,11 @@
 title:
   zh: 上海四日行小记
   en: Four Days in Shanghai
+  ja: "上海4日間の旅メモ"
 summary:
   zh: 上海四日游记：走过外文书店、外滩、百联 ZX 与几场动漫展，在高度现代化的都市表层之外，也看见了折叠在街角里的另一面。
   en: Four days in Shanghai — the Foreign Languages Bookstore, Jump Café, the Bund, Bailian ZX, a JoJo exhibition and Animate Café. Awed by how developed the city is, and by the decay beneath its glitter, with mixed feelings about the place.
+  ja: "外文書店、外灘、百聯ZX、いくつものアニメ展を巡った上海4日間の記録。高度に発達した大都市のきらびやかな表層の奥に見えた、街角に折り畳まれたもう一つの顔。"
 date: 2023-02-03
 tags: [Travel]
 topics: [travel]

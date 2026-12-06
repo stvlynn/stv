@@ -157,7 +157,7 @@ const { title, summary, date, topics, cover } = post.data;
     letter-spacing: -0.02em;
     font-variation-settings: 'opsz' 96, 'SOFT' 50;
   }
-  :global(:lang(zh)) .featured .title {
+  :global(:is(:lang(zh), :lang(ja))) .featured .title {
     letter-spacing: 0;
   }
   @media (min-width: 900px) {

@@ -2,9 +2,11 @@
 title:
   zh: TpCache引发的Typecho评论delete()报错及解决方法
   en: Fixing the Typecho Comment delete() Error Caused by TpCache
+  ja: "TpCacheが引き起こすTypechoコメントのdelete()エラーと解決法"
 summary:
   zh: 启用 TpCache 后 Typecho 评论会报 delete() 错误：在插件的 delete() 方法里先初始化缓存驱动即可修复。
   en: With TpCache enabled, posting a Typecho comment throws a delete() error. Initializing the cache driver at the top of the plugin's delete() method fixes it.
+  ja: "TpCache有効時にTypechoでコメント投稿するとdelete()エラーが出る問題。プラグインのdelete()メソッド冒頭でキャッシュドライバーを初期化することで解消できる。"
 date: 2022-10-02
 tags: [Web]
 topics: [web-infra]

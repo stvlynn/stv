@@ -23,6 +23,7 @@
   "packageManager": "pnpm@9.0.0",
   "dependencies": {
     "@stv/design": "workspace:*",
+    "@stv/i18n": "workspace:*",
     "@stv/music": "workspace:*",
     "clsx": "2.1.1",
     "lucide-react": "1.40.0",

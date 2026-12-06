@@ -2,9 +2,11 @@
 title:
   zh: 校园网Drcom自动登录脚本(OpenWRT适用)
   en: An Auto-Login Script for Drcom Campus Networks (Works on OpenWrt)
+  ja: "Drcomキャンパスネットワーク自動ログインスクリプト（OpenWrt対応）"
 summary:
   zh: 抓取 Drcom 校园网认证请求，写成检测断网后自动 curl 登录的 shell 脚本，再交给 crontab 每分钟执行，适用于 OpenWRT。
   en: Capture the Drcom portal's login request, turn it into a shell script that logs in with curl whenever the network drops, and let crontab run it every minute — on OpenWrt or any Linux box.
+  ja: "Drcom認証リクエストを取得し、回線切断を検知したらcurlで自動ログインするシェルスクリプトを作成。OpenWrtやLinuxのcrontabで毎分実行する手順。"
 date: 2022-09-04
 tags: [Web]
 topics: [self-hosting]

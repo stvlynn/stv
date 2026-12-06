@@ -2,9 +2,11 @@
 title:
   zh: 使用Cloudflare和Redis优化Typecho站点速度
   en: Speeding Up a Typecho Site with Cloudflare and Redis
+  ja: "CloudflareとRedisでTypechoサイトを高速化する"
 summary:
   zh: 用 Cloudflare 页面规则把全站（后台除外）缓存到 CDN，再用 TpCache 插件配合 Redis 做服务端缓存，提升 Typecho 站点的访问速度。
   en: Cache the whole site (except the admin pages) at the edge with Cloudflare Page Rules, and add server-side caching with the TpCache plugin and Redis, to make a Typecho site faster.
+  ja: "CloudflareのPage Rulesで管理画面以外をCDNキャッシュし、さらにTpCacheプラグインとRedisによるサーバー側キャッシュを組み合わせてTypechoの表示速度を改善する手順。"
 date: 2022-09-15
 tags: [Web]
 topics: [web-infra]

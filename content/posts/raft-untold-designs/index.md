@@ -2,9 +2,11 @@
 title:
   zh: Raft 博客没写的工程细节：多 Agent 群聊靠什么维持秩序
   en: "What the Raft Blog Leaves Out: How Multi-Agent Group Chats Stay Orderly"
+  ja: "Raft公式ブログが書かなかった実装詳細：マルチエージェントのグループチャットはどう秩序を保つのか"
 summary:
   zh: Raft（前身 Slock）的官方博客讲透了产品理念，却留白了工程实现。拆开 raft-computer v1.0.15 源码，能看到多 Agent 群聊维持秩序靠的是任务认领、发言前版本校验、无正文提醒、安全缝隙注入与提示词规章；再往下看，daemon 还借由四级投递回执、故障熔断、本地凭证代理、分块续传迁移与遥测过滤，照看长期运行的 Agent 同事。
   en: "Raft (formerly Slock) articulates its product philosophy clearly while leaving out the implementation. Taking apart raft-computer v1.0.15 reveals how multi-agent chats keep order through task claims, pre-send version checks, content-free notices, safe-gap injection, and prompt-level rules, while the daemon sustains long-running agents with delivery receipts, circuit breakers, a local credential proxy, resumable migration, and filtered telemetry."
+  ja: "Raft（旧Slock）の公式ブログは思想を明快に語る一方、実装には触れていない。raft-computer v1.0.15のソースを読み解くと、タスク引き受け、送信前バージョン検証、本文なし通知、安全な隙間の割り込み、プロンプトルールで秩序を保ち、さらにデーモンが配信確認・サーキットブレーカー・ローカル認証プロキシ・再開可能な移行・フィルタ付きテレメトリで常駐エージェントを支えていることが分かる。"
 date: 2026-08-07
 tags: [AI, Coding, LLM]
 topics: [agent-engineering]

@@ -1,6 +1,8 @@
 term:
   zh: "合并请求（Pull Request）"
   en: "Pull request"
+  ja: "プルリクエスト（Pull Request）"
 definition:
   zh: "在 GitHub 这类平台上，把自己改好的代码提交给项目维护者审阅、请求合并进主分支的方式。"
   en: "On platforms like GitHub, a way to submit your code changes to a project's maintainers for review and ask them to merge it into the main branch."
+  ja: "GitHubなどのプラットフォームで、自分が変更したコードをメンテナーにレビューしてもらい、メインブランチへの取り込みを依頼する仕組み。"

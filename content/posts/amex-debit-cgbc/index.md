@@ -2,9 +2,11 @@
 title:
   zh: 广发美国运通借记卡申请与实测
   en: "China Guangfa Bank's Amex Debit Card: Applying and Testing"
+  ja: "広発銀行アメリカン・エキスプレス・デビットカード申請と実測レビュー"
 summary:
   zh: 广发银行的美国运通借记卡具有人民币结算的优势，申请过程简单，激活后可在国内使用，支持绑定微信和支付宝。虽然在国内商家普及率较低，但可以进行跨境支付，且免去换汇麻烦。缺点包括线下刷卡不便和部分ATM不支持AMEX，建议优先考虑其他主流卡种，如中行的MasterCard借记卡。
   en: CGB's Amex debit card settles in RMB, is easy to apply for, and works in China through WeChat Pay and Alipay. It pays abroad without converting currency, though few merchants and ATMs take Amex. A mainstream card such as Bank of China's Mastercard debit should come first.
+  ja: "人民元決済ができる広発銀行Amexデビットカードの申込手順と使い勝手を検証。WeChat Pay・Alipay連携や越境決済は便利だが、実店舗やATMの対応が少なく、まずは主流カードがおすすめ。"
 date: 2023-02-01
 tags: [Card]
 topics: [finance]

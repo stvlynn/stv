@@ -1,4 +1,4 @@
-import { activeLine, clock, showsTranslation } from '@entities/track';
+import { activeLine, clock } from '@entities/track';
 import { prefersReducedMotion } from '@shared/lib';
 import { PlayerState, YouTubeEmbed } from '@stv/music/youtube-embed';
 
@@ -33,13 +33,6 @@ export function initMusicPlayer(): (() => void) | void {
   const dockTranslation = dock.querySelector<HTMLElement>('[data-dock-translation]');
   const playButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-music-play]')];
   const duration = Number(slider.max);
-
-  const { lyricsLang, translationLang } = root.dataset;
-  if (lyricsLang && translationLang) {
-    const shown = showsTranslation(lyricsLang, translationLang, navigator.languages);
-    root.toggleAttribute('data-show-translation', shown);
-    dock.toggleAttribute('data-show-translation', shown);
-  }
 
   let embed: YouTubeEmbed | null = null;
   let wantsPlay = false;

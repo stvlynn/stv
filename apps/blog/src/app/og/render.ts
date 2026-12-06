@@ -78,7 +78,7 @@ function title(text: string, fit: TextFit, card: Card, fonts: LoadedFonts, width
       fontFamily: fonts.family.display,
       fontSize: fit.size,
       lineHeight: 1.12,
-      letterSpacing: card.locale === 'zh' ? 0 : -0.025 * fit.size,
+      letterSpacing: card.locale === 'en' ? -0.025 * fit.size : 0,
       color: paint('foreground'),
       lineClamp: fit.lines,
     },
@@ -214,7 +214,7 @@ function cardText(card: Card): Parameters<typeof loadFonts>[0] {
 }
 
 export async function renderOgImage(card: Card): Promise<Buffer> {
-  const fonts = await loadFonts(cardText(card));
+  const fonts = await loadFonts(cardText(card), card.locale);
   const text = await satori(div({ position: 'relative', width: WIDTH, height: HEIGHT }, textLayer(card, fonts)), {
     width: WIDTH,
     height: HEIGHT,

@@ -2,9 +2,11 @@
 title:
   zh: 使用C++编写拉格朗日3次插值法
   en: Cubic Lagrange Interpolation in C++
+  ja: "C++で3次ラグランジュ補間を実装する"
 summary:
   zh: 用 C++ 实现拉格朗日 3 次插值：分别计算每个基函数的分子与分母，再加权求和得到 P(x)。
   en: Cubic Lagrange interpolation in C++ — compute each basis polynomial's numerator and denominator separately, then take the weighted sum for P(x).
+  ja: "C++による3次ラグランジュ補間の実装例。各基底多項式の分子と分母を別々に求め、重み付き和として P(x) を算出する。"
 date: 2022-09-23
 tags: [Math]
 topics: [math-modeling, dev-practice]

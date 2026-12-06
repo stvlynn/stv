@@ -1,7 +1,9 @@
 term:
   zh: 检索增强生成
   en: Retrieval-augmented generation
+  ja: "検索拡張生成（RAG）"
 definition:
   zh: 让大模型在回答前先从外部知识库检索相关资料，再把检索结果连同问题一起交给模型生成答案，用来补上模型训练数据之外的知识，并减少编造。
   en: A language model first retrieves relevant passages from an external knowledge base, then answers with them in its context, so it can draw on knowledge beyond its training data and make fewer things up.
+  ja: "大規模言語モデルが回答する前に外部ナレッジベースから関連情報を検索し、その内容を質問と一緒に渡して生成させる手法。学習データ外の知識を補い、ハルシネーションを減らす。"
 source: https://en.wikipedia.org/wiki/Retrieval-augmented_generation

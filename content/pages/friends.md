@@ -2,9 +2,11 @@
 title:
   zh: 友链
   en: Friends
+  ja: "リンク集"
 summary:
   zh: 朋友们的博客与常读的站点。
   en: Blogs by friends and sites worth reading.
+  ja: "友人たちのブログや、よく読んでいるサイト。"
 order: 3
 lang: zh
 notion: 1333fe3de6dc80e3a8aecf3caebdbc14

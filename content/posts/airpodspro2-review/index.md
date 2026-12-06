@@ -2,9 +2,11 @@
 title:
   zh: Airpods Pro 2上手体验
   en: AirPods Pro 2, First Impressions
+  ja: "AirPods Pro 2 ファーストインプレッション"
 summary:
   zh: 换掉用了三年的初代 AirPods Pro，聊聊 USB-C 版 AirPods Pro 2 在降噪、自适应通透、滑动调音和音质上的实际提升。
   en: My last purchase of the year, replacing first-generation AirPods Pro after nearly three years. Same packaging, but a braided cable and USB-C; four new speakers in the case for Find My; excellent noise cancellation with adaptive mode and swipe-to-adjust volume; stronger bass and more detail.
+  ja: "3年使った初代AirPods Proからの買い替え。USB-C版AirPods Pro 2のノイズキャンセリング、適応型オーディオ、スワイプ音量調整、音質の進化をレビュー。"
 date: 2023-12-17
 tags: [Review]
 topics: [gadgets]

@@ -2,9 +2,11 @@
 title:
   zh: 在大厂当产品经理的第一年：为什么越努力，越得不到回报
   en: "My First Year as a PM at Big Tech: Why More Effort Brings Less Return"
+  ja: "大手テックPM一年目：なぜ頑張るほど報われなくなるのか"
 summary:
   zh: 从 ToB 交付、上级转向和组织补位三件事出发，写我在大厂第一年看到的模式：大部分努力的回报默认归别人，想让回报留下来，得先把努力放在自己拥有产权的地方。
   en: "Three stories — B2B delivery, a manager's sudden pivot, and filling gaps for the organization — show the pattern of my first year: by default the return on most effort goes to someone else. To keep it, put your effort where you hold the ownership."
+  ja: "B2Bデリバリー、上司の急な方針転換、組織の穴埋めという3つの経験から見えた構造。ほとんどの努力のリターンは放っておけば他人のものになる。成果を自分の手元に残すには、所有権を持てる場所に力を注ぐ必要がある。"
 date: 2026-09-28
 tags: [职业与组织]
 topics: [career, ai-market]

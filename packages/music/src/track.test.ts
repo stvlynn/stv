@@ -79,13 +79,16 @@ describe('lyricLanguage', () => {
 });
 
 describe('showsTranslation', () => {
-  it('follows the browser’s first language', () => {
-    expect(showsTranslation('ja', 'zh', ['zh-CN', 'en'])).toBe(true);
-    expect(showsTranslation('ja', 'zh', ['en-US', 'zh-CN'])).toBe(false);
-    expect(showsTranslation('ja', 'zh', [])).toBe(false);
+  it('follows the page locale', () => {
+    expect(showsTranslation('ja', 'zh', 'zh')).toBe(true);
+    expect(showsTranslation('ja', 'zh', 'zh-CN')).toBe(true);
+    expect(showsTranslation('ja', 'zh', 'en')).toBe(false);
+    expect(showsTranslation('ja', 'zh', 'ja')).toBe(false);
+    expect(showsTranslation('ja', 'zh', '')).toBe(false);
   });
-  it('shows none for lyrics sung in the reader’s language', () => {
-    expect(showsTranslation('zh', 'zh', ['zh-CN'])).toBe(false);
+  it('shows none for lyrics sung in the page language', () => {
+    expect(showsTranslation('zh', 'zh', 'zh')).toBe(false);
+    expect(showsTranslation('zh', 'zh', 'zh-CN')).toBe(false);
   });
 });
 

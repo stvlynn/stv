@@ -1,6 +1,8 @@
 term:
   zh: "本地优先"
   en: "Local-first"
+  ja: "ローカルファースト"
 definition:
   zh: "一种软件设计思路：数据首先保存在用户自己的设备上，离线也能完整使用，云端只负责同步和备份。"
   en: "A way of designing software where data lives on the user's own device first, the app works fully offline, and the cloud only syncs and backs up."
+  ja: "データをまずユーザー自身の端末に保存し、オフラインでも完全に動作させ、クラウドは同期とバックアップのみを担うソフトウェア設計思想。"

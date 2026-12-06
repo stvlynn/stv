@@ -2,9 +2,11 @@
 title:
   zh: 解线性方程组的直接解法
   en: Direct Methods for Solving Systems of Linear Equations
+  ja: "連立一次方程式の直接解法（MATLAB実装付き）"
 summary:
   zh: 用 MATLAB 实现三种求解线性方程组的直接方法：高斯消去法、列主元消去法和直接三角分解法（LU 分解），附求解公式与代码。
   en: "Three direct methods for linear systems, implemented in MATLAB: Gaussian elimination, partial pivoting and LU decomposition — formulas and code."
+  ja: "ガウスの消去法、部分ピボット選択付き消去法、LU分解という3つの直接解法について、数式とMATLABコードで解説。"
 date: 2022-11-15
 tags: [Math]
 topics: [math-modeling]

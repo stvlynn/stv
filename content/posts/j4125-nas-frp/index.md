@@ -2,9 +2,11 @@
 title:
   zh: 群晖NAS折腾笔记：FRP内网穿透&FTP
   en: "Synology NAS Notes: FRP Tunnelling and FTP"
+  ja: "Synology NAS活用メモ：FRPトンネリングとFTP"
 summary:
   zh: 本文介绍了如何在群晖NAS上配置FRP内网穿透和FTP服务。使用SakuraFrp服务进行内网穿透，并提供了FTP和SFTP的开启教程及连接方法，包括Windows和Linux的连接命令和文件操作指令。
   en: Setting up FRP tunnelling and FTP on a Synology NAS — using SakuraFrp for the tunnel, enabling FTP and SFTP, and connecting and moving files from Windows and Linux.
+  ja: "Synology NASでSakuraFrpによる外部公開とFTP/SFTPサーバーを構築する手順、およびWindows・Linuxからの接続とファイル操作コマンドを紹介。"
 date: 2023-07-07
 tags: [Device]
 topics: [self-hosting]

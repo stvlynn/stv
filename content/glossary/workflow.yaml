@@ -1,6 +1,8 @@
 term:
   zh: "Workflow"
   en: "Workflow"
+  ja: "ワークフロー（Workflow）"
 definition:
   zh: "在 AI 应用里，指事先编排好的固定流程：每一步做什么、调用哪个模型或工具都由人定好。它比自主决策的 Agent 可控，适合要求结果确定的业务。"
   en: "In AI applications, a fixed sequence designed in advance: people decide what each step does and which model or tool it calls. It is more predictable than an autonomous agent and suits work that needs consistent results."
+  ja: "AIアプリケーションにおいて事前に手順を固定した処理フロー。各ステップでどのモデルやツールを呼ぶかを人が決めるため、自律型エージェントより制御しやすく確実性が求められる業務に向く。"

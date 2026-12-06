@@ -8,7 +8,7 @@ import { SearchDialog } from '@features/search-posts';
 import { SiteHeader } from '@widgets/site-header';
 import { SiteFooter } from '@widgets/site-footer';
 import { site } from '@shared/config';
-import { languageTags, locales, localizePath, stripLocale, t, type Locale } from '@shared/i18n';
+import { LOCALE_META, defaultLocale, languageTags, locales, localizePath, stripLocale, t, type Locale } from '@shared/i18n';
 
 interface Props {
   locale: Locale;
@@ -39,7 +39,7 @@ const canonical = new URL(localizePath(locale, path), Astro.site);
     {notFound ? <meta name="robots" content="noindex" /> : <>
       <link rel="canonical" href={canonical} />
       {locales.map((l) => <link rel="alternate" hreflang={languageTags[l]} href={new URL(localizePath(l, path), Astro.site)} />)}
-      <link rel="alternate" hreflang="x-default" href={new URL(localizePath('zh', path), Astro.site)} />
+      <link rel="alternate" hreflang="x-default" href={new URL(localizePath(defaultLocale, path), Astro.site)} />
     </>}
     <link rel="alternate" type="application/rss+xml" title={siteTitle} href={new URL(localizePath(locale, '/rss.xml'), Astro.site)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -48,7 +48,8 @@ const canonical = new URL(localizePath(locale, path), Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={siteTitle} />
-    <meta property="og:locale" content={languageTags[locale].replace('-', '_')} />
+    <meta property="og:locale" content={LOCALE_META[locale].og} />
+    {locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={LOCALE_META[l].og} />)}
     <meta property="og:image" content={new URL(ogImage, Astro.site)} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content={String(OG_IMAGE_SIZE.width)} />

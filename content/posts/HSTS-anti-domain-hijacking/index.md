@@ -2,9 +2,11 @@
 title:
   zh: 一种基于HSTS的防域名劫持的方法
   en: Fighting Domain Hijacking with HSTS
+  ja: "HSTSを活用したドメインハイジャック対策"
 summary:
   zh: 介绍了一种基于HSTS的防域名劫持方法，强调通过在Cloudflare中启用HSTS来强制用户使用HTTPS访问域名，从而解除被劫持状态。文中还提到需要在hstspreload.org登记以确保域名在主流浏览器中的常驻记录。
   en: Enable HSTS in Cloudflare so browsers only reach your domain over HTTPS, which breaks ISP-level hijacking redirects — and submit the domain to hstspreload.org so major browsers ship it preloaded.
+  ja: "CloudflareでHSTSを有効にしてブラウザからのHTTPS接続を強制し、ISPによるハイジャックを回避する方法と、hstspreload.orgへの登録手順を紹介。"
 date: 2023-10-04
 tags: [Web]
 topics: [web-infra]

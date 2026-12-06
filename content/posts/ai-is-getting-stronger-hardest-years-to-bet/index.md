@@ -2,9 +2,11 @@
 title:
   zh: AI 越来越强，我们却进入了最难下注的几年
   en: AI Keeps Getting Stronger, Yet These Are the Hardest Years to Place a Bet
+  ja: "AIは強くなり続けるのに、私たちは最も賭けにくい数年に入った"
 summary:
   zh: 技术已经越过临界点，市场、组织与人的认知仍停留在上一阶段。本文讨论这段可能持续三到五年的过渡期，以及组织摩擦、职业定价、泡沫破裂与便宜筹码如何共同塑造 AI 应用下半场。
   en: The technology has crossed a threshold while markets, organizations and people are still in the previous stage. This essay looks at a transition that may last three to five years, and at how organizational friction, career pricing, bursting bubbles and cheap chips will shape the second half of AI applications.
+  ja: "技術はすでに臨界点を越えたが、市場・組織・人の認識はまだ前の段階にある。3〜5年続きうるこの過渡期において、組織摩擦、キャリアの価格付け、バブルの崩壊と割安なチップがAI応用後半戦をどう形づくるかを考える。"
 date: 2026-09-15
 tags: [AI, Essay]
 topics: [ai-market]

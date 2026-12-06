@@ -2,9 +2,11 @@
 title:
   zh: 树莓派3B+OpenWRT旁路由方案（树莓派通用）
   en: Turning a Raspberry Pi 3B into an OpenWrt Side Router
+  ja: "Raspberry Pi 3BをOpenWrtサイドルーターにする手順"
 summary:
   zh: 把吃灰的树莓派刷成 OpenWRT 当旁路由：下载刷入固件、初次设置、配置 LAN 口与 DHCP，以及访问变慢时的防火墙规则。
   en: "Give an idle Raspberry Pi a job as an OpenWrt side router: flash the firmware, first-time setup, LAN and DHCP configuration, and firewall rules for when browsing gets slow."
+  ja: "眠っていたRaspberry PiにOpenWrtを焼いてサイドルーター化する方法。ファームウェア導入、初期設定、LANとDHCPの構成、通信が遅くなる場合のファイアウォール設定まで。"
 date: 2022-09-14
 tags: [Device]
 topics: [self-hosting]

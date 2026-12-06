@@ -2,9 +2,11 @@
 title:
   zh: 26年总结：23岁的我活在迷茫中
   en: "2026 in Review: At 23, I Am Still Lost"
+  ja: "2026年の振り返り：23歳の私はまだ迷いの中にいる"
 summary:
   zh: 走出校园后完整的头一年：年初在东京跨年、独自过完 23 岁生日，随后经历两次停在半路的客户端产品、接近崩溃的九月，也在下班后的夜里一行行写起自己的代码。到了十二月，手头还没有任何 Offer，心里也还没有做出决断，年初在东京听到的那句“你要过怎样的人生？”依然没有现成答案。
   en: "My first full year out of school: ringing in the new year and spending my 23rd birthday alone in Tokyo, watching two desktop products halt mid-way, surviving a near-breaking September, and spending nights after work writing code of my own. By December, with no offers in hand and no final decision made, the question 'What kind of life do you want to live?' from January in Tokyo still has no ready answer."
+  ja: "大学を出て丸一年。東京での年越しとひとりの23歳の誕生日、途中で止まった2つのデスクトップ製品、崩れかけた9月、そして仕事終わりの夜に一行ずつ書いた自分のコード。12月になってもオファーはなく、決断もまだついていない。年初に東京で耳にした「どんな人生を生きたいのか」という問いに、今も答えは出ていない。"
 date: 2026-12-04
 tags: [Essay, 年终总结, 反思, 职业, 生活]
 topics: [life, career]

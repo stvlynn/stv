@@ -2,9 +2,11 @@
 title:
   zh: 大势已去：Google Bard深度评测
   en: "The Tide Has Turned: An In-Depth Review of Google Bard"
+  ja: "大勢は決した：Google Bard 徹底レビュー"
 summary:
   zh: Google Bard在公测中表现出一定的写作和扩充能力，但在逻辑推理、情感理解和事实准确性方面存在不足。尽管与百度的文心一言相比，Bard达到了“能用”的水平，但作为一家在AI领域深耕多年的公司，Google的这一产品显得不够成熟，尤其是在与微软的竞争中处于劣势。总体来看，Bard仍具备一定的创新和实验价值，值得关注其未来发展。
   en: In its public beta, Bard writes and expands text reasonably well but falls short on reasoning, emotional nuance and factual accuracy. It clears the “usable” bar that Baidu's ERNIE Bot misses, yet for a company with years in AI it feels unfinished — and behind Microsoft. Still worth watching as an experiment.
+  ja: "公開ベータ版Google Bardの文章作成・推論・事実確認の精度を検証。Baiduの文心一言よりは「使える」ものの、長年AIに投資してきたGoogleの製品としては未成熟でMicrosoftに後れを取っている印象。"
 date: 2023-08-21
 tags: [AI, LLM, Review]
 topics: [ai-product]

@@ -1,7 +1,9 @@
 term:
   zh: "精益创业"
   en: "Lean startup"
+  ja: "リーンスタートアップ"
 definition:
   zh: "一种创业方法：先做出最小可用的产品，放到真实用户面前，用数据验证假设，再快速迭代或调整方向，避免在没人要的东西上花太多钱。"
   en: "A method for starting companies: ship a minimum viable product, put it in front of real users, test assumptions with data, then iterate or pivot quickly instead of spending heavily on something nobody wants."
+  ja: "最小限の動く製品（MVP）を素早く作って実際のユーザーに届け、データで仮説を検証しながら改善やピボットを繰り返す起業手法。需要のないものに過大な投資をしないための考え方。"
 source: https://en.wikipedia.org/wiki/Lean_startup
