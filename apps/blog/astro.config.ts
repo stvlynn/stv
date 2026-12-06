@@ -38,7 +38,15 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
-    // The homepage, content and pnpm's shared dependencies live outside this app.
-    server: { fs: { allow: ['.', '../home', '../../content', '../../node_modules'] } },
+    // The homepage, shared packages, content and pnpm's store live outside this app.
+    // Disable FSEvents so Chokidar uses Node's kqueue watcher instead of fsevents@2.3.3,
+    // which drops change events on macOS 26 and prevents live reload.
+    server: {
+      fs: { allow: ['.', '../home', '../../packages', '../../content', '../../node_modules'] },
+      watch: {
+        useFsEvents: false,
+        ignored: ['**/.wrangler/**', '**/dist/**'],
+      },
+    },
   },
 });

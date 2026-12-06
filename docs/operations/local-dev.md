@@ -8,7 +8,7 @@ make dev
 
 Open `http://localhost:4321/` for the homepage, `/ja/` and `/zh/` for its translations, and `/blog/` or `/blog/en/` for the blog. Astro serves embedded HTML, PDF and video at `/blog/posts/<slug>/<file>`.
 
-`make dev` installs workspace dependencies, stops the project's existing Astro dev server, and starts a fresh one. After installing, use `pnpm dev` to start Astro directly.
+`make dev` installs workspace dependencies, stops the project's existing Astro dev server, and starts a fresh one. After installing, use `pnpm dev` to start Astro directly. Edits across `apps/blog`, `apps/home`, `packages/*`, and `content/` reload automatically (`apps/blog/astro.config.ts` disables FSEvents in Vite's watcher so macOS uses Node's kqueue watcher reliably).
 
 ## Writing
 

@@ -5,7 +5,7 @@
  */
 import type { AstroIntegration } from 'astro';
 import { createReadStream, existsSync, readdirSync, mkdirSync, copyFileSync, statSync } from 'node:fs';
-import { extname, join } from 'node:path';
+import { extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { blogBasePath, passthroughAssetExtensions, postsBasePath } from '../../shared/config/site';
 
@@ -30,6 +30,17 @@ export function postAssets(): AstroIntegration {
         postsDir = fileURLToPath(new URL('../../content/posts/', config.root));
       },
       'astro:server:setup': ({ server }) => {
+        let reloadTimer: ReturnType<typeof setTimeout> | undefined;
+        const reloadOnAssetChange = (file: string) => {
+          const rel = relative(postsDir, file);
+          if (rel.startsWith('..') || !isPassthrough(file)) return;
+          clearTimeout(reloadTimer);
+          reloadTimer = setTimeout(() => server.ws.send({ type: 'full-reload' }), 50);
+        };
+        server.watcher.on('change', reloadOnAssetChange);
+        server.watcher.on('add', reloadOnAssetChange);
+        server.watcher.on('unlink', reloadOnAssetChange);
+
         const pattern = new RegExp(`^${publicPostsPath}/([^/]+)/([^/?#]+)`);
         server.middlewares.use((req, res, next) => {
           const match = pattern.exec(decodeURIComponent(req.url ?? ''));
@@ -42,6 +53,7 @@ export function postAssets(): AstroIntegration {
           const end = range?.[2] ? Number(range[2]) : size - 1;
           res.statusCode = range ? 206 : 200;
           res.setHeader('Content-Type', mimeTypes[extname(file).toLowerCase()]);
+          res.setHeader('Cache-Control', 'no-cache');
           res.setHeader('Accept-Ranges', 'bytes');
           res.setHeader('Content-Length', end - start + 1);
           if (range) res.setHeader('Content-Range', `bytes ${start}-${end}/${size}`);
