@@ -3,7 +3,8 @@ import { coverAtLeast, createFetchJson, resolveSong, toTrack } from '@stv/music/
 
 /** Twice the largest size the homepage's player draws a cover at. */
 const COVER_WIDTH = 240;
-const fetchJson = createFetchJson({ timeoutMs: 8_000, limit: 2_000_000 });
+const USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const fetchJson = createFetchJson({ timeoutMs: 8_000, limit: 2_000_000, userAgent: USER_AGENT });
 
 /**
  * A song for the homepage's playlist, resolved on request as the blog's
