@@ -1,14 +1,13 @@
 import { readFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import type { InfoPage } from '@entities/info-page';
-import { readingMinutes, type Post } from '@entities/post';
-import { topicMessage } from '@entities/topic';
-import { formatDate, localizePath, t, type Locale } from '@shared/i18n';
+import type { Post } from '@entities/post';
+import { localizePath, type Locale } from '@shared/i18n';
 
 /** What an Open Graph card shows; one card per page and locale. */
 export type Card =
   | { kind: 'site'; locale: Locale }
-  | { kind: 'post'; locale: Locale; title: string; meta: string[]; topics: string[]; cover: Buffer }
+  | { kind: 'post'; locale: Locale; title: string; cover: Buffer }
   | { kind: 'page'; locale: Locale; title: string };
 
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
@@ -33,8 +32,6 @@ export async function postCard(post: Post, locale: Locale): Promise<Card> {
     kind: 'post',
     locale,
     title: post.data.title[locale],
-    meta: [formatDate(post.data.date, locale), t(locale, 'post.readingTime', { n: readingMinutes(post.body ?? '') })],
-    topics: post.data.topics.map((topic) => t(locale, topicMessage(topic))),
     cover: await readFile(cover),
   };
 }

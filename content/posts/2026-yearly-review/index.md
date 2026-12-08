@@ -11,7 +11,7 @@ date: 2026-12-04
 tags: [Essay, 年终总结, 反思, 职业, 生活]
 topics: [life, career]
 icon: 🌊
-cover: ./cover.png
+cover: ./cover.jpg
 lang: zh
 aiAssisted: true
 music: https://music.youtube.com/watch?v=t7MBzMP4OzY

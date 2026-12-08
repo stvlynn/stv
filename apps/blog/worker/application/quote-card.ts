@@ -27,7 +27,7 @@ export async function renderQuoteCard(env: Env, origin: string, { locale, layout
   const { fonts, family } = await loadFonts(
     {
       display: `${passage.before}${passage.quote}${passage.after}…`,
-      label: `${title}${kit.host}`,
+      label: layout === 'story' ? `${title}${kit.host}` : title,
     },
     locale,
   );

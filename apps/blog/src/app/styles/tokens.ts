@@ -79,20 +79,3 @@ export function parseColor(value: string): Color {
 }
 
 export const rgba = ({ r, g, b, alpha }: Color) => `rgba(${r}, ${g}, ${b}, ${alpha})`;
-
-export interface Shadow {
-  x: number;
-  y: number;
-  blur: number;
-  spread: number;
-  color: string;
-}
-
-/** The layers of a `box-shadow` token, outermost last. */
-export function shadowLayers(value: string): Shadow[] {
-  return value.split(/,(?![^(]*\))/).map((layer) => {
-    const color = layer.match(/(rgb|hsl)a?\([^)]*\)/)![0];
-    const [x, y, blur = 0, spread = 0] = layer.replace(color, '').trim().split(/\s+/).map((length) => parseFloat(length));
-    return { x, y, blur, spread, color };
-  });
-}

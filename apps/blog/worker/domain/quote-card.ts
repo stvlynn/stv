@@ -170,9 +170,8 @@ export function quoteCard(input: CardInput): CardNode {
     return div(page, [
       div({ position: 'absolute', left: spec.margin, top: 64 }, [signature(kit, 36)]),
       quote,
-      div({ position: 'absolute', left: spec.margin, right: spec.margin, bottom: 60, alignItems: 'center', gap: 24, ...label }, [
-        div({ display: 'block', flex: 1, lineClamp: 1 }, title),
-        div({}, kit.host),
+      div({ position: 'absolute', left: spec.margin, right: spec.margin, bottom: 60, ...label }, [
+        div({ display: 'block', lineClamp: 1 }, title),
       ]),
     ]);
   }
