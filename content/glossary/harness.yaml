@@ -1,0 +1,8 @@
+term:
+  zh: "Harness（模型外壳层）"
+  en: "AI Harness"
+  ja: "AIハーネス"
+definition:
+  zh: "在把提示词发送给大语言模型之前，围绕模型搭建的全部传统软件逻辑、数据库、个人档案状态、上下文装配机制与交互界面。它负责把确定性信息稳妥管住，让模型专注推理。"
+  en: "All the surrounding traditional software logic, databases, user state profiles, context assembly, and UI built around an LLM before a prompt is sent, keeping deterministic facts structured so the model can focus on reasoning."
+  ja: "LLMにプロンプトを送る前段に組み込まれる、従来型のソフトウェアロジック、データベース、ユーザー状態管理、コンテキスト組み立て、UI一式の総称。確定情報をソフト側で保持し、モデルを推論に集中させる。"

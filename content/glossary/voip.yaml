@@ -1,0 +1,9 @@
+term:
+  zh: "VoIP（网络电话）"
+  en: "VoIP"
+  ja: "VoIP（インターネット電話）"
+definition:
+  zh: "Voice over Internet Protocol 的缩写，指通过 IP 网络而非传统电话交换机传输语音通话的技术，是现代网络语音与实时音视频通话的基础。"
+  en: "Voice over Internet Protocol: technology that delivers voice communications over IP networks rather than traditional circuit-switched telephone lines."
+  ja: "Voice over Internet Protocolの略。従来の電話交換網ではなくIPネットワーク経由で音声通話を伝送する技術。"
+source: https://en.wikipedia.org/wiki/Voice_over_IP

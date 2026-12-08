@@ -1,0 +1,9 @@
+term:
+  zh: "页面浏览量（PV）"
+  en: "Page View (PV)"
+  ja: "ページビュー（PV）"
+definition:
+  zh: "Page View 的缩写，统计网页被浏览器加载和查看的次数，是门户网站与展示广告时代的通用核心衡量指标。"
+  en: "Page View: the count of times a web page is loaded in a browser, serving as the standard core metric during the web portal and banner-ad era."
+  ja: "Page Viewの略。Webページがブラウザで読み込まれ閲覧された回数を指し、ポータルサイトやバナー広告時代の標準的な評価指標だった。"
+source: https://en.wikipedia.org/wiki/Page_view

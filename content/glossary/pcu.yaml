@@ -1,0 +1,8 @@
+term:
+  zh: "峰值同时在线人数（PCU）"
+  en: "Peak Concurrent Users (PCU)"
+  ja: "最大同時接続ユーザー数（PCU）"
+definition:
+  zh: "Peak Concurrent Users 的缩写，衡量某一时间段内同一时刻同时在线的最高用户数量。相比网页点击量，更适合评估即时通讯与在线游戏的实时负载与活跃粘性。"
+  en: "Peak Concurrent Users: the highest number of users connected simultaneously during a given period, commonly used to measure real-time engagement in instant messaging and online games."
+  ja: "Peak Concurrent Usersの略。一定期間内に同じタイミングでオンラインだった最大ユーザー数を示し、IMやオンラインゲームの実時間利用や定着度の指標として用いられる。"
