@@ -29,8 +29,99 @@ const STEPS_EN = [
   { title: "Exit gate · Gateway injection", text: "Appended to the last user message, used once", lit: ["gate", "gate-far"], accent: BLOCKS },
 ];
 
+/*
+ * The book each step handles, opened in front of the camera once its move has played: `from` is the
+ * part it zooms out of and back into, `pages` the left and right page. A page holds any of a kicker,
+ * a title, a subtitle, a definition, a labelled example and a note.
+ */
+const BOOKS_ZH = {
+  2: {
+    from: "slip",
+    cover: "Source",
+    pages: [
+      { kicker: "Scope · 原始证据", title: "Source", sub: "原始对话、日志、文档、任务证据", body: "Agent Hooks、MCP、HTTP 和 SDK 收到的内容，先原样写进 Source。每个 Scope 各有一条，只管留存证据，记忆交给后面几步提炼。" },
+      { label: "周一上午的一条听写", eg: ["10:24 · Arion 听写", "投递失败按指数退避重试，上限一小时。"], note: "captured · 来自 Agent Hooks" },
+    ],
+  },
+  3: {
+    from: "card-new",
+    cover: "Atomic Memory",
+    pages: [
+      { kicker: "atomic-memory", title: "Atomic Memory", sub: "事实与约束", body: "一条记录只放一件事：一个决定、一条约束、一个事实或下一步。可以显式写入，配好生成模型后也能从 Source 自动抽取。每次修改都会留下新的 Revision。" },
+      { label: "Codex 周三读到的那一条", eg: ["约束", "outbox 投递失败按指数退避重试，上限一小时。"], note: "active · revision 1" },
+    ],
+  },
+  4: {
+    from: "pick-1",
+    cover: "Topic · Experience",
+    pages: [
+      { kicker: "topic-memory", title: "Topic Memory", sub: "主题与摘要", body: "围绕一个主题整理标题、摘要和细节，附上证据来源。后台处理找到匹配的新证据，就更新这份摘要。", label: "主题", eg: ["Arion 记忆门户：采集和存储分开，投递走 outbox。"] },
+      { kicker: "experience", title: "Experience", sub: "经验与教训", body: "记下一次任务的情境、做法、结果和教训。生成的提案先进审核，批准后的版本才参与召回。", label: "教训", eg: ["重试测试要覆盖一小时上限的边界。"] },
+    ],
+  },
+  5: {
+    from: "dream-1",
+    cover: "Profile · Dream",
+    pages: [
+      { kicker: "profile", title: "Profile", sub: "稳定背景", body: "保存这个 Scope 的长期背景和协作偏好，内容很少变动。组装上下文时点名 profile 才会读取。", label: "偏好", eg: ["提交信息用 Conventional Commits。"] },
+      { kicker: "dream", title: "Dream", sub: "生成修订提案", body: "Dream 依据证据为 Prompt、标签、Profile 和 Atomic Memory 起草修订，放进审核队列。有人批准之前，现有记录保持原样。", label: "待审提案", eg: ["合并两条重复的重试约束。"] },
+    ],
+  },
+  6: {
+    from: "budget",
+    cover: "Context Preparation",
+    pages: [
+      { kicker: "PreparedContext", title: "Context Preparation", sub: "Recall · Ranking · Assembly", body: "每次请求现场组装一份上下文：按查询召回 active 记忆和已批准的经验，加上点名的 Profile 和 Topic，排好序后按字节预算裁剪。默认预算 8,000 bytes，结果只用于这一轮，长期记录保持原样。" },
+      { label: "这一轮装进书篮的三条", eg: ["约束 · 指数退避重试，上限一小时", "主题 · Arion 记忆门户", "经验 · 重试测试覆盖上限边界"], note: "随后交给 Agent、Gateway 或 LLM" },
+    ],
+  },
+};
+const BOOKS_EN = {
+  2: {
+    from: "slip",
+    cover: "Source",
+    pages: [
+      { kicker: "Scope · raw evidence", title: "Source", sub: "Chats, logs, documents, task evidence", body: "Whatever Agent Hooks, MCP, HTTP and the SDK receive is written into Source as it is. Each Scope has its own stream. It only keeps the evidence; the next steps distill memory from it." },
+      { label: "A dictation from Monday morning", eg: ["10:24 · Arion dictation", "Retry failed deliveries with exponential backoff, capped at one hour."], note: "captured · via Agent Hooks" },
+    ],
+  },
+  3: {
+    from: "card-new",
+    cover: "Atomic Memory",
+    pages: [
+      { kicker: "atomic-memory", title: "Atomic Memory", sub: "Facts and constraints", body: "One record holds one thing: a decision, a constraint, a fact or a next step. Write it explicitly, or let a configured generation model extract it from Source. Every change leaves a new revision." },
+      { label: "The one Codex reads on Wednesday", eg: ["Constraint", "Retry failed outbox deliveries with exponential backoff, capped at one hour."], note: "active · revision 1" },
+    ],
+  },
+  4: {
+    from: "pick-1",
+    cover: "Topic · Experience",
+    pages: [
+      { kicker: "topic-memory", title: "Topic Memory", sub: "Topics and summaries", body: "A title, summary and details for one topic, with the evidence behind them. Background processing updates it as matching evidence arrives.", label: "Topic", eg: ["Arion memory portal: capture apart from storage, delivery through the outbox."] },
+      { kicker: "experience", title: "Experience", sub: "Lessons learned", body: "Records the situation, action, outcome and lesson of a finished task. Proposals go to review first; only approved versions are recalled.", label: "Lesson", eg: ["Retry tests must cover the one-hour cap."] },
+    ],
+  },
+  5: {
+    from: "dream-1",
+    cover: "Profile · Dream",
+    pages: [
+      { kicker: "profile", title: "Profile", sub: "Stable background", body: "Keeps the Scope's long-lived background and working preferences, which rarely change. Context assembly reads it only when profile is named.", label: "Preference", eg: ["Commit messages follow Conventional Commits."] },
+      { kicker: "dream", title: "Dream", sub: "Revision proposals", body: "Drafts evidence-backed revisions to prompts, tags, the Profile and Atomic Memory, and queues them for review. Until someone approves, existing records stay as they are.", label: "Pending proposal", eg: ["Merge two duplicate retry constraints."] },
+    ],
+  },
+  6: {
+    from: "budget",
+    cover: "Context Preparation",
+    pages: [
+      { kicker: "PreparedContext", title: "Context Preparation", sub: "Recall · Ranking · Assembly", body: "Packed fresh for each request: active memories and approved experiences that match the query, plus any named Profile or Topic, ranked and trimmed to a byte budget, 8,000 bytes by default. It serves one turn; stored records stay unchanged." },
+      { label: "Three items in this turn's basket", eg: ["Constraint · exponential backoff, one-hour cap", "Topic · Arion memory portal", "Experience · retry tests cover the cap"], note: "Then handed to the agent, gateway or LLM" },
+    ],
+  },
+};
+
 export const internals = (host) => {
   const STEPS = pick(STEPS_ZH, STEPS_EN);
+  const BOOKS = pick(BOOKS_ZH, BOOKS_EN);
   host.classList.add("stg-host");
   host.replaceChildren();
   const rows = STEPS.map((s, i) => h("div.ix-row", null, h("span.n", { text: String(i + 1) }), h("div", null, h("b", { text: s.title }), h("span", { text: s.text }))));
@@ -145,6 +236,85 @@ export const internals = (host) => {
     return tween(ms, (p) => setCam({ cx: lerp(from.cx, target.cx, p), cy: lerp(from.cy, target.cy, p), w: Math.min(W0 * 1.04, lerp(from.w, target.w, p) * (1 + bump * Math.sin(Math.PI * p))) }), ease.camera);
   }
 
+  /*
+   * The book a step handles: it zooms out of its part to the front of the camera, tilted like a book
+   * held over a desk, opens on its spine, then lies flat facing us. The cover's back is the left page.
+   */
+  const PW = 470;
+  const PH = 540;
+  const CX = 580 + (host.offsetWidth - 580) / 2;
+  const CY = host.offsetHeight / 2;
+  const TILT = 24;
+  const dim = h("div.ix-dim");
+  const right = h("div.bk-page");
+  const front = h("div.bk-front");
+  const back = h("div.bk-back");
+  const cover = h("div.bk-cover", null, front, back);
+  const bk = h("div.bk", null, right, cover);
+  host.append(h("div.ix-book", null, dim, bk));
+  const leaf = (p) =>
+    h(`div.bk-in${p.title ? "" : ".ex"}`, null,
+      p.kicker && h("p.bk-k", { text: p.kicker }),
+      p.title && h("p.bk-t", { text: p.title }),
+      p.sub && h("p.bk-s", { text: p.sub }),
+      p.body && h("p.bk-b", { text: p.body }),
+      p.eg && h("div.bk-eg", null, p.label && h("span", { text: p.label }), p.eg.map((t) => h("p", { text: t }))),
+      p.note && h("p.bk-n", { text: p.note }));
+  /* x, y: spine centre in host pixels; s: scale; tilt: degrees back; o: how far the cover has opened; a: opacity. */
+  let bs = { x: CX, y: CY, s: 1, tilt: 0, o: 0, a: 0 };
+  const draw = (b) => {
+    bs = b;
+    bk.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px) scale(${b.s.toFixed(4)}) rotateX(${b.tilt.toFixed(2)}deg) translateX(${((-PW / 2) * (1 - b.o)).toFixed(1)}px)`;
+    bk.style.opacity = String(b.a);
+    cover.style.transform = `rotateY(${(-180 * b.o).toFixed(2)}deg)`;
+    dim.style.opacity = String(Math.min(1, b.a * 1.2));
+  };
+  const mix = (from, to, p) => Object.fromEntries(Object.keys(to).map((key) => [key, lerp(from[key], to[key], p)]));
+  /* Where the book sits inside its part, as seen through the current camera. */
+  const origin = (name) => {
+    const hr = host.getBoundingClientRect();
+    const k = hr.width / host.offsetWidth;
+    const r = get(name).getBoundingClientRect();
+    return { x: (r.left + r.width / 2 - hr.left) / k, y: (r.top + r.height / 2 - hr.top) / k, s: Math.max(0.04, r.width / k / PW), tilt: 0, o: 0, a: 0 };
+  };
+  const HELD = { x: CX, y: CY, s: 0.9, tilt: TILT, o: 0, a: 1 };
+  const FLAT = { x: CX, y: CY, s: 1, tilt: 0, o: 1, a: 1 };
+  let shown = 0;
+  draw(bs);
+
+  async function openBook(k, animate) {
+    const b = BOOKS[k];
+    if (!b) return;
+    right.replaceChildren(leaf(b.pages[1]));
+    back.replaceChildren(leaf(b.pages[0]));
+    front.replaceChildren(h("p.bk-ct", { text: b.cover }), h("p.bk-cs", { text: "PowerContext · Scope" }));
+    shown = k;
+    if (!animate || window.STAGE_FAST) return draw(FLAT);
+    const from = origin(b.from);
+    if (!(await tween(850, (p) => draw({ ...mix(from, HELD, p), a: Math.min(1, p * 5) }), ease.camera))) return;
+    if (!(await tween(950, (p) => draw({ ...HELD, o: p })))) return;
+    await tween(650, (p) => draw(mix({ ...HELD, o: 1 }, FLAT, p)), ease.out);
+  }
+
+  /* Back into its part; resolves false if a newer step took over first. */
+  async function closeBook(animate) {
+    if (!shown) return true;
+    const b = BOOKS[shown];
+    if (!animate || window.STAGE_FAST) {
+      shown = 0;
+      draw({ ...bs, a: 0 });
+      return true;
+    }
+    const start = { ...bs };
+    if (!(await tween(380, (p) => draw(mix(start, { ...start, s: HELD.s, tilt: TILT }, p))))) return false;
+    if (!(await tween(560, (p) => draw({ ...bs, o: start.o * (1 - p) })))) return false;
+    const held = { ...bs };
+    const to = origin(b.from);
+    if (!(await tween(650, (p) => draw({ ...mix(held, to, p), a: 1 - Math.max(0, p - 0.7) / 0.3 }), ease.camera))) return false;
+    shown = 0;
+    return true;
+  }
+
   /* What moves on the way into step k. */
   const PLAY = {
     1: async () => {
@@ -202,21 +372,27 @@ export const internals = (host) => {
     cur = k;
     mark(k);
     if (!animate) {
+      closeBook(false);
       pose(k);
-      camTo(k ? REST[k - 1] : overview, 900);
+      camTo(k ? REST[k - 1] : overview, 900).then((done) => done && mine === token && openBook(k, false));
       return;
     }
-    pose(k - 1);
-    camTo(FOCUS[k - 1]);
-    wait(550)
-      .then(() => mine === token && PLAY[k]())
+    closeBook(true)
+      .then((closed) => {
+        if (!closed || mine !== token) return false;
+        pose(k - 1);
+        camTo(FOCUS[k - 1]);
+        return wait(550).then(() => mine === token && PLAY[k]());
+      })
       .then(async (done) => {
         if (mine !== token || done === false) return;
         pose(k);
         if (REST[k - 1] !== FOCUS[k - 1]) {
           await wait(k === STEPS.length ? 300 : 200);
-          if (mine === token) camTo(REST[k - 1], k === STEPS.length ? 1600 : 1100);
+          if (mine !== token || !(await camTo(REST[k - 1], k === STEPS.length ? 1600 : 1100))) return;
         }
+        await wait(350);
+        if (mine === token) openBook(k, true);
       });
   }
 
