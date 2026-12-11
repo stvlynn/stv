@@ -11,17 +11,20 @@ import { DurableObject } from 'cloudflare:workers';
 import type { Env } from '../env';
 import {
   CLOSE_ERROR,
+  CLOSE_POLICY,
   CLOSE_REPLACED,
   KEEPALIVE_PING,
   KEEPALIVE_PONG,
   REPLACED_CLOSE_REASON,
   classifyFrame,
+  countFrame,
   isTalkRemoteRole,
   joinNotices,
   peerFrame,
   peerRole,
   readJoin,
   roleDeparted,
+  type FrameWindow,
   type TalkRemoteRole,
 } from '../domain/talk-remote';
 
@@ -59,6 +62,12 @@ export class TalkRemoteRoom extends DurableObject<Env> {
       ws.close(outcome.refuse.code, outcome.refuse.reason);
       return;
     }
+    const { window, allowed } = countFrame(ws.deserializeAttachment() as FrameWindow | null, Date.now());
+    if (!allowed) {
+      ws.close(CLOSE_POLICY, 'rate limited');
+      return;
+    }
+    ws.serializeAttachment(window);
     const role = this.roleOf(ws);
     if (!role) throw new Error('Talk remote socket has no role tag.');
     this.send(peerRole(role), outcome.relay);

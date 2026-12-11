@@ -28,8 +28,30 @@ export type { RoomFrame, TalkRemoteRole } from '../../src/entities/talk-remote/m
 export const CLOSE_UNSUPPORTED_DATA = 1003;
 /** A text frame longer than {@link MAX_FRAME_LENGTH}. */
 export const CLOSE_MESSAGE_TOO_BIG = 1009;
+/** The socket sent faster than {@link FRAME_BUDGET} allows. */
+export const CLOSE_POLICY = 1008;
 /** The socket failed. Departure is announced once the close is delivered. */
 export const CLOSE_ERROR = 1011;
+
+/**
+ * Frames one socket may relay per window. Drawing sends about one frame per
+ * animation frame (≤ 60/s) and only while the peer link is down; this leaves
+ * room for that and stops a flood.
+ */
+export const FRAME_BUDGET = { frames: 1200, windowMs: 10_000 } as const;
+
+/** A socket's count in its current window, kept in its attachment across hibernation. */
+export interface FrameWindow {
+  start: number;
+  count: number;
+}
+
+/** The window after one more frame at `now`, and whether that frame is within budget. */
+export function countFrame(window: FrameWindow | null, now: number): { window: FrameWindow; allowed: boolean } {
+  const next =
+    window && now - window.start < FRAME_BUDGET.windowMs ? { start: window.start, count: window.count + 1 } : { start: now, count: 1 };
+  return { window: next, allowed: next.count <= FRAME_BUDGET.frames };
+}
 
 /** Sent with `CLOSE_REPLACED`. The contract fixes the code. */
 export const REPLACED_CLOSE_REASON = 'replaced';

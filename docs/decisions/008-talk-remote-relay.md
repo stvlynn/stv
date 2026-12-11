@@ -16,7 +16,7 @@ The site Worker relays each room as a SQLite-backed Durable Object, `TalkRemoteR
 
 The Worker can see ciphertext and the timing of frames. It cannot see commands, the key, or the offer. It does not parse, log or store what a client sends. It wraps each text frame as a `msg` frame and tells each side whether the other role is connected.
 
-Limits: one open socket per role (a newer socket closes the older one), and a text frame over `MAX_FRAME_LENGTH` or a binary frame closes the sender. Clients negotiate the DataChannel over this relay themselves; the Worker stays a room either way.
+Limits: one open socket per role (a newer socket closes the older one), and a text frame over `MAX_FRAME_LENGTH` or a binary frame closes the sender. Against abuse of the endpoint: a client IP may open 20 sockets a minute per Cloudflare location (the `TALK_REMOTE_JOINS` rate-limiting binding; more is 429), and a socket may relay 1,200 frames per 10 seconds (counted in its attachment, so the count survives hibernation; more closes it with 1008). Drawing over the relay stays well under that. A Turnstile check before pairing was considered and left out for now: it would add a network round trip on the presenter's side before every pairing. Clients negotiate the DataChannel over this relay themselves; the Worker stays a room either way.
 
 ## Consequences
 

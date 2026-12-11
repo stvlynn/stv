@@ -19,5 +19,8 @@
   "durable_objects": {
     "bindings": [{ "name": "TALK_REMOTE_ROOMS", "class_name": "TalkRemoteRoom" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TalkRemoteRoom"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TalkRemoteRoom"] }],
+  // Talk remote sockets opened per client IP, per Cloudflare location. A
+  // pairing opens two and a dropped link retries with backoff (≥ 8 s apart).
+  "ratelimits": [{ "name": "TALK_REMOTE_JOINS", "namespace_id": "8001", "simple": { "limit": 20, "period": 60 } }]
 }
