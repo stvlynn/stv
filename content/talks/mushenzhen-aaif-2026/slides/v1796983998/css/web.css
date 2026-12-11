@@ -1,8 +1,8 @@
 /* Web runtime for the deck: stage scaling, slide visibility, transitions, notes. */
 :root { color-scheme: dark; --stage-bg: #070707; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: var(--stage-bg); color: #f5f5f5; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; position: relative; background: var(--stage-bg); color: #f5f5f5; }
 #deck p, #deck h1, #deck h2, #deck h3, #deck h4 { margin: 0; }
-#deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 50% 50%; }
+#deck { position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 50% 50%; }
 #deck > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; }
 #deck > section:not(.active):not(.leaving) { display: none !important; }
 #deck > section.active { z-index: 2; animation: deckIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }

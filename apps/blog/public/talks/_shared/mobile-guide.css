@@ -1,96 +1,88 @@
 /*
- * Mobile onboarding for /talks decks (see mobile-guide.js).
+ * Full-screen onboarding scrim for /talks decks (see mobile-guide.js).
  * Self-contained: no external fonts, images or frameworks.
  */
 
-.mg-dialog {
-  --mg-bg: #ffffff;
-  --mg-fg: #0f172a;
-  --mg-muted: #475569;
-  --mg-line: rgb(15 23 42 / 0.14);
-  --mg-accent: #3b63d6;
-  --mg-accent-fg: #ffffff;
-  --mg-accent-soft: rgb(59 99 214 / 0.28);
-  --mg-device: #0f172a;
-  --mg-screen: #e7ecf7;
+.mg-overlay {
+  --mg-scrim: rgb(6 10 18 / 0.78);
+  --mg-fg: #f8fafc;
+  --mg-muted: rgb(248 250 252 / 0.72);
+  --mg-line: rgb(255 255 255 / 0.24);
+  --mg-outline: rgb(255 255 255 / 0.48);
+  --mg-surface: rgb(255 255 255 / 0.08);
+  --mg-surface-hover: rgb(255 255 255 / 0.14);
+  --mg-accent: #8cb4ff;
+  --mg-accent-soft: rgb(140 180 255 / 0.26);
+  --mg-solid-bg: #ffffff;
+  --mg-solid-fg: #0b1020;
   --mg-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
+  position: fixed;
+  inset: 0;
   box-sizing: border-box;
-  width: min(22rem, calc(100vw - 2rem));
+  width: 100%;
+  height: 100%;
   max-width: none;
-  max-height: calc(100dvh - 2rem);
-  margin: auto;
-  padding: 1.5rem;
-  overflow: auto;
+  max-height: none;
+  margin: 0;
+  padding:
+    max(1.75rem, env(safe-area-inset-top))
+    max(1.5rem, env(safe-area-inset-right))
+    max(2rem, env(safe-area-inset-bottom))
+    max(1.5rem, env(safe-area-inset-left));
+  overflow: hidden;
   border: 0;
-  border-radius: 1.25rem;
-  background: var(--mg-bg);
+  background: var(--mg-scrim);
   color: var(--mg-fg);
-  box-shadow:
-    0 0 0 1px var(--mg-line),
-    0 1.25rem 3rem rgb(0 0 0 / 0.28);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
     "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
   text-align: center;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: contain;
+  user-select: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  .mg-dialog {
-    --mg-bg: #151b2b;
-    --mg-fg: #e8ecf5;
-    --mg-muted: #a3adc2;
-    --mg-line: rgb(232 236 245 / 0.14);
-    --mg-accent: #7c9cf5;
-    --mg-accent-fg: #0b1020;
-    --mg-accent-soft: rgb(124 156 245 / 0.3);
-    --mg-device: #e8ecf5;
-    --mg-screen: #26304a;
-  }
+.mg-overlay[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  animation: mg-fade 220ms ease-out;
 }
 
-.mg-dialog::backdrop {
-  background: rgb(4 7 15 / 0.66);
+.mg-overlay:focus {
+  outline: none;
 }
 
-.mg-dialog[open] {
-  animation: mg-enter 240ms var(--mg-ease);
+.mg-overlay::backdrop {
+  background: transparent;
 }
 
-.mg-dialog[open]::backdrop {
-  animation: mg-fade 240ms ease-out;
-}
-
-.mg-dialog *,
-.mg-dialog *::before,
-.mg-dialog *::after {
+.mg-overlay *,
+.mg-overlay *::before,
+.mg-overlay *::after {
   box-sizing: border-box;
 }
 
-.mg-dialog [hidden] {
-  display: none !important;
-}
-
-/* Layout ------------------------------------------------------------------ */
-
-.mg-content {
-  display: grid;
-  gap: 1.25rem;
-  justify-items: center;
-}
+/* Text and actions -------------------------------------------------------- */
 
 .mg-text {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 0.5rem;
-  width: 100%;
+  justify-items: center;
+  width: min(26rem, 100%);
 }
 
 .mg-title {
   margin: 0;
-  font-size: 1.1875rem;
-  font-weight: 650;
+  font-size: 1.25rem;
+  font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
   text-wrap: balance;
@@ -106,49 +98,33 @@
 .mg-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.75rem;
   justify-content: center;
-  margin-top: 0.75rem;
-}
-
-/* Short landscape screens: illustration beside the text. */
-@media (orientation: landscape) and (max-height: 520px) {
-  .mg-dialog {
-    width: min(36rem, calc(100vw - 2rem));
-    padding: 1.25rem 1.5rem;
-    text-align: start;
-  }
-
-  .mg-content {
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: 1.5rem;
-  }
-
-  .mg-actions {
-    justify-content: flex-start;
-  }
+  margin-top: 0.875rem;
 }
 
 /* Buttons ----------------------------------------------------------------- */
 
 .mg-button {
   appearance: none;
+  min-width: 6.5rem;
   min-height: 2.75rem;
-  padding: 0.625rem 1.25rem;
-  border: 0;
+  padding: 0.625rem 1.375rem;
+  border: 1.5px solid transparent;
   border-radius: 999px;
   background: transparent;
-  color: inherit;
+  color: var(--mg-fg);
   font: inherit;
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition:
     transform 160ms var(--mg-ease),
     background-color 160ms ease,
+    border-color 160ms ease,
     opacity 160ms ease;
 }
 
@@ -156,97 +132,148 @@
   transform: scale(0.97);
 }
 
+.mg-button:focus {
+  outline: none;
+}
+
 .mg-button:focus-visible {
   outline: 2px solid var(--mg-accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
-.mg-button--primary {
-  background: var(--mg-accent);
-  color: var(--mg-accent-fg);
+.mg-button--outline {
+  border-color: var(--mg-outline);
+  background: transparent;
+  color: var(--mg-fg);
 }
 
-.mg-button--quiet {
-  color: var(--mg-muted);
+.mg-button--outline:hover {
+  border-color: var(--mg-fg);
+  background: var(--mg-surface);
 }
 
-/* Rotate illustration ----------------------------------------------------- */
+.mg-button--solid {
+  border-color: var(--mg-solid-bg);
+  background: var(--mg-solid-bg);
+  color: var(--mg-solid-fg);
+}
 
-.mg-visual {
+.mg-button--solid:hover {
+  opacity: 0.92;
+}
+
+/* Stage ------------------------------------------------------------------- */
+
+.mg-stage {
   display: grid;
   place-items: center;
-  min-height: 8.5rem;
 }
+
+/* Rotate phase ------------------------------------------------------------ */
 
 .mg-rotate {
-  position: relative;
   display: grid;
   place-items: center;
-  width: 8.5rem;
-  height: 8.5rem;
+  width: 7.5rem;
+  height: 7.5rem;
 }
 
-.mg-phone {
-  position: relative;
-  width: 3.5rem;
-  height: 6.25rem;
-  border: 0.3125rem solid var(--mg-device);
-  border-radius: 0.875rem;
-  background: var(--mg-screen);
-  animation: mg-rotate 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+.mg-rotate svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-.mg-phone__speaker {
-  position: absolute;
-  top: 0.3125rem;
-  left: 50%;
-  width: 1rem;
-  height: 0.1875rem;
-  border-radius: 999px;
-  background: var(--mg-device);
-  opacity: 0.5;
-  transform: translateX(-50%);
-}
-
-.mg-arrow {
-  position: absolute;
-  top: 0.25rem;
-  right: 0.25rem;
-  width: 2rem;
-  height: 2rem;
+.mg-rotate__arrow {
   color: var(--mg-accent);
 }
 
-/* Tap illustration -------------------------------------------------------- */
+.mg-rotate__phone {
+  transform-origin: 60px 60px;
+  animation: mg-rotate 3s cubic-bezier(0.55, 0, 0.25, 1) infinite;
+}
 
-.mg-device {
+.mg-rotate__body {
+  fill: var(--mg-surface);
+}
+
+/* Tap phase (full-screen split zones) ------------------------------------- */
+
+.mg-overlay[data-phase="tap"] {
+  justify-content: flex-end;
+}
+
+.mg-overlay[data-phase="tap"] .mg-stage {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.mg-overlay[data-phase="tap"] .mg-text {
+  pointer-events: none;
+}
+
+.mg-overlay[data-phase="tap"] .mg-actions button {
+  pointer-events: auto;
+}
+
+.mg-zones {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  width: 13rem;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border: 0.3125rem solid var(--mg-device);
-  border-radius: 0.875rem;
-  background: var(--mg-screen);
+  width: 100%;
+  height: 100%;
+}
+
+.mg-zones::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-inline-start: 1.5px dashed var(--mg-line);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 8%, #000 22%, #000 62%, transparent 78%);
+  mask-image: linear-gradient(to bottom, transparent 8%, #000 22%, #000 62%, transparent 78%);
 }
 
 .mg-zone {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+  padding: 2rem 1rem clamp(8.5rem, 26dvh, 12rem);
+  border: 0;
+  background: transparent;
+  color: var(--mg-fg);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms ease;
 }
 
-.mg-zone--prev {
-  border-inline-end: 1px dashed var(--mg-line);
+.mg-zone:active {
+  background: var(--mg-surface);
+}
+
+.mg-zone:focus {
+  outline: none;
+}
+
+.mg-zone:focus-visible {
+  outline: 2px solid var(--mg-accent);
+  outline-offset: -4px;
 }
 
 .mg-zone__label {
-  position: absolute;
-  bottom: 0.375rem;
-  color: var(--mg-muted);
-  font-size: 0.6875rem;
+  color: var(--mg-fg);
+  font-size: 0.9375rem;
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
 }
 
 .mg-zone--prev .mg-zone__label::before {
@@ -258,8 +285,8 @@
 }
 
 .mg-ripple {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 3.25rem;
+  height: 3.25rem;
   border-radius: 50%;
   background: var(--mg-accent-soft);
   box-shadow: inset 0 0 0 2px var(--mg-accent);
@@ -271,14 +298,79 @@
   animation-delay: 1.2s;
 }
 
-/* Motion ------------------------------------------------------------------ */
+/* Desktop keys phase ------------------------------------------------------ */
 
-@keyframes mg-enter {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem) scale(0.97);
+.mg-keys {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mg-key {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border: 1.5px solid var(--mg-outline);
+  border-radius: 0.875rem;
+  background: var(--mg-surface);
+  color: var(--mg-fg);
+  box-shadow: 0 3px 0 rgb(255 255 255 / 0.18);
+  animation: mg-key-press 2.6s var(--mg-ease) infinite;
+}
+
+.mg-key--next {
+  animation-delay: 1.3s;
+}
+
+.mg-key svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Short landscape screens ------------------------------------------------- */
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .mg-overlay {
+    padding:
+      max(1rem, env(safe-area-inset-top))
+      max(1.5rem, env(safe-area-inset-right))
+      max(1.25rem, env(safe-area-inset-bottom))
+      max(1.5rem, env(safe-area-inset-left));
+  }
+
+  .mg-overlay[open] {
+    gap: 1rem;
+  }
+
+  .mg-rotate {
+    width: 6rem;
+    height: 6rem;
+  }
+
+  .mg-text {
+    gap: 0.25rem;
+  }
+
+  .mg-title {
+    font-size: 1.125rem;
+  }
+
+  .mg-actions {
+    margin-top: 0.5rem;
+  }
+
+  .mg-zone {
+    padding: 1rem 1rem 7.25rem;
+  }
+
+  .mg-zones::before {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 6%, #000 18%, #000 54%, transparent 70%);
+    mask-image: linear-gradient(to bottom, transparent 6%, #000 18%, #000 54%, transparent 70%);
   }
 }
+
+/* Motion ------------------------------------------------------------------ */
 
 @keyframes mg-fade {
   from {
@@ -288,13 +380,14 @@
 
 @keyframes mg-rotate {
   0%,
-  18% {
+  16% {
     transform: rotate(0deg);
   }
-  48%,
-  78% {
-    transform: rotate(-90deg);
+  44%,
+  74% {
+    transform: rotate(90deg);
   }
+  94%,
   100% {
     transform: rotate(0deg);
   }
@@ -303,28 +396,47 @@
 @keyframes mg-tap {
   0% {
     opacity: 0;
-    transform: scale(0.45);
+    transform: scale(0.5);
   }
-  12% {
+  14% {
     opacity: 1;
-    transform: scale(0.85);
+    transform: scale(0.88);
   }
-  45%,
+  46%,
   100% {
     opacity: 0;
     transform: scale(1.35);
   }
 }
 
+@keyframes mg-key-press {
+  0%,
+  34%,
+  100% {
+    border-color: var(--mg-outline);
+    background: var(--mg-surface);
+    transform: translateY(0);
+    box-shadow: 0 3px 0 rgb(255 255 255 / 0.18);
+  }
+  14%,
+  22% {
+    border-color: var(--mg-accent);
+    background: var(--mg-accent-soft);
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.12);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .mg-dialog[open],
-  .mg-dialog[open]::backdrop,
-  .mg-phone,
-  .mg-ripple {
+  .mg-overlay[open],
+  .mg-rotate__phone,
+  .mg-ripple,
+  .mg-key {
     animation: none;
   }
 
-  .mg-button {
+  .mg-button,
+  .mg-zone {
     transition: none;
   }
 
@@ -334,6 +446,6 @@
 
   /* Static cues: the arrow shows the turn, both tap targets stay visible. */
   .mg-ripple {
-    opacity: 0.8;
+    opacity: 0.85;
   }
 }

@@ -1,5 +1,5 @@
 /**
- * Mobile onboarding and tap navigation for /talks decks.
+ * First-entry onboarding and tap navigation for /talks decks.
  *
  * Usage (ES module):
  *
@@ -7,20 +7,25 @@
  *   const touchHandled = mountMobileGuide({ step: (delta) => go(delta), locale: 'en' });
  *   if (!touchHandled) document.addEventListener('click', legacyMouseHandler);
  *
- * Returns `true` on a mobile touch device: the guide owns tap navigation there
- * (left half → step(-1), right half → step(+1)) and the caller must skip its own
- * click handler so a tap does not move twice. Returns `false` elsewhere.
+ * Returns `true` on a mobile device (detected from the user agent): the guide
+ * owns tap navigation there (left half → step(-1), right half → step(+1)) and
+ * the caller must skip its own click handler so a tap does not move twice.
+ * Returns `false` elsewhere.
  *
- * On the first entry per tab it opens a modal dialog: a rotating phone while the
- * page is portrait, then the left/right tap instructions once the viewport turns
- * landscape or the motion sensor reports a stable landscape grip. Every step can
- * be skipped.
+ * On the first entry per tab it covers the deck with a full-screen translucent
+ * overlay:
  *
- * Motion access is requested proactively, with no dedicated control. Where the
- * browser gates it behind `DeviceMotionEvent.requestPermission()` (iOS WebKit),
- * the request runs as the rotate step opens; if it is refused for lack of a user
- * gesture, it is retried once on the next ordinary tap inside the guide. Motion
- * access only adds sensor detection: viewport rotation always works without it.
+ * - Mobile: a rotating phone while the page is portrait (Skip / Next), then the
+ *   left/right tap zones once the viewport turns landscape, the motion sensor
+ *   reports a stable landscape grip, or the reader presses Next. Tapping a zone
+ *   closes the guide and moves in that direction.
+ * - Desktop: the arrow-key hint. An arrow key closes it and still moves.
+ *
+ * Motion access is requested as soon as a mobile user agent is detected, with no
+ * dedicated control. Where the browser gates it behind a user gesture
+ * (`DeviceMotionEvent.requestPermission()` on iOS WebKit) the first request is
+ * refused and retried once on the next ordinary tap. Motion access only adds
+ * sensor detection: viewport rotation always works without it.
  */
 
 /** All user-facing copy, per supported locale. */
@@ -30,6 +35,8 @@ const STRINGS = {
     rotateBody: 'Slides are easier to read in landscape.',
     tapTitle: 'Tap to change slides',
     tapBody: 'Tap the right half for the next slide and the left half for the previous one.',
+    keysTitle: 'Use the arrow keys to change slides',
+    keysBody: 'Press → or click for the next slide, and ← for the previous one.',
     previous: 'Previous',
     next: 'Next',
     skip: 'Skip',
@@ -40,6 +47,8 @@ const STRINGS = {
     rotateBody: '横屏看演讲更清楚。',
     tapTitle: '轻点翻页',
     tapBody: '轻点右半边到下一页，轻点左半边回到上一页。',
+    keysTitle: '用方向键翻页',
+    keysBody: '按 → 或单击到下一页，按 ← 回到上一页。',
     previous: '上一页',
     next: '下一页',
     skip: '跳过',
@@ -53,9 +62,10 @@ const TITLE_ID = 'talks-mobile-guide-title';
 const BODY_ID = 'talks-mobile-guide-body';
 
 const PORTRAIT_QUERY = '(orientation: portrait)';
-const COARSE_QUERY = '(pointer: coarse)';
-const NO_HOVER_QUERY = '(hover: none)';
-const HANDHELD_QUERY = '(max-width: 1024px), (max-height: 600px)';
+const MOBILE_UA = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS|OpenHarmony/i;
+
+/** Desktop keys that close the hint and then reach the deck as usual. */
+const PASS_THROUGH_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown']);
 
 /** Taps on these (or inside them) are never treated as slide navigation. */
 const INTERACTIVE_SELECTOR = [
@@ -118,22 +128,29 @@ export function mountMobileGuide({ step, locale } = {}) {
   if (typeof step !== 'function') {
     throw new TypeError('mountMobileGuide: `step` must be a function');
   }
-  const strings = STRINGS[resolveLocale(locale)];
+  const lang = resolveLocale(locale);
+  const strings = STRINGS[lang];
+  const mobile = isMobileDevice();
 
-  if (!isMobileTouch()) return false;
-  if (mounted) return true;
+  if (mounted) return mobile;
   mounted = true;
 
   const guide = { open: false };
-  installTapNavigation(step, () => guide.open);
+  if (mobile) installTapNavigation(step, () => guide.open);
 
   if (!hasSeenGuide()) {
+    // Ask for motion right away; the rotate step only reads the result.
+    const grip = mobile && matchMedia(PORTRAIT_QUERY).matches ? watchLandscapeGrip() : null;
+    const open = mobile ? openMobileGuide : openDesktopGuide;
     loadStyles().then(
-      () => openGuide(strings, resolveLocale(locale), guide),
-      (error) => console.error('mobile-guide: stylesheet failed to load', error),
+      () => open({ strings, locale: lang, guide, step, grip }),
+      (error) => {
+        grip?.stop();
+        console.error('mobile-guide: stylesheet failed to load', error);
+      },
     );
   }
-  return true;
+  return mobile;
 }
 
 function resolveLocale(locale) {
@@ -148,13 +165,12 @@ function resolveLocale(locale) {
 /* Device detection                                                         */
 /* ------------------------------------------------------------------------ */
 
-function isMobileTouch() {
-  const hasTouch = navigator.maxTouchPoints > 0 || 'ontouchstart' in window;
-  if (!hasTouch) return false;
-  const coarse = matchMedia(COARSE_QUERY).matches;
-  const noHover = matchMedia(NO_HOVER_QUERY).matches;
-  const handheld = matchMedia(HANDHELD_QUERY).matches;
-  return coarse && (noHover || handheld);
+function isMobileDevice() {
+  if (navigator.userAgentData?.mobile) return true;
+  const ua = navigator.userAgent;
+  if (MOBILE_UA.test(ua)) return true;
+  // iPadOS reports a desktop Safari user agent; multi-touch gives it away.
+  return /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
 }
 
 /* ------------------------------------------------------------------------ */
@@ -349,9 +365,9 @@ function classifyPermissionError(error) {
 }
 
 /**
- * Proactive motion permission for the rotate step: one immediate request, plus
- * at most one automatic retry on the first ordinary trusted tap when the first
- * call was refused for lack of user activation. Taps on buttons (Skip) never
+ * Proactive motion permission: one immediate request, plus at most one
+ * automatic retry on the first ordinary trusted tap when the first call was
+ * refused for lack of user activation. Taps on buttons (Skip, Next) never
  * trigger the retry. `cancel()` drops the pending retry and ignores any answer
  * still in flight.
  */
@@ -399,7 +415,7 @@ function createMotionPermission(onGranted) {
       if (touch && event.touches.length > 0) return; // still a multi-touch gesture
       const { clientX, clientY } = point(event);
       if (Math.hypot(clientX - start.x, clientY - start.y) > TAP_SLOP) return;
-      if (isButtonTarget(event)) return; // dismissing the guide, not an ordinary tap
+      if (isButtonTarget(event)) return; // leaving the rotate step, not an ordinary tap
       disarm();
       request(ticket);
     }
@@ -433,77 +449,85 @@ function isButtonTarget(event) {
     .some((node) => node instanceof Element && node.matches('button, [role="button"]'));
 }
 
+/**
+ * Starts motion-based landscape detection now. `detected` turns true once the
+ * phone is held sideways; `onDetected` registers the single listener for that.
+ */
+function watchLandscapeGrip() {
+  let detected = false;
+  let listener = null;
+  const detector = createRotationDetector(() => {
+    detected = true;
+    listener?.();
+  });
+  const permission = createMotionPermission(() => detector.start());
+
+  const support = motionSupport();
+  if (support === 'available') detector.start();
+  else if (support === 'permission') permission.start();
+
+  return {
+    get detected() {
+      return detected;
+    },
+    onDetected(callback) {
+      listener = callback;
+    },
+    stop() {
+      listener = null;
+      permission.cancel();
+      detector.stop();
+    },
+  };
+}
+
 /* ------------------------------------------------------------------------ */
-/* Dialog                                                                   */
+/* Overlay                                                                  */
 /* ------------------------------------------------------------------------ */
 
-function openGuide(strings, locale, guide) {
-  const returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-  const portrait = matchMedia(PORTRAIT_QUERY);
-  let phase = null;
-
-  const visual = el('div', { class: 'mg-visual', 'aria-hidden': 'true' });
+/**
+ * A full-screen modal overlay with one phase shown at a time. The overlay
+ * itself takes focus on open, so no button shows a focus ring until the reader
+ * moves focus with the keyboard.
+ */
+function createOverlay({ locale, guide, onCleanup }) {
+  const stage = el('div', { class: 'mg-stage', 'aria-hidden': 'true' });
   const title = el('h2', { id: TITLE_ID, class: 'mg-title' });
   const body = el('p', { id: BODY_ID, class: 'mg-body' });
   const actions = el('div', { class: 'mg-actions' });
-  const text = el('div', { class: 'mg-text' }, [title, body, actions]);
 
   const dialog = el(
     'dialog',
     {
-      class: 'mg-dialog',
+      class: 'mg-overlay',
       lang: locale,
+      tabindex: '-1',
+      autofocus: '',
       'data-mobile-guide': '',
       'aria-labelledby': TITLE_ID,
       'aria-describedby': BODY_ID,
     },
-    [el('div', { class: 'mg-content' }, [visual, text])],
+    [stage, el('div', { class: 'mg-text' }, [title, body, actions])],
   );
 
-  const skipButton = button(strings.skip, 'mg-button mg-button--quiet', close);
-  const doneButton = button(strings.done, 'mg-button mg-button--primary', close);
-  doneButton.setAttribute('aria-describedby', BODY_ID);
-
-  const support = motionSupport();
-  const detector = createRotationDetector(() => showTap());
-  const motionPermission = createMotionPermission(() => detector.start());
-
-  function showRotate() {
-    phase = 'rotate';
+  function show({ phase, heading, text, visual, interactive = false, buttons }) {
+    const focusLost = dialog.open && dialog.contains(document.activeElement) && document.activeElement !== dialog;
     dialog.dataset.phase = phase;
-    title.textContent = strings.rotateTitle;
-    body.textContent = strings.rotateBody;
-    visual.replaceChildren(rotateVisual());
-    actions.replaceChildren(skipButton);
-    if (support === 'available') detector.start();
-    else if (support === 'permission') motionPermission.start();
-  }
-
-  function showTap() {
-    if (phase === 'tap') return;
-    phase = 'tap';
-    dialog.dataset.phase = phase;
-    motionPermission.cancel();
-    detector.stop();
-    title.textContent = strings.tapTitle;
-    body.textContent = strings.tapBody;
-    visual.replaceChildren(tapVisual(strings));
-    actions.replaceChildren(skipButton, doneButton);
-    if (dialog.open) doneButton.focus();
-  }
-
-  function onOrientationChange(event) {
-    if (!event.matches) showTap();
+    title.textContent = heading;
+    body.textContent = text;
+    stage.toggleAttribute('aria-hidden', !interactive);
+    stage.replaceChildren(visual);
+    actions.replaceChildren(...buttons);
+    if (focusLost && !dialog.contains(document.activeElement)) {
+      dialog.focus({ preventScroll: true });
+    }
   }
 
   function cleanup() {
     if (!guide.open) return;
     guide.open = false;
-    motionPermission.cancel();
-    detector.stop();
-    portrait.removeEventListener('change', onOrientationChange);
+    onCleanup();
     dialog.remove();
-    if (returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
   }
 
   function close() {
@@ -511,45 +535,173 @@ function openGuide(strings, locale, guide) {
     cleanup();
   }
 
-  // Escape and the Android back gesture skip the guide.
+  // Escape and the Android back gesture close the guide.
   dialog.addEventListener('cancel', (event) => {
     event.preventDefault();
     close();
   });
   dialog.addEventListener('close', cleanup);
 
-  if (portrait.matches) showRotate();
-  else showTap();
-  portrait.addEventListener('change', onOrientationChange);
+  function open() {
+    document.body.append(dialog);
+    guide.open = true;
+    markGuideSeen();
+    dialog.showModal();
+    dialog.focus({ preventScroll: true });
+  }
 
-  document.body.append(dialog);
-  guide.open = true;
-  markGuideSeen();
-  dialog.showModal();
-  (phase === 'tap' ? doneButton : skipButton).focus();
+  return { dialog, show, close, open };
+}
+
+/* ------------------------------------------------------------------------ */
+/* Mobile guide                                                             */
+/* ------------------------------------------------------------------------ */
+
+function openMobileGuide({ strings, locale, guide, step, grip }) {
+  const portrait = matchMedia(PORTRAIT_QUERY);
+  let phase = null;
+
+  const overlay = createOverlay({ locale, guide, onCleanup: stopWatching });
+  const skipButton = button(strings.skip, 'mg-button mg-button--outline', overlay.close);
+  const nextButton = button(strings.next, 'mg-button mg-button--solid', showTap);
+  const doneButton = button(strings.done, 'mg-button mg-button--solid', overlay.close);
+
+  function showRotate() {
+    phase = 'rotate';
+    overlay.show({
+      phase,
+      heading: strings.rotateTitle,
+      text: strings.rotateBody,
+      visual: rotateVisual(),
+      buttons: [skipButton, nextButton],
+    });
+  }
+
+  function showTap() {
+    if (phase === 'tap') return;
+    phase = 'tap';
+    stopWatching();
+    overlay.show({
+      phase,
+      heading: strings.tapTitle,
+      text: strings.tapBody,
+      visual: tapZones(strings, (delta) => {
+        overlay.close();
+        step(delta);
+      }),
+      interactive: true,
+      buttons: [doneButton],
+    });
+  }
+
+  function onOrientationChange(event) {
+    if (!event.matches) showTap();
+  }
+
+  function stopWatching() {
+    grip?.stop();
+    portrait.removeEventListener('change', onOrientationChange);
+  }
+
+  if (portrait.matches && !grip?.detected) {
+    showRotate();
+    portrait.addEventListener('change', onOrientationChange);
+    grip?.onDetected(showTap);
+  } else {
+    showTap();
+  }
+  overlay.open();
 }
 
 function rotateVisual() {
+  // Phone turns 90° clockwise about (60, 60); the 90° arc runs clockwise over
+  // the top with its arrowhead aligned to the incoming curve.
   const wrap = el('div', { class: 'mg-rotate' });
   wrap.innerHTML =
-    '<div class="mg-phone"><span class="mg-phone__speaker"></span></div>' +
-    '<svg class="mg-arrow" viewBox="0 0 48 48" fill="none" stroke="currentColor" ' +
-    'stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
-    '<path d="M12 30a14 14 0 0 1 22-16"/><path d="M35 6v9h-9"/></svg>';
+    '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" ' +
+    'stroke-linecap="round" stroke-linejoin="round">' +
+    '<path class="mg-rotate__arrow" stroke-width="4" ' +
+    'd="M26.06 26.06A48 48 0 0 1 93.94 26.06M91.64 16.84L93.94 26.06L84.46 25.4"/>' +
+    '<g class="mg-rotate__phone">' +
+    '<rect class="mg-rotate__body" x="42" y="28" width="36" height="64" rx="7" stroke-width="4"/>' +
+    '<path d="M56 35h8" stroke-width="3"/>' +
+    '</g></svg>';
   return wrap;
 }
 
-function tapVisual(strings) {
-  const zone = (modifier, label) =>
-    el('div', { class: `mg-zone mg-zone--${modifier}` }, [
-      el('span', { class: 'mg-ripple' }),
+function tapZones(strings, onStep) {
+  const zone = (modifier, label, delta) => {
+    const node = el('button', { type: 'button', class: `mg-zone mg-zone--${modifier}` }, [
+      el('span', { class: 'mg-ripple', 'aria-hidden': 'true' }),
       el('span', { class: 'mg-zone__label' }, [label]),
     ]);
-  return el('div', { class: 'mg-device' }, [
-    zone('prev', strings.previous),
-    zone('next', strings.next),
+    node.addEventListener('click', () => onStep(delta));
+    return node;
+  };
+  return el('div', { class: 'mg-zones' }, [
+    zone('prev', strings.previous, -1),
+    zone('next', strings.next, 1),
   ]);
 }
+
+/* ------------------------------------------------------------------------ */
+/* Desktop guide                                                            */
+/* ------------------------------------------------------------------------ */
+
+function openDesktopGuide({ strings, locale, guide }) {
+  const overlay = createOverlay({ locale, guide, onCleanup });
+  const doneButton = button(strings.done, 'mg-button mg-button--solid', overlay.close);
+
+  overlay.show({
+    phase: 'keys',
+    heading: strings.keysTitle,
+    text: strings.keysBody,
+    visual: keysVisual(),
+    buttons: [doneButton],
+  });
+
+  // Runs before the deck's own listener, which ignores keys while a dialog is
+  // open: closing first lets the same arrow/page key change the slide.
+  function onKeyDown(event) {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (PASS_THROUGH_KEYS.has(event.key)) {
+      overlay.close();
+    } else if ((event.key === ' ' || event.key === 'Enter') && !isButtonTarget(event)) {
+      event.preventDefault();
+      overlay.close();
+    }
+  }
+
+  function onClick(event) {
+    if (!isButtonTarget(event)) overlay.close();
+  }
+
+  function onCleanup() {
+    window.removeEventListener('keydown', onKeyDown, true);
+  }
+
+  window.addEventListener('keydown', onKeyDown, true);
+  overlay.dialog.addEventListener('click', onClick);
+  overlay.open();
+}
+
+function keysVisual() {
+  const key = (modifier, path) => {
+    const node = el('span', { class: `mg-key mg-key--${modifier}` });
+    node.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" ' +
+      `stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+    return node;
+  };
+  return el('div', { class: 'mg-keys' }, [
+    key('prev', 'M19 12H5M11 6l-6 6 6 6'),
+    key('next', 'M5 12h14M13 6l6 6-6 6'),
+  ]);
+}
+
+/* ------------------------------------------------------------------------ */
+/* DOM helpers                                                              */
+/* ------------------------------------------------------------------------ */
 
 function button(label, className, onClick) {
   const node = el('button', { type: 'button', class: className }, [label]);
