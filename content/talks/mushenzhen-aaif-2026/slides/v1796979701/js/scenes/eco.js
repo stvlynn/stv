@@ -94,74 +94,95 @@ export const hub = scene({ w: 1664, h: 620, frame: false }, async (st) => {
 
 /* Slide 15 · MiniMax Code: @PowerContext, save, new session, find it. */
 export const minimax = scene({ w: 1100, h: 860, wall: A("telo.jpg"), radius: 26 }, async (st) => {
+  /* A replica of the real MiniMax Code TUI (dark theme, labels and layout from MiniMax-AI/minimax-code). */
   st.desk.style.background = "radial-gradient(120% 90% at 30% 0%, #23201e, #0f0e0d)";
-  const log = h("div.mm-log");
-  const input = h("div.mm-input", null, h("span.ps", { text: ">" }), h("span.mm-text"));
-  const banner = h("div.mm-banner", null, h("img", { src: A("minimax.svg"), alt: "" }), h("div", null, h("b", { text: "MiniMax Code" }), h("span", { text: "~/arion · plugin: powercontext" })));
-  const tui = h("div.term.mm", null, banner, log, input);
-  const win = appWindow("mcode · ~/arion", { dark: true }, tui);
+  const S = (cls, text) => h(`span.${cls}`, { text });
+  const welcome = h("div.mc-box", null, h("span.mc-legend", { text: "v0.7.2" }),
+    h("div.mc-h", { text: "Tips for getting started" }),
+    h("div", null, S("mc-chev", "› "), "Use /mcp to manage MCP servers."),
+    h("div", null, S("mc-chev", "› "), "Use /context to check the current Session context budget."));
+  const log = h("div.mc-log", null, welcome);
+  const hint = h("div.mc-hint", null, S("mc-brand b", "Message"), S("mc-dim", " · "), S("b", "Enter"), " send", S("mc-dim", " · "), S("b", "Ctrl+J"), " newline");
+  const text = h("span.mc-text");
+  const ph = h("span.mc-ph", null, S("mc-cur", "A"), "sk Mcode to do anything");
+  const composer = h("div.mc-comp", null, S("mc-brand", "›"), h("div.mc-field", null, ph, text));
+  const status = h("div.mc-status", null, "arion", S("mc-sep", "│"), S("mc-err b", "Full access"), S("mc-sep", "│"), S("mc-brand", "✦ MiniMax-M3"), S("mc-dim", " · "), "Thinking On");
+  const tui = h("div.mc", null, log, hint, composer, status);
+  const win = appWindow("MiniMax Code · ~/arion", { dark: true }, tui);
+  win.classList.add("mc-win");
   Object.assign(win.style, { left: "40px", top: "40px", width: "1020px", height: "780px" });
   st.mount(win);
   await st.tilt({ rx: 14, ry: 20, s: 0.86, z: -60 }, 0);
   st.tilt({}, 1600);
-  await st.wait(700);
-  await st.zoom({ ...st.at(input, 0.4, 0.2), s: 1.55 }, 1000);
-  const text = input.querySelector(".mm-text");
-  await st.type(text, "", { caret: false });
-  await st.press(["@"], null, 140);
-  st.hudHide();
-  const menu = h("div.mm-menu", null, h("div.on", null, h("img", { src: A("pc-mark.png"), alt: "" }), h("b", { text: "PowerContext" }), h("span", { text: "项目上下文" })), h("div", null, icon("doc", 16), h("b", { text: "文件" })), h("div", null, icon("spark", 16), h("b", { text: "Skill" })));
-  input.append(appear(menu, 360, "translateY(10px) scale(0.97)"));
-  await st.wait(600);
+  await st.wait(900);
+
+  const say = async (msg, cps) => {
+    await st.zoom({ ...st.at(composer, 0, 0.5), s: 1.25 }, 800);
+    ph.remove();
+    const car = await st.type(text, msg, { cps });
+    await st.press(["↩"], null, 140);
+    car?.remove();
+    st.hudHide();
+    text.replaceChildren();
+    composer.querySelector(".mc-field").prepend(ph);
+    log.append(appear(h("div.mc-user", null, S("mc-brand", "› "), msg), 380));
+  };
+  const thought = (t) => h("div.mc-tree", null, S("mc-line", "└ "), S("mc-brand", "• "), S("b", `Thought for ${t}`));
+  const called = (tool, result) => {
+    const sub = h("div.mc-sub", null, S("mc-line", "  └ "), S("mc-dim", "running…"));
+    const el = h("div.mc-call", null, h("div", null, S("mc-line", "└ "), S("mc-ok", "• "), S("b", "Called "), S("mc-brand", tool)), sub);
+    return { el, done: () => sub.replaceChildren(S("mc-line", "  └ "), S("mc-ok", "✔ "), result) };
+  };
+  const answer = (parts) => h("div.mc-ans", null, S("mc-white", "● "), ...parts);
+
+  /* Monday: save the convention */
+  await say("用 PowerContext 记住：outbox 只负责投递，提炼和召回交给网关", 26);
+  welcome.classList.add("gone");
+  await st.zoom({ ...st.at(log, 0, 0.85), s: 1.25 }, 700);
+  log.append(appear(thought("0.6s"), 300));
+  await st.wait(500);
+  const c1 = called("powercontext.remember_memory", "saved mem_9a07 · rev 1");
+  log.append(appear(c1.el, 300));
+  await st.wait(1100);
+  c1.done();
+  await st.wait(400);
+  const a1 = answer([]);
+  log.append(appear(a1, 300));
+  await st.type(a1, "已存进项目记忆 ", { cps: 40, caret: false });
+  a1.append(S("mc-code", "mem_9a07"), "，之后任何会话都能查到。");
+  await st.wait(1200);
+
+  /* Friday: a fresh session */
+  await st.zoom({ ...st.at(composer, 0, 0.5), s: 1.25 }, 700);
+  ph.remove();
+  const car = await st.type(text, "/new", { cps: 14 });
   await st.press(["↩"], null, 140);
-  st.hudHide();
-  vanish(menu, 200);
-  text.append(h("span.mention", { text: "@PowerContext" }), " ");
-  const car = await st.type(text, "记住：outbox 只负责投递，提炼和召回交给网关。", { cps: 28 });
-  await st.press(["↩"]);
   car?.remove();
   st.hudHide();
-  const user = h("div.mm-user", null, h("span.mention", { text: "@PowerContext" }), " 记住：outbox 只负责投递，提炼和召回交给网关。");
   text.replaceChildren();
-  log.append(appear(user, 400));
-  await st.zoom({ ...st.at(log, 0.4, 0.8), s: 1.5 }, 700);
-  const tool = h("div.tool", null, h("span.ld"), h("span", { text: "powercontext · remember_memory" }));
-  log.append(appear(tool));
-  await st.wait(1100);
-  tool.classList.add("done");
-  const ok = row("⏺");
-  log.append(appear(ok));
-  await st.type(ok.lastChild, "已写入项目记忆。", { cps: 40, caret: false });
-  ok.lastChild.append(" ", h("span.refchip", { text: "mem_9a07 · rev 1" }));
-  await st.wait(900);
-  /* a new session */
-  await st.zoom({ s: 1 }, 800);
-  await st.press(["⌘", "N"], "新会话", 220);
-  await st.wait(300);
-  st.hudHide();
-  log.animate([{ opacity: 1, filter: "blur(0)" }, { opacity: 0, filter: "blur(8px)", transform: "translateY(-30px)" }], { duration: 450, fill: "forwards" });
-  await st.wait(460);
-  log.replaceChildren(h("div.sep", { text: "新会话 · 周五" }));
-  log.getAnimations().forEach((a) => a.cancel());
-  await st.zoom({ ...st.at(input, 0.4, 0.2), s: 1.55 }, 800);
-  const car2 = await st.type(text, "outbox 具体负责什么？", { cps: 22 });
-  await st.press(["↩"]);
-  car2?.remove();
-  st.hudHide();
-  log.append(appear(h("div.mm-user", { text: "outbox 具体负责什么？" })));
-  text.replaceChildren();
-  const tool2 = h("div.tool", null, h("span.ld"), h("span", { text: "powercontext · search_memory" }));
-  log.append(appear(tool2));
-  await st.zoom({ ...st.at(log, 0.4, 0.75), s: 1.5 }, 700);
+  composer.querySelector(".mc-field").prepend(ph);
+  log.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(-24px)" }], { duration: 420, fill: "forwards" });
+  await st.wait(430);
+  log.replaceChildren(h("div.mc-new", null, S("mc-dim", "New Session · Fri")));
+  log.getAnimations().forEach((x) => x.cancel());
+  await st.wait(500);
+
+  await say("outbox 具体负责什么？", 20);
+  await st.zoom({ ...st.at(log, 0, 0.85), s: 1.25 }, 700);
+  log.append(appear(thought("0.4s"), 300));
+  await st.wait(400);
+  const c2 = called("powercontext.search_memory", "1 match · mem_9a07");
+  log.append(appear(c2.el, 300));
   await st.wait(1000);
-  tool2.classList.add("done");
-  const ans = row("⏺", "", "hl");
-  log.append(appear(ans, 600));
-  await st.type(ans.lastChild, "outbox 只负责投递，提炼和召回交给网关。", { cps: 36, caret: false });
-  ans.lastChild.append(" ", h("span.refchip", { text: "mem_9a07" }));
-  await st.zoom({ ...st.at(ans, 0.45, 0.5), s: 2.1 }, 900);
+  c2.done();
+  await st.wait(400);
+  const a2 = answer([]);
+  a2.classList.add("hl");
+  log.append(appear(a2, 400));
+  await st.type(a2, "outbox 只负责投递，提炼和召回交给网关。", { cps: 34, caret: false });
+  a2.append(S("mc-dim", "  (周一的约定 · "), S("mc-code", "mem_9a07"), S("mc-dim", ")"));
   st.note("找回", "新会话，同一条记录，带引用", "top");
-  await st.wait(2400);
+  await st.wait(2600);
   st.noteHide();
   await st.zoom({ s: 1 }, 1100);
 });

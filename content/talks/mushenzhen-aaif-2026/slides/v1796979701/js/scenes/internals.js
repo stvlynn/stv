@@ -7,7 +7,7 @@ import { scene, A } from "./util.js";
  * through them. → advances a step; after the last one the deck moves on.
  */
 const LAYERS = [
-  { id: "store", title: "存储与模型", sub: "数据落盘，按需调用模型", chips: ["SQLite", "seekDB", "OceanBase", "Generation", "Embedding"] },
+  { id: "store", title: "存储与模型", sub: "数据存在本地，按需调用模型", chips: ["SQLite", "seekDB", "OceanBase", "Generation", "Embedding"] },
   { id: "server", title: "Server · Scope", sub: "鉴权，按项目隔离", chips: ["HTTP API", "Scope · Arion", "访问控制", "后台 Worker"] },
   { id: "source", title: "Source 证据", sub: "原始输入先入库", chips: ["prompt 采集", "凭据脱敏", "会话元数据"] },
   { id: "artifact", title: "Artifact Revision", sub: "提交即生成版本", chips: ["Memory", "Topic Memory", "Handoff", "citation"] },

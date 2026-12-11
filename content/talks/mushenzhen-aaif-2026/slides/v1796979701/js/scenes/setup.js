@@ -115,7 +115,6 @@ export const setupInstall = scene({ w: 1080, h: 860, wall: A("bw-swirl.jpg"), ra
   await st.tilt({ rx: 14, ry: -18, s: 0.86, z: -60 }, 0);
   st.tilt({}, 1600);
   await st.wait(600);
-  await st.zoom({ x: 540, y: 300, s: 1.25 }, 900);
 
   await typeCmd(st, body, "curl -fsSL https://powercontext.oceanbase.io/install.sh | bash");
   await st.print(body, [out("→ 检测环境 · macOS arm64", "dim"), out("→ 安装 powercontext CLI 与运行时", "dim")], 360);
@@ -125,13 +124,13 @@ export const setupInstall = scene({ w: 1080, h: 860, wall: A("bw-swirl.jpg"), ra
   await typeCmd(st, body, "powercontext config init --language zh --output .env");
   const wiz = h("div.wiz", null, h("div.wh", null, icon("gear", 18), "PowerContext 配置向导"));
   body.append(appear(wiz));
-  await st.zoom({ ...st.at(wiz, 0.4, 0.2), s: 1.4 }, 800);
+  await st.zoom({ ...st.at(wiz, 0.5, 0.2), s: 1.15 }, 800);
 
   const ask = async (q, options, pick, hint) => {
     const opts = options.map((o, i) => h(`div.choice${i === 0 ? ".on" : ""}`, { text: o }));
     const block = h("div.q", null, h("div.qq", null, h("b", { text: q }), hint ? h("span.dim", { text: hint }) : null), opts);
     wiz.append(appear(block, 380));
-    await st.zoom({ ...st.at(block, 0.4, 0.5), s: 1.45 }, 650);
+    await st.zoom({ ...st.at(block, 0.5, 0.5), s: 1.2 }, 650);
     for (let i = 1; i <= pick; i++) {
       await st.press(["↓"], null, 120);
       opts.forEach((o, j) => o.classList.toggle("on", j === i));
@@ -152,14 +151,14 @@ export const setupInstall = scene({ w: 1080, h: 860, wall: A("bw-swirl.jpg"), ra
   await ask("Agent", ["Codex", "Claude Code", "MiniMax Code"], 0, "可继续添加");
   const saved = out("✓ 已写入 .env 与 .env.next-steps.md", "ok");
   await st.print(body, [saved], 400);
-  await st.zoom({ x: 540, y: 600, s: 1.25 }, 900);
+  await st.zoom({ s: 1 }, 900);
 
   await typeCmd(st, body, "powercontext service install --env-file .env");
   await st.print(body, [out("✓ 个人后台服务已注册，关掉终端也在运行", "ok")], 500);
   await typeCmd(st, body, "powercontext ready");
   const ready = h("div.readyline", null, h("span.ok", { text: "● ready" }), h("span.dim", { text: "http://127.0.0.1:17429" }));
   body.append(appear(ready, 500));
-  await st.zoom({ ...st.at(ready, 0.3, 0.5), s: 1.8 }, 1000);
+  await st.zoom({ ...st.at(ready, 0.5, 0.5), s: 1.35 }, 1000);
   st.note("第 1 步", "Server 跑起来了，Dashboard 也能打开", "top");
   await st.wait(2600);
   st.noteHide();

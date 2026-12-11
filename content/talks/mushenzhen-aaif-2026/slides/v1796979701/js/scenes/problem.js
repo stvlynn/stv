@@ -73,7 +73,7 @@ export const tunnel = scene({ w: 1664, h: 600, frame: false }, async (st) => {
   const space = h("div.tunnel");
   const meterFill = h("i");
   const meterNum = h("b", { text: "8K" });
-  const meter = h("div.tmeter", null, h("span", { text: "上下文窗口" }), meterNum, h("div.bar", null, meterFill), h("span.cap", { text: "1M" }));
+  const meter = h("div.tmeter", null, h("span", { text: "上下文窗口" }), meterNum, h("div.bar", null, meterFill), h("span.cap", { text: "1M" }), h("span.warn", { text: "已满：最早的约束开始被挤出 · Full: the oldest context gets pushed out" }));
   const spot = h("div.tspot", null, h("span", { text: "关键约束还在，只是淹没在噪音里" }));
   st.mount(space, meter, spot);
 
@@ -135,12 +135,16 @@ export const tunnel = scene({ w: 1664, h: 600, frame: false }, async (st) => {
       });
       tokens = lerp(t0, t1, e);
       meterNum.textContent = `${Math.round(tokens)}K`;
-      meterFill.style.transform = `scaleX(${tokens / 1000})`;
+      const r = tokens / 1000;
+      meterFill.style.transform = `scaleX(${r})`;
+      meterFill.style.background = `hsl(${Math.round(lerp(40, 4, Math.max(0, (r - 0.4) / 0.6)))}, ${Math.round(lerp(0, 95, Math.min(1, r / 0.4)))}%, ${Math.round(lerp(42, 58, r))}%)`;
     });
   }
   meterNum.textContent = "1M";
   meterFill.style.transform = "scaleX(1)";
-  await st.wait(500);
+  meterFill.style.background = "#ff4d3d";
+  meter.classList.add("full");
+  await st.wait(1400);
   key.el.classList.add("lit");
   spot.classList.add("on");
 });

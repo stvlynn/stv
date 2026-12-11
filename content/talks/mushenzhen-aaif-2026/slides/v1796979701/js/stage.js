@@ -180,7 +180,10 @@ export class Stage {
 
   /* ---------- Camera ---------- */
 
+  /* A zoom never crops the start of a line: it stays mild and keeps one side edge of the scene in frame. */
   clampCam({ x, y, s }) {
+    s = Math.min(s, 1.25);
+    if (s > 1) x = x > this.W * 0.62 ? this.W : 0;
     const hw = this.W / (2 * s);
     const hh = this.H / (2 * s);
     if (s <= 1) return { s, x: this.W / 2, y: this.H / 2 };
