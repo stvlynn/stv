@@ -142,6 +142,9 @@ test('muShenzhen publishes Chinese and English editions with matching slide anch
     const home = await output(`${page}index.html`);
     assert.ok(home.includes(`href="/${path}${edition}" hrefLang="${lang}"`));
   }
+  const redirects = await output('_redirects');
+  assert.match(redirects, /^\/opengraph-image \/opengraph-image\.png 301$/m);
+  assert.match(redirects, /^\/talks\/mushenzhen-aaif-2026\/grok https:\/\/cursor\.com\/grok-bot\/link\/v1\/prompt\?text=\S+ 302$/m);
   assert.match(await output('talks/_shared/mobile-guide.js'), /export function mountMobileGuide\b/);
   assert.match(await output('talks/_shared/mobile-guide.css'), /prefers-reduced-motion/);
 });

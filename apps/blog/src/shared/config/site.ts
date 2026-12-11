@@ -49,3 +49,11 @@ export const talkToolPaths = { console: 'console', remote: 'remote', shared: '_s
 export const talkConsolePath = (locale: string) => `${talksBasePath}/${talkToolPaths.console}/${locale}/`;
 /** The remote page a phone opens from the pairing QR code. */
 export const talkRemotePath = (locale: string) => `${talksBasePath}/${talkToolPaths.remote}/${locale}/`;
+
+/**
+ * A talk's short link, declared under `links` in its `talk.yaml`: the name is
+ * the last path segment of `/talks/<slug>/<name>`, which redirects (302) to
+ * the declared URL. Slides encode these in QR codes instead of long URLs.
+ */
+export const talkLinkName = /^[a-z0-9][a-z0-9-]*$/;
+export const talkLinkPath = (slug: string, name: string) => `${talksBasePath}/${slug}/${name}`;

@@ -2,13 +2,15 @@
  * Serves each talk's built deck, `content/talks/<slug>/slides/`, at
  * `/talks/<slug>/` in dev, and copies it into the build as it is. A deck is
  * a finished static site with its own scripts and styles: nothing here
- * rewrites it.
+ * rewrites it. A talk's short links (`links` in its `talk.yaml`) become
+ * redirects: answered by the dev server, appended to `_redirects` in the build.
  */
 import type { AstroIntegration } from 'astro';
-import { cpSync, createReadStream, existsSync, readdirSync, statSync } from 'node:fs';
+import { appendFileSync, cpSync, createReadStream, existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { talksBasePath, talkToolPaths } from '../../shared/config/site';
+import { parse } from 'yaml';
+import { talkLinkName, talkLinkPath, talksBasePath, talkToolPaths } from '../../shared/config/site';
 
 const SLIDES = 'slides';
 
@@ -28,6 +30,22 @@ const mimeTypes: Record<string, string> = {
   '.webm': 'video/webm',
   '.pdf': 'application/pdf',
 };
+
+/**
+ * The short links one talk declares, checked here as well as by the content
+ * schema because the build hook reads `talk.yaml` directly. A name that is
+ * also a file or folder of the deck would be shadowed, so it is an error.
+ */
+function talkLinks(talksDir: string, slug: string): [name: string, target: string][] {
+  const meta = parse(readFileSync(join(talksDir, slug, 'talk.yaml'), 'utf8')) as { links?: Record<string, string> };
+  return Object.entries(meta.links ?? {}).map(([name, target]) => {
+    const where = `content/talks/${slug}/talk.yaml: links.${name}`;
+    if (!talkLinkName.test(name)) throw new Error(`${where}: name must match ${talkLinkName}`);
+    if (!/^https:\/\/\S+$/.test(target)) throw new Error(`${where}: expected an https URL`);
+    if (existsSync(join(talksDir, slug, SLIDES, name))) throw new Error(`${where}: ${SLIDES}/${name} already exists in the deck`);
+    return [name, target];
+  });
+}
 
 export function talkDecks(): AstroIntegration {
   let talksDir = '';
@@ -58,6 +76,12 @@ export function talkDecks(): AstroIntegration {
           const [, slug, rest] = match;
           const deck = join(talksDir, slug, SLIDES);
           if (!existsSync(deck)) return next();
+          const link = rest && talkLinks(talksDir, slug).find(([name]) => rest === `/${name}`);
+          if (link) {
+            res.statusCode = 302;
+            res.setHeader('Location', link[1]);
+            return res.end();
+          }
           if (!rest) {
             res.statusCode = 308;
             res.setHeader('Location', `${talksBasePath}/${slug}/`);
@@ -80,7 +104,9 @@ export function talkDecks(): AstroIntegration {
             filter: (source) => !source.endsWith('.DS_Store'),
           });
         }
-        logger.info(`copied ${slugs.length} talk decks`);
+        const redirects = slugs.flatMap((slug) => talkLinks(talksDir, slug).map(([name, target]) => `${talkLinkPath(slug, name)} ${target} 302`));
+        if (redirects.length) appendFileSync(fileURLToPath(new URL('_redirects', dir)), `${redirects.join('\n')}\n`);
+        logger.info(`copied ${slugs.length} talk decks, ${redirects.length} short links`);
       },
     },
   };

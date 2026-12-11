@@ -37,3 +37,16 @@ body.presenter-mode #deck { left: 31%; }
 .under b { font-size: 20px; padding: 4px 12px; border-radius: 999px; background: #006dff; color: #fff; font-weight: 600; }
 .stepn { width: 44px; height: 44px; flex: none; border-radius: 50%; background: #f5f5f5; color: #111; font: 600 22px/44px "SF Mono", Menlo, monospace; text-align: center; }
 .pg::after { content: none !important; }
+
+/* Live demo: two agents read one memory. */
+.demo-flow { display: flex; align-items: stretch; }
+.demo-flow > .card { flex: 1 1 0; min-width: 0; gap: 14px; }
+.demo-flow > .card.focus { border: 0; }
+.demo-arrow { width: 168px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 24px; color: #9a9a9a; }
+.demo-arrow svg { display: block; }
+.demo-secret { font: 28px/1.4 "SF Mono", Menlo, monospace; color: #f5f5f5; }
+.demo-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.demo-prompt { display: grid; grid-template-columns: auto 1fr; column-gap: 40px; row-gap: 10px; align-items: baseline; }
+.demo-prompt dt, .demo-prompt dd { margin: 0; font: 26px/1.4 "SF Mono", Menlo, monospace; }
+.demo-prompt dt { color: #9a9a9a; }
+.demo-prompt dd { color: #e8e8e8; }

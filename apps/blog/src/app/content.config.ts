@@ -5,6 +5,7 @@ import { topicSlugs } from '@entities/topic';
 import { youtubeVideoId } from '@entities/track';
 import { loadTrack } from './music';
 import { locales } from '@shared/i18n';
+import { talkLinkName } from '@shared/config/site';
 
 const localized = z.object(Object.fromEntries(locales.map((locale) => [locale, z.string()])) as Record<(typeof locales)[number], z.ZodString>);
 
@@ -89,6 +90,8 @@ const talks = defineCollection({
     lang: z.enum(locales),
     /** Additional editions under slides/<locale>/. */
     translations: z.array(z.enum(locales)).default([]),
+    /** Short links for slide QR codes: `/talks/<slug>/<name>` redirects to the URL. */
+    links: z.record(z.string().regex(talkLinkName), z.url({ protocol: /^https$/ })).default({}),
   }),
 });
 
