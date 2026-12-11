@@ -189,8 +189,8 @@
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
 <aside>- 2:30–3:00 Put one Prompt B on screen: the public URL, the token, the Scope ID and the MCP URL, and no number.
 - 3:00–4:30 Send Prompt B to a second agent that can run commands or register a remote MCP server, such as a new Grok Bot chat, WorkBuddy, Claude Code or Codex. A plain ChatGPT web chat cannot reach an arbitrary address. It calls search_memory or POST /v1/memory/search and reports the six-digit number and its artifact_id.
-- 4:30–5:00 Go back to the first Grok Bot chat and ask which number it saved. The two match. The number only ever lived in PowerContext; the second agent looked it up itself.
-- To close: have Grok Bot run stop.sh. The server and tunnel stop, and the token on screen stops working.</aside>
+- 4:30–5:00 Compare the two chats: neither the first agent's reply nor the Prompt B the second agent received contains the number. It lives only in PowerContext; the second agent looked it up itself.
+- To close: ask Grok Bot to stop this server and tunnel, and the token on screen stops working.</aside>
 </section>
 
 <section id="internals" class="foot">

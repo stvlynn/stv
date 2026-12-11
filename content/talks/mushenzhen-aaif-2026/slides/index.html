@@ -195,8 +195,8 @@
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
 <aside>- 2:30–3:00 投影一份 Prompt B：有公网地址、Token、Scope ID 和 MCP URL，没有那个数字。
 - 3:00–4:30 把 Prompt B 发给第二个 Agent。它要能执行命令或注册远程 MCP，比如新开一个 Grok Bot 会话、WorkBuddy、Claude Code 或 Codex；普通的 ChatGPT 网页对话连不上任意地址。它调用 search_memory，或者 POST /v1/memory/search，报出六位数字和 artifact_id。
-- 4:30–5:00 回到第一个 Grok Bot 对话，问它刚才写入的数字是多少，两边对上。数字只存在 PowerContext 里，第二个 Agent 是自己查出来的。
-- 收尾：演示结束后让 Grok Bot 运行 stop.sh，Server 和隧道停掉，屏幕上的 Token 也随之失效。</aside>
+- 4:30–5:00 对照两段对话：第一个 Agent 的回复和第二个 Agent 收到的 Prompt B 里都没有这个数字，它只存在 PowerContext 里，第二个 Agent 是自己查出来的。
+- 收尾：演示结束后请 Grok Bot 停掉这次的 Server 和隧道，屏幕上的 Token 就失效了。</aside>
 </section>
 
 <section id="internals" class="foot">
