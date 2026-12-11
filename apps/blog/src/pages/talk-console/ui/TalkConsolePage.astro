@@ -1,0 +1,13 @@
+---
+import { CONSOLE_MESSAGES, TalkConsole } from '@widgets/talk-console';
+import { talkRemotePath } from '@shared/config';
+import { messages, type Locale } from '@shared/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<TalkConsole client:only="react" locale={locale} messages={messages(locale, CONSOLE_MESSAGES)} remotePath={talkRemotePath(locale)} />

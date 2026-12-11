@@ -1,0 +1,31 @@
+---
+import '../styles/talk-tools.css';
+import { languageTags, type Locale } from '@shared/i18n';
+import { token } from '@app/styles/tokens';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  /** The console sits over a deck, so its page shows nothing of its own. */
+  transparent?: boolean;
+}
+
+const { locale, title, transparent = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang={languageTags[locale]} class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content={token('dark', 'background')} />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body class:list={[transparent && 'bg-transparent', 'overscroll-none']}>
+    <slot />
+  </body>
+</html>

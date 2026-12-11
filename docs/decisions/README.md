@@ -30,3 +30,4 @@ decisions/
 - [`005-unified-static-site.md`](005-unified-static-site.md) — one Astro build and Worker for the homepage and blog.
 - [`006-highlight-worker.md`](006-highlight-worker.md) — a Worker script for highlight cards, shared-highlight previews and inline comments.
 - [`007-telegram-stories-bot.md`](007-telegram-stories-bot.md) — a Worker that turns Telegram channel posts into stories, after the owner's approval or with an undo.
+- [`008-talk-remote-relay.md`](008-talk-remote-relay.md) — a Durable Object that relays a talk's encrypted remote-control frames, without storing them.

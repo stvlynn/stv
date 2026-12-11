@@ -37,3 +37,15 @@ export const postsBasePath = '/posts';
 
 /** Public URL prefix that each talk's deck is served under: `/talks/<slug>/`. */
 export const talksBasePath = '/talks';
+
+/**
+ * Paths under `/talks/` that are pages of this site, not decks: the console a
+ * deck opens on Esc, the phone remote, and the deck-side scripts. A talk slug
+ * may not take one of them.
+ */
+export const talkToolPaths = { console: 'console', remote: 'remote', shared: '_shared' } as const;
+
+/** The console page a deck in `locale` loads into its frame. */
+export const talkConsolePath = (locale: string) => `${talksBasePath}/${talkToolPaths.console}/${locale}/`;
+/** The remote page a phone opens from the pairing QR code. */
+export const talkRemotePath = (locale: string) => `${talksBasePath}/${talkToolPaths.remote}/${locale}/`;

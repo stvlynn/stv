@@ -15,6 +15,7 @@
     "test:build": "node --test scripts/site-build.test.mjs"
   },
   "dependencies": {
+    "@astrafoundry/design": "0.2.1",
     "@astrojs/markdown-remark": "7.3.10",
     "@astrojs/react": "7.1.9",
     "@astrojs/rss": "4.0.19",
@@ -43,6 +44,7 @@
     "lucide": "1.81.0",
     "lucide-react": "1.40.0",
     "mermaid": "12.3.0",
+    "motion": "^13.4.2",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "rehype-katex": "7.0.1",

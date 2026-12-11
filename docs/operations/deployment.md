@@ -1,6 +1,6 @@
 # Deployment
 
-The Astro build emits one static site in `apps/blog/dist`. Cloudflare Worker `stv-site` serves the whole site at `stv.pm`: Static Assets serve `dist/`, and a script (`apps/blog/worker/index.ts`) runs first on the paths `run_worker_first` lists in `apps/blog/wrangler.jsonc` (highlight cards, shared-highlight pages, the inline comments API; see [ADR 006](../decisions/006-highlight-worker.md)). The script needs no secrets or bindings beyond `ASSETS`. Drawing a card takes more CPU time than the Workers free plan allows per request. The legacy host `blog.stv.pm` is a proxied redirect in the same Cloudflare zone.
+The Astro build emits one static site in `apps/blog/dist`. Cloudflare Worker `stv-site` serves the whole site at `stv.pm`: Static Assets serve `dist/`, and a script (`apps/blog/worker/index.ts`) runs first on the paths `run_worker_first` lists in `apps/blog/wrangler.jsonc` (highlight cards, shared-highlight pages, the inline comments API, the talk remote relay; see [ADR 006](../decisions/006-highlight-worker.md) and [ADR 008](../decisions/008-talk-remote-relay.md)). The script needs no secrets. Bindings are `ASSETS` and `TALK_REMOTE_ROOMS`, the Durable Object for a talk's remote. Drawing a card takes more CPU time than the Workers free plan allows per request. The legacy host `blog.stv.pm` is a proxied redirect in the same Cloudflare zone.
 
 ## Workers Builds
 

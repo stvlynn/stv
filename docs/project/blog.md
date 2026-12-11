@@ -5,7 +5,7 @@ Steven Lynn's blog, served at <https://stv.pm/blog/>: a static site built from m
 - Three locales: Chinese (`/blog/`), English (`/blog/en/`) and Japanese (`/blog/ja/`), sharing locale definitions with the homepage through `@stv/i18n`. The interface, titles, summaries and glossary terms are translated; post bodies keep the language they were written in (`lang` in frontmatter).
 - Content was exported once from the Notion database "Steven Lynn's Blog". The repository is now the source of truth; see [`operations/notion-export.md`](../operations/notion-export.md).
 - No database or user accounts. Comments live in GitHub Discussions of this repository through giscus, loaded only when a reader scrolls to them. No analytics.
-- One small runtime: the Worker script in `worker/` ([ADR 006](../decisions/006-highlight-worker.md)) draws highlight cards, rewrites link previews for shared highlights and fronts giscus for inline comments.
+- One small runtime: the Worker script in `worker/` ([ADR 006](../decisions/006-highlight-worker.md)) draws highlight cards, rewrites link previews for shared highlights, fronts giscus for inline comments, and relays a talk's remote control between the presenter's console and phone ([ADR 008](../decisions/008-talk-remote-relay.md)).
 
 Paths below are relative to `apps/blog/` unless they start with `content/`.
 
@@ -51,8 +51,11 @@ Assets live next to the post that uses them. Images go through Astro's image pip
 | `/blog/og/quote-kit.json` | `src/app/pages/blog/og/quote-kit.json.ts` |
 | `/blog[/(en|ja)]/og/quote/<og\|story>/<slug>/<anchor>.png` | Worker, `worker/interfaces/http/quote-card.ts` |
 | `/blog/api/v1/highlights` (GET, POST) | Worker, `worker/interfaces/http/highlights.ts` |
+| `/api/v1/talks/remote/<room>` (WebSocket) | Worker, `worker/interfaces/http/talk-remote.ts` |
 | `/talks/<slug>/`, `/talks/<slug>/<locale>/` | `content/talks/<slug>/slides/`, served in dev and copied into the build as it is by `src/app/integrations/talk-decks.ts` |
 | `/talks/_shared/…` | `public/talks/_shared/`, shared viewer assets for standalone decks |
+| `/talks/console/<locale>/` | `src/app/pages/talks/console/[locale].astro`, the console a deck frames on Esc (`widgets/talk-console`) |
+| `/talks/remote/<locale>/` | `src/app/pages/talks/remote/[locale].astro`, the phone or tablet remote (`widgets/talk-remote`) |
 
 `[...locale]` is `undefined` for Chinese, `en` for English, and `ja` for Japanese (`localeParams()` in `shared/i18n`, backed by `@stv/i18n`). Post bodies are rendered once; links between posts are written locale-free (`/posts/<slug>`) and pointed at the reader's locale in the browser by `features/localize-links`.
 
@@ -61,15 +64,15 @@ Assets live next to the post that uses them. Images go through Astro's image pip
 | Layer | In this project |
 | --- | --- |
 | `app` (Astro `srcDir`) | route files, document layout, global styles (on `@stv/design`), content config, markdown plugins, build integration, the build-time song and lyrics lookup (`app/music`) |
-| `pages` | one component per screen: home, topic, post, archive, info, not-found |
-| `widgets` | site header and footer, post grid, topic bar, article parts, the selection toolbar (`article-highlights`), archive timeline, post neighbours |
-| `features` | theme toggle, language options, search, post comments, the post's back link, embed fitting, image zoom, code copy, Mermaid, link localization, reveal on read, back to top, highlight sharing, inline comments, link previews, glossary terms, the music player |
-| `entities` | `post`, `topic`, `info-page`, `highlight`, `glossary`, `track`, `talk` — content queries and pure rules |
+| `pages` | one component per screen: home, topic, post, archive, info, not-found, the talk console and the talk remote |
+| `widgets` | site header and footer, post grid, topic bar, article parts, the selection toolbar (`article-highlights`), archive timeline, post neighbours, the talk console (`talk-console`) and remote (`talk-remote`) |
+| `features` | theme toggle, language options, search, post comments, the post's back link, embed fitting, image zoom, code copy, Mermaid, link localization, reveal on read, back to top, highlight sharing, inline comments, link previews, glossary terms, the music player, and for talks: slide previews (`preview-slides`), deck settings (`configure-deck`), pairing and the encrypted channel (`remote-control`), ink on the stage (`annotate-slide`) |
+| `entities` | `post`, `topic`, `info-page`, `highlight`, `glossary`, `track`, `talk`, `talk-remote` (the deck host contract, the remote's messages and wire) — content queries and pure rules |
 | `shared` | i18n, site config, DOM helpers, the hover card (`hoverCards`, `HoverCard`), icons, the signature |
 
 ### Documented exception
 
-Astro only routes files under `<srcDir>/pages`. `srcDir` is therefore `src/app`, and the route files in `src/app/pages/` belong to the **app** layer (routing entry). They stay thin: build static paths, wrap an FSD page from `src/pages/` in `app/layouts/Document.astro`.
+Astro only routes files under `<srcDir>/pages`. `srcDir` is therefore `src/app`, and the route files in `src/app/pages/` belong to the **app** layer (routing entry). They stay thin: build static paths, wrap an FSD page from `src/pages/` in `app/layouts/Document.astro` (the talk console and remote use `app/layouts/TalkTool.astro`: no site chrome, `noindex`, dark, and their own stylesheet `app/styles/talk-tools.css`).
 
 ## Cross-cutting concerns
 
@@ -98,4 +101,4 @@ Selecting text in a post shows a toolbar above it (below it on touch screens, wh
 - **Anchors.** `app/markdown/rehype-text-blocks` numbers the article's leaf text blocks (`data-block`). A passage is `start.offset-end.offset` in those blocks, counted as `textContent` counts (`entities/highlight`). The build publishes each post's block texts as `text.json`, so the Worker resolves an anchor to the same words. Editing a post above a passage can move it; an anchor that no longer fits is ignored.
 - **Sharing** (`features/share-highlight`). The dialog shows the passage's portrait card (`story`, with a QR code back to the passage) to save, and copies `…/posts/<slug>/?hl=<anchor>`. That link opens the post with the passage marked and scrolled into view; its link preview is the landscape card (`og`), which the Worker puts into the page's `og:` tags. The landscape card is the passage and the post's title. The portrait card also names the site, because a saved image leaves the page.
 - **Inline comments** (`features/highlight-comments`). A comment on a passage is an ordinary comment in the post's giscus discussion. It opens with the passage quoted and linked back to it, for people reading the thread under the post; at the end of that line an empty link, `[](…/posts/<slug>/?hl=<anchor>)`, is the comment's meta (`entities/highlight/model/comment.ts`). giscus returns only GitHub's rendered HTML, which drops HTML comments, unused link definitions and `data-` attributes but keeps a link with no text, invisible to readers. Comments carrying that link are drawn beside their passage: a dashed underline in the text, a card in a rail beside the column where there is room, a popover on narrower screens. Readers sign in through giscus; the session giscus keeps in `localStorage` (`giscus-session`) is shared with its widget. A comment written before signing in survives the round trip through GitHub.
-- **Worker** (`worker/`, DDD). `domain` holds the card layout and reuses the anchor and comment rules from `src/entities/highlight/model`; `application` the use cases (share page, card, list and add comments, and `/api/music/<videoId>` song resolution for the homepage playlist via `@stv/music/lookup`); `infrastructure` giscus, GitHub, Google Fonts, the assets binding, the cache and rasterizing; `interfaces/http` the routes and the API envelope. Cards are cached a day, the comment list a minute (cleared when a comment is added), and resolved songs a week.
+- **Worker** (`worker/`, DDD). `domain` holds the card layout and reuses the anchor and comment rules from `src/entities/highlight/model` and the talk remote wire contract from `src/entities/talk-remote/model/wire.ts`; `application` the use cases (share page, card, list and add comments, and `/api/music/<videoId>` song resolution for the homepage playlist via `@stv/music/lookup`); `infrastructure` giscus, GitHub, Google Fonts, the assets binding, the cache, rasterizing and the talk-remote room; `interfaces/http` the routes and the API envelope. Cards are cached a day, the comment list a minute (cleared when a comment is added), and resolved songs a week.

@@ -8,7 +8,7 @@ import type { AstroIntegration } from 'astro';
 import { cpSync, createReadStream, existsSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { talksBasePath } from '../../shared/config/site';
+import { talksBasePath, talkToolPaths } from '../../shared/config/site';
 
 const SLIDES = 'slides';
 
@@ -36,6 +36,9 @@ export function talkDecks(): AstroIntegration {
     readdirSync(talksDir)
       .filter((slug) => statSync(join(talksDir, slug)).isDirectory())
       .map((slug) => {
+        if ((Object.values(talkToolPaths) as string[]).includes(slug)) {
+          throw new Error(`content/talks/${slug}: /talks/${slug}/ is reserved for the deck console and remote`);
+        }
         if (!existsSync(join(talksDir, slug, SLIDES, 'index.html'))) {
           throw new Error(`content/talks/${slug}: no deck at ${SLIDES}/index.html`);
         }

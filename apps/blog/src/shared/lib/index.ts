@@ -1,3 +1,4 @@
+export { fromBase64Url, randomBase64Url, toBase64Url } from './base64url';
 export { onPageLoad, prefersReducedMotion, withViewTransition } from './dom';
 export { isCoarsePointer, placeNear, type Side } from './float';
 export { hoverCards, type HoverCardSource } from './hover-card';

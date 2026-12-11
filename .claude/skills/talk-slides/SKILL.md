@@ -1,6 +1,6 @@
 ---
 name: talk-slides
-description: Create, translate, or revise an HTML slide deck for this site's /talks/ pages using the muShenzhen template, including speaker notes, animated demo scenes, and mobile viewing.
+description: Create, translate, or revise an HTML slide deck for this site's /talks/ pages using the muShenzhen template, including speaker notes, animated demo scenes, mobile viewing, and the shared Esc console with settings and phone remote control.
 ---
 
 # Talk slides
@@ -14,10 +14,13 @@ Read [Adding a talk](../../../docs/operations/local-dev.md#adding-a-talk) for th
 3. For motion, start with a static end frame. Use `data-magic` pairs on adjacent slides for continuous objects. For a recorded-style demo, copy the stage primitives only as needed and give each scene a mount/cleanup lifecycle. Let a scene's `step(direction)` consume intermediate beats before deck navigation. Under reduced motion, show the finished state. Use actual project commands and values in demos.
 4. For an additional language, translate the slide text, notes, accessibility text, and scene copy together. Reflow paragraphs, tables, diagrams, and staged terminal lines for the target language. Preserve slide order and the meaning of each beat. Keep literal commands, identifiers, and URLs intact.
 5. Build the static deck. Keep shared assets and scripts at the root of the deck output and use relative URLs in each edition. Integrate the shared mobile guide with the viewer's own step callback. Publish all editions and assets together and confirm that every declared translation has an index file.
+6. Integrate the shared console with `mountDeckConsole` from `/talks/_shared/deck-console.js` (contract in [Adding a talk](../../../docs/operations/local-dev.md#adding-a-talk)); the muShenzhen `js/deck.js` is the reference adapter. Do not build an overview, settings panel, remote or annotation layer inside a deck: those live in the site (`apps/blog/src/widgets/talk-console`, `talk-remote` and their features) and every deck gets them through the adapter. The console reads slides from the live DOM, so give each slide a heading (`h1`/`h2`) for its tile title and keep spoken notes in its `aside`; the remote shows exactly that text. Expose only options the deck really supports, and call `changed()` from the deck's own slide-change path. Leave it out of the presenter window.
 
 ## Preview and check
 
 Use `pnpm dev` on this site. Walk each slide, including the longest text, interactive scenes, the transition into and out of each scene, and the final frame. Test reduced motion, presenter notes, the same numbered slide URL in each language, and portrait-to-landscape onboarding with left/right taps. Run `pnpm build` and `pnpm test:build` to verify the published tree.
+
+Check the console too: Esc opens the overview at the current slide and each tile previews its slide's finished frame; a tile jumps there; every settings switch changes the deck and survives a reload. For remote control, run `pnpm build && pnpm preview` (the relay is a Durable Object in the Worker), open the deck, Esc → Remote, open the QR link in a phone-sized tab, allow the code on the laptop, then try previous/next, the slide grid, speaker notes, pen and laser on the presenting screen, and a reload of the deck tab (the phone should keep control).
 
 ## Original source workflow
 

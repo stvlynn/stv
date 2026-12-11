@@ -1,10 +1,12 @@
 import type { Env } from '../../env';
 import { DEFAULT_BLOG_LOCALE, HIGHLIGHT_PARAM, isLocale, isPostId, parseAnchor, type Locale } from '../../domain/highlight';
+import { TALK_REMOTE_PATH } from '../../domain/talk-remote';
 import { sharePage } from '../../application/share-page';
 import { getHighlights, HIGHLIGHTS_PATH, postHighlight } from './highlights';
 import { getTrack, MUSIC_ROUTE } from './music';
 import { getQuoteCard, QUOTE_CARD_ROUTE } from './quote-card';
 import { fail } from './respond';
+import { connectTalkRemote } from './talk-remote';
 
 /** `/blog[/(en|ja)]/posts/<post>/` */
 const POST_PAGE = /^\/blog(?:\/(en|ja))?\/posts\/([^/]+)\/$/;
@@ -25,6 +27,7 @@ export async function route(request: Request, env: Env, ctx: ExecutionContext): 
 
   const song = url.pathname.match(MUSIC_ROUTE);
   if (song && request.method === 'GET') return getTrack(request, ctx, song);
+  if (url.pathname.startsWith(`${TALK_REMOTE_PATH}/`)) return connectTalkRemote(request, env);
   if (url.pathname.startsWith('/api/')) return fail(404, 'NOT_FOUND', 'No such endpoint.');
 
   const card = url.pathname.match(QUOTE_CARD_ROUTE);

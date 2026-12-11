@@ -11,5 +11,5 @@
     "resolveJsonModule": true,
     "isolatedModules": true
   },
-  "include": ["**/*.ts", "../src/entities/highlight/model/*.ts", "../src/shared/lib/text-fit.ts", "../src/shared/config/site.ts"]
+  "include": ["**/*.ts", "../src/entities/highlight/model/*.ts", "../src/entities/talk-remote/model/wire.ts", "../src/shared/lib/text-fit.ts", "../src/shared/config/site.ts"]
 }

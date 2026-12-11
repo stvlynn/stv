@@ -1,0 +1,9 @@
+/*
+ * The deck console and the phone remote. They load none of the blog's
+ * prose or transition styles: only Tailwind, the shared design tokens, and
+ * the AstraFoundry components they are built from.
+ */
+@import "tailwindcss";
+@import "@stv/design/styles.css";
+
+@source "../../../node_modules/@astrafoundry/design/dist";

@@ -1,0 +1,15 @@
+---
+import TalkTool from '@app/layouts/TalkTool.astro';
+import { TalkConsolePage } from '@pages/talk-console';
+import { locales, t, type Locale } from '@shared/i18n';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+---
+
+<TalkTool locale={locale} title={t(locale, 'talkConsole.title')} transparent>
+  <TalkConsolePage locale={locale} />
+</TalkTool>

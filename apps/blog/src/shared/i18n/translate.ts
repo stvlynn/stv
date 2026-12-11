@@ -10,8 +10,18 @@ export { pick };
 export type { MessageKey };
 
 export function t(locale: Locale, key: MessageKey, vars: Record<string, string | number> = {}): string {
-  return dictionaries[locale][key].replace(/\{(\w+)\}/g, (_, name: string) => {
-    if (!(name in vars)) throw new Error(`Missing "${name}" for message "${key}"`);
-    return String(vars[name]);
+  return interpolate(dictionaries[locale][key], vars, key);
+}
+
+/** Fills `{name}` placeholders, for messages handed to client code as plain strings. */
+export function interpolate(message: string, vars: Record<string, string | number>, name = message): string {
+  return message.replace(/\{(\w+)\}/g, (_, key: string) => {
+    if (!(key in vars)) throw new Error(`Missing "${key}" for message "${name}"`);
+    return String(vars[key]);
   });
+}
+
+/** The messages under `keys` in one locale, for a client component's props. */
+export function messages<K extends MessageKey>(locale: Locale, keys: readonly K[]): Record<K, string> {
+  return Object.fromEntries(keys.map((key) => [key, dictionaries[locale][key]])) as Record<K, string>;
 }

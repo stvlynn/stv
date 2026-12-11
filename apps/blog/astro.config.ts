@@ -7,7 +7,7 @@ import remarkDirective from 'remark-directive';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
-import { site } from './src/shared/config/site';
+import { site, talkToolPaths, talksBasePath } from './src/shared/config/site';
 import { remarkBlogDirectives } from './src/app/markdown/remark-blog-directives';
 import { remarkHtmlEmbed } from './src/app/markdown/remark-html-embed';
 import { rehypeFigures } from './src/app/markdown/rehype-figures';
@@ -23,7 +23,13 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
-  integrations: [react(), sitemap(), postAssets(), talkDecks()],
+  integrations: [
+    react(),
+    // The deck console and the remote are tools, not pages to find.
+    sitemap({ filter: (page) => ![talkToolPaths.console, talkToolPaths.remote].some((tool) => page.includes(`${talksBasePath}/${tool}/`)) }),
+    postAssets(),
+    talkDecks(),
+  ],
   image: { layout: 'constrained', responsiveStyles: true },
   markdown: {
     syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid', 'math'] },
@@ -43,6 +49,11 @@ export default defineConfig({
     // Disable FSEvents so Chokidar uses Node's kqueue watcher instead of fsevents@2.3.3,
     // which drops change events on macOS 26 and prevents live reload.
     server: {
+      // The talk remote relay is a Durable Object: run `pnpm preview` (wrangler dev, port 8787) beside `pnpm dev`.
+      // The relay accepts this site's Origin only, so the proxy presents the Worker's own.
+      proxy: {
+        '/api/v1/talks': { target: 'http://localhost:8787', ws: true, changeOrigin: true, headers: { origin: 'http://localhost:8787' } },
+      },
       fs: { allow: ['.', '../home', '../../packages', '../../content', '../../node_modules'] },
       watch: {
         useFsEvents: false,

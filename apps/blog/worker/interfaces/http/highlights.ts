@@ -1,9 +1,10 @@
 import type { Env } from '../../env';
-import { COMMENT_TEXT_LENGTH, isLocale, isPostId, NOTES_API_PATH, parseAnchor, site } from '../../domain/highlight';
+import { COMMENT_TEXT_LENGTH, isLocale, isPostId, NOTES_API_PATH, parseAnchor } from '../../domain/highlight';
 import { addNote, listNotes, type AddNoteError } from '../../application/highlights';
 import { cached, forget } from '../../infrastructure/cache';
 import { GiscusError } from '../../infrastructure/giscus';
 import { GitHubError } from '../../infrastructure/github';
+import { CROSS_SITE_MESSAGE, sameSite } from './origin';
 import { fail, ok } from './respond';
 
 export const HIGHLIGHTS_PATH = NOTES_API_PATH;
@@ -34,14 +35,8 @@ interface AddBody {
   session?: unknown;
 }
 
-/** Only pages of this site may add comments as their reader. */
-function sameSite(request: Request): boolean {
-  const origin = request.headers.get('Origin');
-  return origin === new URL(request.url).origin || origin === new URL(site.url).origin;
-}
-
 export async function postHighlight(request: Request, env: Env): Promise<Response> {
-  if (!sameSite(request)) return fail(403, 'FORBIDDEN', 'Cross-site requests are not accepted.');
+  if (!sameSite(request)) return fail(403, 'FORBIDDEN', CROSS_SITE_MESSAGE);
   let body: AddBody;
   try {
     body = await request.json();

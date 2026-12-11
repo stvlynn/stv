@@ -7,6 +7,7 @@
  */
 import { SCENES } from "./scenes/index.js";
 import { mountMobileGuide } from "/talks/_shared/mobile-guide.js";
+import { mountDeckConsole } from "/talks/_shared/deck-console.js";
 
 const deck = document.getElementById("deck");
 const slides = [...deck.querySelectorAll(":scope > section")];
@@ -121,6 +122,7 @@ function updateChrome() {
   notes.querySelector(".txt").textContent = aside ? aside.textContent.trim() : "";
   notes.querySelector(".pos").textContent = `${index + 1} / ${slides.length}`;
   if (presenter) renderPresenter();
+  deckConsole?.changed();
 }
 
 const interactive = "a, button, input, select, textarea, [contenteditable], [role='button']";
@@ -140,12 +142,17 @@ addEventListener("keydown", (e) => {
   else if (k === "n" || k === "N") document.body.classList.toggle("show-notes");
   else if (k === "r" || k === "R") replay();
   else if (k === "f" || k === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-  else if ((k === "p" || k === "P") && !presenter) window.open(`${location.pathname}?presenter#${index + 1}`, "presenter", "width=1280,height=800");
+  else if ((k === "p" || k === "P") && !presenter) openPresenter();
 });
 
+function openPresenter() {
+  window.open(`${location.pathname}?presenter#${index + 1}`, "presenter", "width=1280,height=800");
+}
+
 const mobileHandlesTaps = !presenter && mountMobileGuide({ step, locale });
+let clickToAdvance = true;
 deck.addEventListener("click", (e) => {
-  if (mobileHandlesTaps || e.defaultPrevented || e.target.closest(interactive)) return;
+  if (!clickToAdvance || mobileHandlesTaps || e.defaultPrevented || e.target.closest(interactive)) return;
   const x = e.clientX / innerWidth;
   step(x < 0.25 ? -1 : 1);
 });
@@ -183,6 +190,27 @@ if (presenter) {
   }, 500);
   document.querySelector("#presenter .clock").addEventListener("click", () => (started = Date.now()));
 }
+
+/* ---------- shared console: Esc overview, settings, phone remote ---------- */
+
+const deckConsole = presenter
+  ? null
+  : mountDeckConsole({
+      locale,
+      stage: deck,
+      size: { width: 1920, height: 1080 },
+      slides,
+      index: () => index,
+      go: (n) => go(n),
+      step,
+      options: {
+        notes: { get: () => document.body.classList.contains("show-notes"), set: (on) => document.body.classList.toggle("show-notes", on) },
+        progress: { get: () => !progress.hidden, set: (on) => (progress.hidden = !on) },
+        clickToAdvance: { get: () => clickToAdvance, set: (on) => (clickToAdvance = on) },
+        reducedMotion: { get: () => Boolean(window.STAGE_FAST), set: (on) => (window.STAGE_FAST = on) },
+      },
+      actions: { presenter: openPresenter, replay },
+    });
 
 window.deckGo = (n) => go(n - 1);
 const start = parseInt(location.hash.slice(1), 10);

@@ -1,0 +1,12 @@
+---
+import { REMOTE_MESSAGES, TalkRemote } from '@widgets/talk-remote';
+import { messages, type Locale } from '@shared/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<TalkRemote client:only="react" messages={messages(locale, REMOTE_MESSAGES)} />
