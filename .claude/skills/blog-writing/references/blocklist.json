@@ -69,6 +69,12 @@
           "type": "literal",
           "label": "实感",
           "reason": "Avoid abstract literary filler ('有了一种实感'); state the feeling in plain words."
+        },
+        {
+          "pattern": "落盘",
+          "type": "literal",
+          "label": "落盘",
+          "reason": "Jargon; say 保存/写入/存到本地 instead"
         }
       ]
     },

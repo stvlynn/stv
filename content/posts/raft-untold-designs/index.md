@@ -86,7 +86,7 @@ Raft 的源码里未出现任何这类中心角色。频道只是一本按序号
 <path class="fig-wire accent dashed" d="M344 208.3 L360 208.1 Q370 208 370 218 L370 267 Q370 277 380 277 L410 277" marker-end="url(#fig-arrow-accent)"/>
 </svg>
 <div class="fig-panel" style="--x:0;--y:0;--w:344;--h:336"><header><b>频道顺序日志</b><span>只增且每条编号</span></header></div>
-<div class="fig-rows accent" style="--x:20;--y:66;--w:304;--h:248;--cols:3.2em 1fr 3.6em"><div><span>#41</span><span>前期讨论记录</span><em>已读</em></div><div><span>#42</span><span>Agent 上次读到此条</span><em>游标</em></div><div><strong>#43</strong><strong>同事刚发出新结论</strong><em>^新增</em></div><div><span>#44</span><span>补读后的新回复落盘</span><em>放行</em></div></div>
+<div class="fig-rows accent" style="--x:20;--y:66;--w:304;--h:248;--cols:3.2em 1fr 3.6em"><div><span>#41</span><span>前期讨论记录</span><em>已读</em></div><div><span>#42</span><span>Agent 上次读到此条</span><em>游标</em></div><div><strong>#43</strong><strong>同事刚发出新结论</strong><em>^新增</em></div><div><span>#44</span><span>补读后的新回复写入</span><em>放行</em></div></div>
 <div class="fig-panel dashed" style="--x:396;--y:0;--w:564;--h:148"><header><b>第一次发言：游标落后，当场拦截</b><span>携带已读位置 #42，落后于当前 #43</span></header></div>
 <div class="fig-box" style="--x:416;--y:62;--w:168;--h:66"><b>提交回复</b><span>附：读至 #42</span></div>
 <div class="fig-box quiet dashed" style="--x:614;--y:62;--w:144;--h:66"><b>服务端校验</b><span>42 &lt; 43</span></div>
