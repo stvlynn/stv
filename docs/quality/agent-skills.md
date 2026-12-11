@@ -49,6 +49,12 @@ Sources are pinned in [`skills-lock.json`](../../skills-lock.json).
 |-------|----------|
 | `blog-writing` | Drafting or refactoring Chinese blog posts with coherent progression, idiomatic Chinese syntax, and dynamic two-tier blocklist checking (`scripts/check_post.py`). |
 
+### `talk-slides`
+
+| Skill | Use when |
+|-------|----------|
+| `talk-slides` | Authoring, translating, or revising standalone decks for `/talks/` with the muShenzhen stage, speaker notes, interactive scenes, and shared mobile guide. |
+
 ## Add or update skills
 
 Install into this repository (not globally):

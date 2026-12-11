@@ -6,10 +6,16 @@
  * BroadcastChannel.
  */
 import { SCENES } from "./scenes/index.js";
+import { mountMobileGuide } from "/talks/_shared/mobile-guide.js";
 
 const deck = document.getElementById("deck");
 const slides = [...deck.querySelectorAll(":scope > section")];
 const presenter = new URLSearchParams(location.search).has("presenter");
+const locale = document.documentElement.lang.split("-")[0];
+const presenterCopy = {
+  zh: { next: "下一页：", end: "结束" },
+  en: { next: "Next: ", end: "End" },
+}[locale];
 /* reduced motion: every scene jumps straight to its finished frame */
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) window.STAGE_FAST = true;
 slides.forEach((s, i) => s.querySelectorAll(".pg").forEach((el) => (el.textContent = String(i + 1))));
@@ -117,8 +123,11 @@ function updateChrome() {
   if (presenter) renderPresenter();
 }
 
+const interactive = "a, button, input, select, textarea, [contenteditable], [role='button']";
+
 addEventListener("keydown", (e) => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest(interactive) || document.querySelector("dialog[open]")) return;
   const k = e.key;
   if (["ArrowRight", "PageDown", " ", "Enter"].includes(k)) {
     e.preventDefault();
@@ -134,8 +143,9 @@ addEventListener("keydown", (e) => {
   else if ((k === "p" || k === "P") && !presenter) window.open(`${location.pathname}?presenter#${index + 1}`, "presenter", "width=1280,height=800");
 });
 
+const mobileHandlesTaps = !presenter && mountMobileGuide({ step, locale });
 deck.addEventListener("click", (e) => {
-  if (e.target.closest("a")) return;
+  if (mobileHandlesTaps || e.defaultPrevented || e.target.closest(interactive)) return;
   const x = e.clientX / innerWidth;
   step(x < 0.25 ? -1 : 1);
 });
@@ -160,9 +170,9 @@ let started = Date.now();
 function renderPresenter() {
   const box = document.getElementById("presenter");
   const nextSlide = slides[index + 1];
-  const title = (s) => (s ? (s.querySelector("h1,h2")?.textContent || s.id).trim() : "结束");
+  const title = (s) => (s ? (s.querySelector("h1,h2")?.textContent || s.id).trim() : presenterCopy.end);
   box.querySelector(".now").textContent = `${index + 1} / ${slides.length} · ${title(slides[index])}`;
-  box.querySelector(".next").textContent = `下一页：${title(nextSlide)}`;
+  box.querySelector(".next").textContent = `${presenterCopy.next}${title(nextSlide)}`;
   box.querySelector(".body").textContent = slides[index].querySelector("aside")?.textContent.trim() || "";
 }
 if (presenter) {

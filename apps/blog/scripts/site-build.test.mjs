@@ -116,10 +116,34 @@ test('each talk deck is served whole at /talks/<slug>/ and the homepage links to
       const path = relative(fileURLToPath(slides), join(file.parentPath, file.name));
       assert.deepEqual(await readFile(new URL(`talks/${talk.name}/${path}`, dist)), await readFile(new URL(path, slides)), path);
     }
-    assert.ok(home.includes(`href="/talks/${talk.name}/"`), talk.name);
+    assert.ok(home.includes(`href="/talks/${talk.name}/`), talk.name);
     decks += 1;
   }
   assert.ok(decks > 0);
+});
+
+test('muShenzhen publishes Chinese and English editions with matching slide anchors', async () => {
+  const path = 'talks/mushenzhen-aaif-2026/';
+  const chinese = await output(`${path}index.html`);
+  const english = await output(`${path}en/index.html`);
+  const slideIds = (html) => [...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(([, id]) => id);
+  assert.match(chinese, /<html lang="zh-CN"/);
+  assert.match(english, /<html lang="en"/);
+  assert.ok(slideIds(chinese).length > 1);
+  assert.deepEqual(slideIds(english), slideIds(chinese));
+  for (const html of [chinese, english]) {
+    assert.equal([...html.matchAll(/<aside\b/g)].length, slideIds(html).length);
+    assert.ok(html.includes('hreflang="en"'));
+    assert.ok(html.includes('hreflang="zh-CN"'));
+    assert.ok(!html.includes('hreflang="ja"'));
+    assert.doesNotMatch(html, /<a\b[^>]*\bhreflang=/i);
+  }
+  for (const [page, edition, lang] of [['', 'en/', 'en'], ['zh/', '', 'zh-CN'], ['ja/', '', 'zh-CN']]) {
+    const home = await output(`${page}index.html`);
+    assert.ok(home.includes(`href="/${path}${edition}" hrefLang="${lang}"`));
+  }
+  assert.match(await output('talks/_shared/mobile-guide.js'), /export function mountMobileGuide\b/);
+  assert.match(await output('talks/_shared/mobile-guide.css'), /prefers-reduced-motion/);
 });
 
 test('each post publishes the text of its numbered blocks for highlight anchors', async () => {

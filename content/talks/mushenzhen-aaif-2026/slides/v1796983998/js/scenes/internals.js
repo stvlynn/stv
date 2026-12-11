@@ -1,5 +1,5 @@
 import { h, appear, ease, lerp } from "../stage.js";
-import { scene, A } from "./util.js";
+import { scene, A, pick } from "./util.js";
 import { FIGURE } from "./internals-figure.js";
 
 /*
@@ -10,7 +10,7 @@ import { FIGURE } from "./internals-figure.js";
 const PICKS = ["card-new", "pick-1", "drawer"];
 const BLOCKS = [0, 1, 2].map((i) => `block-${i}`);
 const FLIGHTS = [0, 1, 2].map((i) => `fly-${i}`);
-const STEPS = [
+const STEPS_ZH = [
   { title: "还书口 · 采集", text: "Hook 和 MCP 把输入写进 Source", lit: ["intake"], accent: ["slip-in"] },
   { title: "还书车 · Source", text: "一条作用域流水，本身不生成记忆", lit: ["source"], accent: ["slip"] },
   { title: "上架 · 原子记忆", text: "有生成模型才抽取，或显式写入", lit: ["source"], accent: ["fly-new", "card-new"] },
@@ -19,8 +19,18 @@ const STEPS = [
   { title: "书篮 · PreparedContext", text: "每次 prepare 现拼，上限 8000 字节", lit: ["budget"], accent: [...PICKS, ...FLIGHTS, ...BLOCKS] },
   { title: "门禁 · Gateway 注入", text: "接到最后一条用户消息末尾，当轮即弃", lit: ["gate", "gate-far"], accent: BLOCKS },
 ];
+const STEPS_EN = [
+  { title: "Book drop · Capture", text: "Hooks & MCP write agent input into Source", lit: ["intake"], accent: ["slip-in"] },
+  { title: "Returns cart · Source", text: "A scoped stream; creates no memories itself", lit: ["source"], accent: ["slip"] },
+  { title: "Shelving · Atomic Memory", text: "Extracted by a model, or written explicitly", lit: ["source"], accent: ["fly-new", "card-new"] },
+  { title: "Shelves · Topics & Experience", text: "Topics hold summaries; experiences hold lessons", lit: ["topics", "catalog"], accent: ["pick-1", "drawer"] },
+  { title: "Top shelf · Profile & Dream", text: "Profile loads on request; Dream queues proposals", lit: ["profile"], accent: ["dream-0", "dream-1"] },
+  { title: "Basket · PreparedContext", text: "Packed per prepare call, capped at 8,000 bytes", lit: ["budget"], accent: [...PICKS, ...FLIGHTS, ...BLOCKS] },
+  { title: "Exit gate · Gateway injection", text: "Appended to the last user message, used once", lit: ["gate", "gate-far"], accent: BLOCKS },
+];
 
 export const internals = (host) => {
+  const STEPS = pick(STEPS_ZH, STEPS_EN);
   host.classList.add("stg-host");
   host.replaceChildren();
   const rows = STEPS.map((s, i) => h("div.ix-row", null, h("span.n", { text: String(i + 1) }), h("div", null, h("b", { text: s.title }), h("span", { text: s.text }))));
@@ -231,8 +241,28 @@ export const internals = (host) => {
 
 /* Slide 12 · the benchmark as extruded bars, counted up. */
 export const bench = scene({ w: 1664, h: 700, frame: false }, async (st) => {
+  const T = pick(
+    {
+      label: "少用的 token，算上记忆生成",
+      off: "对照组",
+      on: "PowerContext · 网关模式",
+      seg: "记忆生成 2.04M",
+      f1: "只看解题阶段",
+      f2: "估算模型成本",
+      f3: "主模型请求次数，另一轮对照",
+    },
+    {
+      label: "fewer tokens, memory generation included",
+      off: "Baseline",
+      on: "PowerContext · Gateway",
+      seg: "Memory gen 2.04M",
+      f1: "Solve phase only",
+      f2: "Est. model cost",
+      f3: "Main model calls (separate run)",
+    },
+  );
   const num = h("div.bn-num", null, h("b", { text: "0.00" }), h("span", { text: "%" }));
-  const label = h("div.bn-label", { text: "少用的 token，算上记忆生成" });
+  const label = h("div.bn-label", { text: T.label });
   const bars = h("div.bn-bars");
   const mk = (cls, name, val) => {
     const face = h("div.f");
@@ -241,13 +271,13 @@ export const bench = scene({ w: 1664, h: 700, frame: false }, async (st) => {
     bars.append(col);
     return bar;
   };
-  const off = mk("off", "对照组", "26.41M");
-  const on = mk("on", "PowerContext · 网关模式", "17.81M");
-  on.append(h("div.bn-seg", null, h("span", { text: "记忆生成 2.04M" })), h("div.bn-seg-s"));
+  const off = mk("off", T.off, "26.41M");
+  const on = mk("on", T.on, "17.81M");
+  on.append(h("div.bn-seg", null, h("span", { text: T.seg })), h("div.bn-seg-s"));
   const facts = h("div.bn-facts", null,
-    h("div", null, h("b", { text: "−40.30%" }), h("span", { text: "只看解题阶段" })),
-    h("div", null, h("b", { text: "−15.42%" }), h("span", { text: "估算模型成本" })),
-    h("div", null, h("b", { text: "708 → 539" }), h("span", { text: "主模型请求次数，另一轮对照" })),
+    h("div", null, h("b", { text: "−40.30%" }), h("span", { text: T.f1 })),
+    h("div", null, h("b", { text: "−15.42%" }), h("span", { text: T.f2 })),
+    h("div", null, h("b", { text: "708 → 539" }), h("span", { text: T.f3 })),
   );
   st.mount(h("div.bn-left", null, num, label, facts), h("div.bn-stage", null, bars));
   const H = 520;

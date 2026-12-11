@@ -28,11 +28,19 @@ Each talk is a folder, `content/talks/<slug>/`, served at `/talks/<slug>/` and l
 
 ```text
 content/talks/<slug>/
-  talk.yaml     title (en, ja, zh), event, date, lang (the deck's language)
-  slides/       the deck's build output, with index.html at its root
+  talk.yaml     title (en, ja, zh), event, date, lang (the default deck language)
+                and optional translations (additional locale codes)
+  slides/
+    index.html            default edition at /talks/<slug>/
+    <locale>/index.html   additional edition at /talks/<slug>/<locale>/
+    assets/               assets shared by the editions
 ```
 
-Build the deck in its own repository and copy its output into `slides/` (for example `rsync -a --exclude .DS_Store <deck>/dist/ content/talks/<slug>/slides/`). The site copies `slides/` as it is, so the deck must use relative paths. To update a deck, rebuild it and replace `slides/` wholesale, so files a newer build dropped do not linger. A talk folder without `slides/index.html` fails the build.
+Use the [`talk-slides` skill](../../.claude/skills/talk-slides/SKILL.md) to author a deck from the muShenzhen template. Build in the deck's source project and copy the complete output into `slides/`. The site copies that directory verbatim. Use relative links to deck assets and keep the site integration when syncing a new build. A talk folder without `slides/index.html` fails the build.
+
+List additional editions in `translations`, for example `translations: [en]` for a deck with `lang: zh`. Use matching slide IDs and order across editions so the same URL fragment opens the same slide in each edition. Readers select an edition by its URL. The homepage links to the reader's edition when available and to the default edition otherwise. A translated homepage title only affects the listing.
+
+Call `mountMobileGuide({ step, locale })` from `/talks/_shared/mobile-guide.js` in the viewer. Pass the deck's own `step(-1 | 1)` callback so taps advance intermediate animation steps. The module loads its styles and returns `true` when it takes over mobile taps. Use that return value to disable the deck's own click-to-step listener. Leave the guide out of the presenter view. On mobile it opens once per tab, detects landscape from the viewport and available motion data, and lets the reader continue in portrait. It requests motion access on entry where the browser allows it and retries on an ordinary touch if the browser requires a user gesture. Viewport detection works independently of motion permission.
 
 ## Checking the build
 

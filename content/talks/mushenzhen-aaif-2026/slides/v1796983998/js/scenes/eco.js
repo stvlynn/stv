@@ -1,10 +1,38 @@
 import { h, icon, appWindow, menubar, toggle, appear, vanish, ease, lerp } from "../stage.js";
-import { scene, A } from "./util.js";
+import { scene, A, isEn, pick, cps } from "./util.js";
 
 const row = (ps, text = "", cls = "") => h(`div.row${cls ? "." + cls : ""}`, null, h(`span.ps${ps === "⏺" ? ".dim" : ""}`, { text: ps }), h("span", text ? { text } : null));
 
 /* Slide 14 · one memory, three entrances: a tilted 3D board with live packets. */
 export const hub = scene({ w: 1664, h: 620, frame: false }, async (st) => {
+  const T = pick(
+    {
+      src: [
+        ["mic", "听写"],
+        ["cursorText", "选中文字"],
+        ["clip", "剪贴板"],
+        ["bot", "Agent 会话"],
+        ["screen", "屏幕文字"],
+      ],
+      arionSub: "端侧采集，脱敏后转发",
+      pcSub: "整理、隔离、按需检索",
+      mmSub: "Skill + MCP，主动读写",
+      mgSub: "网关自动补充上下文",
+    },
+    {
+      src: [
+        ["mic", "Dictation"],
+        ["cursorText", "Selection"],
+        ["clip", "Clipboard"],
+        ["bot", "Agent chats"],
+        ["screen", "Screen text"],
+      ],
+      arionSub: "On-device capture, redact & forward",
+      pcSub: "Organize, isolate, recall on demand",
+      mmSub: "Skill + MCP, active read/write",
+      mgSub: "Gateway auto-injects context",
+    },
+  );
   const board = h("div.hb-board");
   const svgNS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(svgNS, "svg");
@@ -12,23 +40,17 @@ export const hub = scene({ w: 1664, h: 620, frame: false }, async (st) => {
   svg.setAttribute("width", "1500");
   svg.setAttribute("height", "600");
   svg.classList.add("hb-links");
-  const SRC = [
-    ["mic", "听写"],
-    ["cursorText", "选中文字"],
-    ["clip", "剪贴板"],
-    ["bot", "Agent 会话"],
-    ["screen", "屏幕文字"],
-  ];
+  const SRC = T.src;
   const node = (cls, x, y, ...kids) => {
     const el = h(`div.hb-node.${cls}`, { style: { left: `${x}px`, top: `${y}px` } }, kids);
     board.append(el);
     return el;
   };
   SRC.forEach(([ic, t], i) => node("src", 20, 70 + i * 96, icon(ic, 20), h("span", { text: t })));
-  node("arion", 330, 210, h("img", { src: A("arion-256.png"), alt: "" }), h("b", { text: "Arion" }), h("span", { text: "端侧采集，脱敏后转发" }));
-  node("pc", 650, 160, h("img", { src: A("pc-mark.png"), alt: "" }), h("b", { text: "PowerContext" }), h("span", { text: "整理、隔离、按需检索" }), h("div.scopes", null, h("i", { text: "Scope · Arion" })));
-  node("use", 1060, 80, h("img", { src: A("minimax.svg"), alt: "" }), h("b", { text: "MiniMax Code" }), h("span", { text: "Skill + MCP，主动读写" }));
-  node("use", 1060, 340, h("img", { src: A("magpie-white.png"), alt: "", style: { width: "52px", height: "40px" } }), h("b", { text: "Magpie" }), h("span", { text: "网关自动补充上下文" }));
+  node("arion", 330, 210, h("img", { src: A("arion-256.png"), alt: "" }), h("b", { text: "Arion" }), h("span", { text: T.arionSub }));
+  node("pc", 650, 160, h("img", { src: A("pc-mark.png"), alt: "" }), h("b", { text: "PowerContext" }), h("span", { text: T.pcSub }), h("div.scopes", null, h("i", { text: "Scope · Arion" })));
+  node("use", 1060, 80, h("img", { src: A("minimax.svg"), alt: "" }), h("b", { text: "MiniMax Code" }), h("span", { text: T.mmSub }));
+  node("use", 1060, 340, h("img", { src: A("magpie-white.png"), alt: "", style: { width: "52px", height: "40px" } }), h("b", { text: "Magpie" }), h("span", { text: T.mgSub }));
   ["Claude Code", "Codex", "Gemini CLI"].forEach((t, i) => node("cli", 1370, 300 + i * 70, h("span", { text: t })));
   const paths = [];
   const P = (d, cls = "") => {
@@ -135,8 +157,30 @@ export const minimax = scene({ w: 1100, h: 860, wall: A("telo.jpg"), radius: 26 
   };
   const answer = (parts) => h("div.mc-ans", null, S("mc-white", "● "), ...parts);
 
+  const T = pick(
+    {
+      saveMsg: "用 PowerContext 记住：outbox 只负责投递，提炼和召回交给网关",
+      savedPrefix: "已存进项目记忆 ",
+      savedSuffix: "，之后任何会话都能查到。",
+      askMsg: "outbox 具体负责什么？",
+      recallText: "outbox 只负责投递，提炼和召回交给网关。",
+      recallCitePrefix: "  (周一的约定 · ",
+      noteTitle: "找回",
+      noteText: "新会话，同一条记录，带引用",
+    },
+    {
+      saveMsg: "Remember in PowerContext: outbox only delivers; extraction and recall belong to the gateway",
+      savedPrefix: "Saved to project memory ",
+      savedSuffix: " — available in any future session.",
+      askMsg: "What does the outbox own?",
+      recallText: "The outbox only delivers; extraction and recall belong to the gateway.",
+      recallCitePrefix: "  (Mon rule · ",
+      noteTitle: "Recalled",
+      noteText: "Fresh session, same record, with citation",
+    },
+  );
   /* Monday: save the convention */
-  await say("用 PowerContext 记住：outbox 只负责投递，提炼和召回交给网关", 26);
+  await say(T.saveMsg, cps(26));
   welcome.classList.add("gone");
   await st.zoom({ ...st.at(log, 0, 0.85), s: 1.25 }, 700);
   log.append(appear(thought("0.6s"), 300));
@@ -148,8 +192,8 @@ export const minimax = scene({ w: 1100, h: 860, wall: A("telo.jpg"), radius: 26 
   await st.wait(400);
   const a1 = answer([]);
   log.append(appear(a1, 300));
-  await st.type(a1, "已存进项目记忆 ", { cps: 40, caret: false });
-  a1.append(S("mc-code", "mem_9a07"), "，之后任何会话都能查到。");
+  await st.type(a1, T.savedPrefix, { cps: cps(40), caret: false });
+  a1.append(S("mc-code", "mem_9a07"), T.savedSuffix);
   await st.wait(1200);
 
   /* Friday: a fresh session */
@@ -167,7 +211,7 @@ export const minimax = scene({ w: 1100, h: 860, wall: A("telo.jpg"), radius: 26 
   log.getAnimations().forEach((x) => x.cancel());
   await st.wait(500);
 
-  await say("outbox 具体负责什么？", 20);
+  await say(T.askMsg, cps(20));
   await st.zoom({ ...st.at(log, 0, 0.85), s: 1.25 }, 700);
   log.append(appear(thought("0.4s"), 300));
   await st.wait(400);
@@ -179,9 +223,9 @@ export const minimax = scene({ w: 1100, h: 860, wall: A("telo.jpg"), radius: 26 
   const a2 = answer([]);
   a2.classList.add("hl");
   log.append(appear(a2, 400));
-  await st.type(a2, "outbox 只负责投递，提炼和召回交给网关。", { cps: 34, caret: false });
-  a2.append(S("mc-dim", "  (周一的约定 · "), S("mc-code", "mem_9a07"), S("mc-dim", ")"));
-  st.note("找回", "新会话，同一条记录，带引用", "top");
+  await st.type(a2, T.recallText, { cps: cps(34), caret: false });
+  a2.append(S("mc-dim", T.recallCitePrefix), S("mc-code", "mem_9a07"), S("mc-dim", ")"));
+  st.note(T.noteTitle, T.noteText, "top");
   await st.wait(2600);
   st.noteHide();
   await st.zoom({ s: 1 }, 1100);
@@ -189,6 +233,52 @@ export const minimax = scene({ w: 1100, h: 860, wall: A("telo.jpg"), radius: 26 
 
 /* Slide 16 · Magpie: switch the plugin on, then open a request and read its hooks. */
 export const magpie = scene({ w: 1240, h: 820, wall: A("pink-motion.jpg"), radius: 26 }, async (st) => {
+  const T = pick(
+    {
+      writeBackLabel: "存回对话",
+      writeBackVal: "可选 · 已开启",
+      plugSub: "@magpie-community · 请求前补充记忆，回复后按需保存",
+      ghostSub: "示例插件",
+      cols: ["时间", "客户端", "模型", "记忆", "状态"],
+      rows: [
+        ["21:05:12", "Codex", "openai", "注入 2 条", "200"],
+        ["21:05:31", "Claude Code", "anthropic", "注入 1 条", "200"],
+        ["21:06:02", "Gemini CLI", "google", "注入 2 条", "200"],
+      ],
+      wfUp: "上游模型",
+      wfResp: "onResponse · 存回",
+      injTitle: "注入的上下文",
+      ruleTag: "约束",
+      ruleText: " outbox 只负责投递，提炼和召回交给网关",
+      decTag: "决定",
+      decText: " 记忆门户只做采集端",
+      drawerTitle: "请求详情",
+      noteTitle: "自动补充",
+      noteText: "客户端没装任何记忆工具",
+    },
+    {
+      writeBackLabel: "Write-back",
+      writeBackVal: "Optional · On",
+      plugSub: "@magpie-community · Inject memory before request, optionally save replies",
+      ghostSub: "Example plugin",
+      cols: ["Time", "Client", "Provider", "Memory", "Status"],
+      rows: [
+        ["21:05:12", "Codex", "openai", "2 injected", "200"],
+        ["21:05:31", "Claude Code", "anthropic", "1 injected", "200"],
+        ["21:06:02", "Gemini CLI", "google", "2 injected", "200"],
+      ],
+      wfUp: "Upstream model",
+      wfResp: "onResponse · save",
+      injTitle: "Injected context",
+      ruleTag: "Rule",
+      ruleText: " Outbox only delivers; extraction and recall belong to the gateway",
+      decTag: "Decision",
+      decText: " Memory portal is capture-only",
+      drawerTitle: "Request details",
+      noteTitle: "Auto-injected",
+      noteText: "Zero memory plugins installed on the client",
+    },
+  );
   const nav = ["Agents", "Routing", "Plugins", "Logs"].map((t, i) => h(`span${i === 2 ? ".on" : ""}`, null, icon(["bot", "branch", "layers", "doc"][i], 16), t));
   const page = h("div.mg-page");
   const app = appWindow("Magpie", { cls: "mg", icon: h("img.wico", { src: A("magpie-ink.png"), alt: "" }) }, h("div.mg-wrap", null, h("div.mg-nav", null, nav), page));
@@ -199,10 +289,10 @@ export const magpie = scene({ w: 1240, h: 820, wall: A("pink-motion.jpg"), radiu
 
   /* Plugins */
   const sw = toggle(false);
-  const fields = h("div.mg-fields", null, h("div", null, h("span", { text: "Server" }), h("b.mono", { text: "http://127.0.0.1:17429" })), h("div", null, h("span", { text: "Scope" }), h("b", { text: "Arion" })), h("div", null, h("span", { text: "存回对话" }), h("b", { text: "可选 · 已开启" })));
+  const fields = h("div.mg-fields", null, h("div", null, h("span", { text: "Server" }), h("b.mono", { text: "http://127.0.0.1:17429" })), h("div", null, h("span", { text: "Scope" }), h("b", { text: "Arion" })), h("div", null, h("span", { text: T.writeBackLabel }), h("b", { text: T.writeBackVal })));
   fields.style.display = "none";
-  const plug = h("div.mg-plugin", null, h("div.ph", null, h("img", { src: A("pc-mark.png"), alt: "" }), h("div", null, h("b", { text: "gateway-powercontext" }), h("span", { text: "@magpie-community · 请求前补充记忆，回复后按需保存" })), sw), fields);
-  page.append(h("div.mg-title", { text: "Plugins" }), plug, h("div.mg-plugin.ghost", null, h("div.ph", null, icon("layers", 22), h("div", null, h("b", { text: "rate-limit-guard" }), h("span", { text: "示例插件" })), toggle(true))));
+  const plug = h("div.mg-plugin", null, h("div.ph", null, h("img", { src: A("pc-mark.png"), alt: "" }), h("div", null, h("b", { text: "gateway-powercontext" }), h("span", { text: T.plugSub })), sw), fields);
+  page.append(h("div.mg-title", { text: "Plugins" }), plug, h("div.mg-plugin.ghost", null, h("div.ph", null, icon("layers", 22), h("div", null, h("b", { text: "rate-limit-guard" }), h("span", { text: T.ghostSub })), toggle(true))));
   await st.wait(800);
   await st.zoom({ ...st.at(plug, 0.6, 0.5), s: 1.6 }, 1000);
   st.showCursor(st.at(plug, 0.4, 2.2).x, st.at(plug, 0.4, 2.2).y);
@@ -219,16 +309,11 @@ export const magpie = scene({ w: 1240, h: 820, wall: A("pink-motion.jpg"), radiu
   await st.move(st.at(logsNav, 0.5, 0.5), 800);
   await st.click();
   nav.forEach((n) => n.classList.toggle("on", n === logsNav));
-  const table = h("div.mg-table", null, h("div.mg-tr.head", null, ["时间", "客户端", "模型", "记忆", "状态"].map((t) => h("span", { text: t }))));
+  const table = h("div.mg-table", null, h("div.mg-tr.head", null, T.cols.map((t) => h("span", { text: t }))));
   page.replaceChildren(h("div.mg-title", { text: "Logs" }), table);
   st.idle();
-  const ROWS = [
-    ["21:05:12", "Codex", "openai", "注入 2 条", "200"],
-    ["21:05:31", "Claude Code", "anthropic", "注入 1 条", "200"],
-    ["21:06:02", "Gemini CLI", "google", "注入 2 条", "200"],
-  ];
   const trs = [];
-  for (const r of ROWS) {
+  for (const r of T.rows) {
     const tr = h("div.mg-tr", null, r.map((t, i) => h(i === 3 ? "span.mem" : "span", { text: t })));
     table.append(appear(tr, 420, "translateY(-14px)"));
     trs.unshift(tr);
@@ -244,12 +329,12 @@ export const magpie = scene({ w: 1240, h: 820, wall: A("pink-motion.jpg"), radiu
   const W = [
     ["onRequest", "hook", 0, 6],
     ["context/prepare", "pc", 6, 18],
-    ["上游模型", "up", 24, 64],
-    ["onResponse · 存回", "hook", 88, 8],
+    [T.wfUp, "up", 24, 64],
+    [T.wfResp, "hook", 88, 8],
   ];
   const bars = W.map(([n, cls, x, w]) => h("div.wf-row", null, h("span", { text: n }), h("div.wf-track", null, h(`i.${cls}`, { style: { left: `${x}%`, width: `${w}%` } }))));
-  const inj = h("div.mg-inject", null, h("b", { text: "注入的上下文" }), h("div", null, h("span.chip.blue", { text: "约束" }), " outbox 只负责投递，提炼和召回交给网关"), h("div", null, h("span.chip.blue", { text: "决定" }), " 记忆门户只做采集端"));
-  const drawer = h("div.mg-drawer", null, h("div.mg-dh", null, h("b", { text: "请求详情" }), h("span.chip", { text: "Claude Code · anthropic" })), h("div.wf", null, bars), inj);
+  const inj = h("div.mg-inject", null, h("b", { text: T.injTitle }), h("div", null, h("span.chip.blue", { text: T.ruleTag }), T.ruleText), h("div", null, h("span.chip.blue", { text: T.decTag }), T.decText));
+  const drawer = h("div.mg-drawer", null, h("div.mg-dh", null, h("b", { text: T.drawerTitle }), h("span.chip", { text: "Claude Code · anthropic" })), h("div.wf", null, bars), inj);
   page.append(drawer);
   drawer.animate([{ transform: "translateX(110%)" }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(0.2, 0.9, 0.25, 1)" });
   await st.zoom({ ...st.at(drawer, 0.5, 0.42), s: 1.5 }, 1000);
@@ -260,7 +345,7 @@ export const magpie = scene({ w: 1240, h: 820, wall: A("pink-motion.jpg"), radiu
   }
   await st.zoom({ ...st.at(inj, 0.5, 0.5), s: 1.85 }, 900);
   inj.classList.add("hl");
-  st.note("自动补充", "客户端没装任何记忆工具", "top");
+  st.note(T.noteTitle, T.noteText, "top");
   await st.wait(2400);
   st.noteHide();
   await st.zoom({ s: 1 }, 1100);
@@ -268,13 +353,60 @@ export const magpie = scene({ w: 1240, h: 820, wall: A("pink-motion.jpg"), radiu
 
 /* Slide 17 · Arion: hold the key, speak, release; the note lands in the editor and in memory. */
 export const arion = scene({ w: 1200, h: 820, wall: A("field.jpg"), radius: 26 }, async (st) => {
-  const doc = h("div.editor", null, h("h4", { text: "记忆门户 · 周三" }), h("div.li", { text: "outbox 重试测试已补" }), h("div.li", { text: "Nowledge 适配器排在下周" }));
+  const en = isEn();
+  const T = pick(
+    {
+      docTitle: "记忆门户 · 周三",
+      li1: "outbox 重试测试已补",
+      li2: "Nowledge 适配器排在下周",
+      appTitle: "备忘录",
+      menuItems: ["文件", "编辑", "格式", "窗口"],
+      clock: "周三 10:24",
+      hotkey: "右 ⌥",
+      holdNote: "按住说话",
+      say: ["记住一条约束", "记住一条约束，录音", "记住一条约束，录音永远先开麦", "记住一条约束，录音永远先开麦，网关和推理都排在后面"],
+      polishing: "整理中…",
+      inserted: "已插入",
+      finalLine: "录音永远先开麦，网关和推理都排在后面。",
+      toastTitle: "已存入记忆",
+      toastSub: "脱敏后转发到 PowerContext",
+      mbHead: "记忆门户",
+      mbConn: "已连接 PowerContext",
+      mbMic: "听写",
+      mbSel: "选中文字",
+      mbClip: "剪贴板",
+      mbSet: "打开设置…",
+    },
+    {
+      docTitle: "Memory Portal · Wed",
+      li1: "Outbox retry tests added",
+      li2: "Nowledge adapter scheduled next week",
+      appTitle: "Notes",
+      menuItems: ["File", "Edit", "Format", "Window"],
+      clock: "Wed 10:24",
+      hotkey: "Right ⌥",
+      holdNote: "Hold to speak",
+      say: ["Remember a rule", "Remember a rule, recording", "Remember a rule, recording always starts first", "Remember a rule, recording always starts first — gateway and inference wait"],
+      polishing: "Polishing…",
+      inserted: "Inserted",
+      finalLine: "Recording always starts first; gateway and inference wait.",
+      toastTitle: "Saved to memory",
+      toastSub: "Redacted and forwarded to PowerContext",
+      mbHead: "Memory Portal",
+      mbConn: "Connected to PowerContext",
+      mbMic: "Dictation",
+      mbSel: "Selected text",
+      mbClip: "Clipboard",
+      mbSet: "Open Settings…",
+    },
+  );
+  const doc = h("div.editor", null, h("h4", { text: T.docTitle }), h("div.li", { text: T.li1 }), h("div.li", { text: T.li2 }));
   const ins = h("div.li.ins");
   doc.append(ins);
-  const notes = appWindow("备忘录", { cls: "notes" }, doc);
+  const notes = appWindow(T.appTitle, { cls: "notes" }, doc);
   Object.assign(notes.style, { left: "150px", top: "90px", width: "900px", height: "520px" });
   const arionIcon = h("span.mb-arion", { html: '<i></i><i></i><i></i><i></i>' });
-  const mb = menubar("备忘录", ["文件", "编辑", "格式", "窗口"], "周三 10:24");
+  const mb = menubar(T.appTitle, T.menuItems, T.clock);
   mb.insertBefore(arionIcon, mb.lastChild);
   const bars = h("span.bars", null, [6, 12, 18, 10, 22, 14, 8, 16, 11, 7].map((v, i) => h("i", { style: { "--h": `${v}px`, animationDelay: `${i * 55}ms` } })));
   const draft = h("span.draft", null, h("bdi"));
@@ -289,32 +421,31 @@ export const arion = scene({ w: 1200, h: 820, wall: A("field.jpg"), radius: 26 }
   ins.append(h("span.stg-caret.blink"));
   st.idle();
   await st.zoom({ x: 600, y: 520, s: 1.35 }, 900);
-  const [key] = st.hudShow(["右 ⌥"], "按住说话");
+  const [key] = st.hudShow([T.hotkey], T.holdNote);
   key.classList.add("down");
   pill.style.opacity = "1";
   pill.style.transform = "translateX(-50%)";
-  const say = ["记住一条约束", "记住一条约束，录音", "记住一条约束，录音永远先开麦", "记住一条约束，录音永远先开麦，网关和推理都排在后面"];
-  for (const t of say) {
+  for (const t of T.say) {
     draft.firstChild.textContent = t;
-    pill.style.width = `${Math.min(150 + t.length * 18, 720)}px`;
+    pill.style.width = `${Math.min(150 + t.length * (en ? 10.5 : 18), en ? 780 : 720)}px`;
     await st.wait(720);
   }
   key.classList.remove("down");
   st.hudHide();
   pill.classList.add("done");
-  draft.firstChild.textContent = "整理中…";
+  draft.firstChild.textContent = T.polishing;
   pill.style.width = "170px";
   await st.wait(800);
   ins.querySelector(".stg-caret")?.remove();
-  ins.textContent = "录音永远先开麦，网关和推理都排在后面。";
+  ins.textContent = T.finalLine;
   ins.classList.add("fresh");
   appear(ins, 500, "translateY(6px)");
-  draft.firstChild.textContent = "已插入";
+  draft.firstChild.textContent = T.inserted;
   pill.style.width = "140px";
   await st.zoom({ ...st.at(ins, 0.45, 0.5), s: 1.8 }, 900);
   await st.wait(700);
   pill.style.opacity = "0";
-  const toast = h("div.toast", { style: { right: "26px", top: "48px" } }, h("img", { src: A("arion-256.png"), alt: "" }), h("div", null, h("b", { text: "已存入记忆" }), h("span", { text: "脱敏后转发到 PowerContext" })));
+  const toast = h("div.toast", { style: { right: "26px", top: "48px" } }, h("img", { src: A("arion-256.png"), alt: "" }), h("div", null, h("b", { text: T.toastTitle }), h("span", { text: T.toastSub })));
   st.lay(appear(toast, 600, "translateX(40px)"));
   await st.zoom({ s: 1 }, 1000);
   await st.wait(400);
@@ -324,12 +455,12 @@ export const arion = scene({ w: 1200, h: 820, wall: A("field.jpg"), radius: 26 }
   await st.move(st.at(arionIcon, 0.5, 0.5), 700);
   await st.click();
   const menu = h("div.mb-menu", null,
-    h("div.mi.head", null, h("b", { text: "记忆门户" }), h("span.chip.green", { text: "已连接 PowerContext" })),
-    h("div.mi", null, icon("mic", 16), "听写", toggle(true)),
-    h("div.mi", null, icon("cursorText", 16), "选中文字", toggle(true)),
-    h("div.mi", null, icon("clip", 16), "剪贴板", toggle(false)),
+    h("div.mi.head", null, h("b", { text: T.mbHead }), h("span.chip.green", { text: T.mbConn })),
+    h("div.mi", null, icon("mic", 16), T.mbMic, toggle(true)),
+    h("div.mi", null, icon("cursorText", 16), T.mbSel, toggle(true)),
+    h("div.mi", null, icon("clip", 16), T.mbClip, toggle(false)),
     h("div.mi.sep"),
-    h("div.mi", null, icon("gear", 16), "打开设置…"),
+    h("div.mi", null, icon("gear", 16), T.mbSet),
   );
   const ia = st.at(arionIcon, 0.5, 1);
   Object.assign(menu.style, { left: `${ia.x - 250}px`, top: `${ia.y + 10}px` });
@@ -341,11 +472,51 @@ export const arion = scene({ w: 1200, h: 820, wall: A("field.jpg"), radius: 26 }
 
 /* Slide 18 · one long take: morning dictation, memory, evening recall through Magpie. */
 export const relay = scene({ w: 1840, h: 900, wall: A("dark-bloom.jpg"), radius: 28 }, async (st) => {
+  const T = pick(
+    {
+      docTitle: "记忆门户",
+      li1: "outbox 重试已补",
+      notesTitle: "备忘录",
+      existingMem: "记忆门户只做采集端",
+      decTag: "决定",
+      codexTitle: "codex · ~/arion · 经 Magpie",
+      hotkey: "右 ⌥",
+      say: ["投递失败", "投递失败按指数退避重试", "投递失败按指数退避重试，上限一小时"],
+      finalLine: "投递失败按指数退避重试，上限一小时。",
+      freshTitle: "投递失败按指数退避重试，上限一小时",
+      ruleTag: "约束",
+      srcChip: "来源 · Arion 听写",
+      codexPrompt: "给 outbox 的投递加上重试。",
+      magpieBadge: "Magpie · 已注入 2 条记忆",
+      codexAnswer: "按已有约束：指数退避，上限一小时；outbox 只投递。",
+      noteTitle: "跨工具延续",
+      noteText: "早上说的一句话，晚上的 Agent 已经知道",
+    },
+    {
+      docTitle: "Memory Portal",
+      li1: "Outbox retry tests added",
+      notesTitle: "Notes",
+      existingMem: "Memory portal is capture-only",
+      decTag: "Decision",
+      codexTitle: "codex · ~/arion · via Magpie",
+      hotkey: "Right ⌥",
+      say: ["Retry failed deliveries", "Retry failed deliveries with exponential backoff", "Retry failed deliveries with exponential backoff, max 1h"],
+      finalLine: "Retry failed deliveries with exponential backoff, max 1h.",
+      freshTitle: "Retry failed deliveries with exponential backoff, max 1h",
+      ruleTag: "Rule",
+      srcChip: "Source · Arion dictation",
+      codexPrompt: "Add retries to outbox delivery.",
+      magpieBadge: "Magpie · 2 memories injected",
+      codexAnswer: "Per existing rules: exponential backoff, capped at 1h; outbox handles delivery only.",
+      noteTitle: "Cross-tool continuity",
+      noteText: "What you said in the morning is already known to your agent tonight",
+    },
+  );
   st.desk.style.background = "radial-gradient(130% 100% at 20% 0%, #f6f4ef, #dedad1)";
   const clock = h("div.relay-clock", null, icon("clock", 20), h("b", { text: "10:24" }));
   /* zone 1: notes + pill */
-  const n1 = h("div.editor", null, h("h4", { text: "记忆门户" }), h("div.li", { text: "outbox 重试已补" }), h("div.li.ins"));
-  const notes = appWindow("备忘录", {}, n1);
+  const n1 = h("div.editor", null, h("h4", { text: T.docTitle }), h("div.li", { text: T.li1 }), h("div.li.ins"));
+  const notes = appWindow(T.notesTitle, {}, n1);
   Object.assign(notes.style, { left: "40px", top: "120px", width: "560px", height: "420px" });
   const pill = h("div.pill", { style: { left: "60px", top: "590px", width: "520px" } }, h("span.rec"), h("span.bars", null, [8, 14, 20, 12, 18, 9].map((v, i) => h("i", { style: { "--h": `${v}px`, animationDelay: `${i * 70}ms` } }))), h("span.draft", null, h("bdi", { text: "" })));
   pill.style.opacity = "0";
@@ -354,10 +525,10 @@ export const relay = scene({ w: 1840, h: 900, wall: A("dark-bloom.jpg"), radius:
   const dash = appWindow("", { cls: "browser" }, h("div.dash", null, h("div.side", null, h("div.brand", null, h("img", { src: A("pc-mark.png"), alt: "", style: { width: "22px" } }), "PowerContext"), h("span.on", null, icon("layers", 16), "Memory"), h("span", null, icon("doc", 16), "Source")), h("div.main", null, h("div.scopebar", null, h("span.chip.dark", { text: "Scope · Arion" })), list)));
   dash.querySelector(".mw-bar").append(h("div.url", null, icon("lock", 13), "127.0.0.1:17429/memory"));
   Object.assign(dash.style, { left: "650px", top: "140px", width: "560px", height: "460px" });
-  list.append(h("div.mem", null, h("div.t", { text: "记忆门户只做采集端" }), h("div.meta", null, h("span.chip", { text: "决定" }), h("span.chip", { text: "rev 1" }))));
+  list.append(h("div.mem", null, h("div.t", { text: T.existingMem }), h("div.meta", null, h("span.chip", { text: T.decTag }), h("span.chip", { text: "rev 1" }))));
   /* zone 3: codex through magpie */
   const tb = h("div.term.flow");
-  const codex = appWindow("codex · ~/arion · 经 Magpie", { dark: true }, tb);
+  const codex = appWindow(T.codexTitle, { dark: true }, tb);
   Object.assign(codex.style, { left: "1260px", top: "120px", width: "540px", height: "520px" });
   st.mount(notes, dash, codex, pill, clock);
   await st.tilt({ rx: 18, ry: -14, s: 0.86, z: -80 }, 0);
@@ -365,11 +536,11 @@ export const relay = scene({ w: 1840, h: 900, wall: A("dark-bloom.jpg"), radius:
   await st.wait(700);
   /* morning */
   await st.zoom({ x: 330, y: 420, s: 1.7 }, 1100);
-  const [key] = st.hudShow(["右 ⌥"]);
+  const [key] = st.hudShow([T.hotkey]);
   key.classList.add("down");
   pill.style.opacity = "1";
   const bdi = pill.querySelector("bdi");
-  for (const t of ["投递失败", "投递失败按指数退避重试", "投递失败按指数退避重试，上限一小时"]) {
+  for (const t of T.say) {
     bdi.textContent = t;
     await st.wait(700);
   }
@@ -377,13 +548,13 @@ export const relay = scene({ w: 1840, h: 900, wall: A("dark-bloom.jpg"), radius:
   st.hudHide();
   pill.style.opacity = "0";
   const ins = n1.querySelector(".ins");
-  ins.textContent = "投递失败按指数退避重试，上限一小时。";
+  ins.textContent = T.finalLine;
   ins.classList.add("fresh");
   appear(ins, 500);
   await st.wait(700);
   /* into memory */
   await st.zoom({ x: 930, y: 380, s: 1.6 }, 1300);
-  const fresh = h("div.mem.hl", null, h("div.t", { text: "投递失败按指数退避重试，上限一小时" }), h("div.meta", null, h("span.chip.blue", { text: "约束" }), h("span.chip", { text: "来源 · Arion 听写" }), h("span.chip", { text: "rev 1" })));
+  const fresh = h("div.mem.hl", null, h("div.t", { text: T.freshTitle }), h("div.meta", null, h("span.chip.blue", { text: T.ruleTag }), h("span.chip", { text: T.srcChip }), h("span.chip", { text: "rev 1" })));
   list.prepend(appear(fresh, 700, "translateY(-20px)"));
   await st.wait(1600);
   /* evening */
@@ -395,17 +566,17 @@ export const relay = scene({ w: 1840, h: 900, wall: A("dark-bloom.jpg"), radius:
   await st.zoom({ x: 1530, y: 380, s: 1.65 }, 1300);
   const r = row(">");
   tb.append(r);
-  const car = await st.type(r.lastChild, "给 outbox 的投递加上重试。", { cps: 24 });
+  const car = await st.type(r.lastChild, T.codexPrompt, { cps: cps(24) });
   await st.press(["↩"]);
   car?.remove();
   st.hudHide();
-  const badge = h("div.tool.done", null, h("span.ld"), h("span", { text: "Magpie · 已注入 2 条记忆" }));
+  const badge = h("div.tool.done", null, h("span.ld"), h("span", { text: T.magpieBadge }));
   tb.append(appear(badge));
   await st.wait(800);
   const ans = row("⏺", "", "hl");
   tb.append(appear(ans, 600));
-  await st.type(ans.lastChild, "按已有约束：指数退避，上限一小时；outbox 只投递。", { cps: 34, caret: false });
-  st.note("跨工具延续", "早上说的一句话，晚上的 Agent 已经知道", "top");
+  await st.type(ans.lastChild, T.codexAnswer, { cps: cps(34), caret: false });
+  st.note(T.noteTitle, T.noteText, "top");
   await st.wait(2400);
   st.noteHide();
   await st.zoom({ s: 1 }, 1200);

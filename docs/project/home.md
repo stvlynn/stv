@@ -8,7 +8,7 @@ The gallery images and attribution are read from `apps/home/photos.json`. The sn
 
 ## Talks
 
-Below Writing, the Talks section (`widgets/talks`) lists every talk in `content/talks/`, newest first: the title in the reader's language, the event under it, and the date. A row opens the deck at `/talks/<slug>/`, a standalone page in the deck's own language and style, outside the site's shell. The Astro route reads the `talks` collection and passes each talk's link, title, event, date and language to the island; with no talks the section is not shown. There is no separate talks index page. [Adding a talk](../operations/local-dev.md#adding-a-talk)
+Below Writing, the Talks section (`widgets/talks`) lists every talk in `content/talks/`, newest first: the title in the reader's language, the event under it, and the date. A row opens a standalone deck outside the site's shell. It links to the reader's edition when available and to `/talks/<slug>/` for the default edition otherwise. The Astro route reads the `talks` collection and passes each talk's link, title, event, date and edition language to the island; with no talks the section is not shown. There is no separate talks index page. [Adding a talk](../operations/local-dev.md#adding-a-talk)
 
 ## Avatar
 

@@ -28,7 +28,7 @@ Pages are decided at build time. The client-side code is progressive enhancement
 | `posts` | `content/posts/<slug>/index.md` | folder name | localized `title` / `summary`, `date`, `topics` (slugs from `entities/topic`), local `cover`, body `lang`, `detailsAltered` and `aiAssisted` (both default `false`), optional `music` |
 | `pages` | `content/pages/<id>.md` | file name | about, projects, friends; `order` sets navigation order; optional `music` |
 | `glossary` | `content/glossary/<id>.yaml` | file name | localized `term` and `definition`, optional `source` URL; explained in posts with `:term[…]{#id}` |
-| `talks` | `content/talks/<slug>/talk.yaml` | folder name | localized `title`, `event`, `date`, the deck's `lang`; the built deck sits beside it in `slides/` ([adding a talk](../operations/local-dev.md#adding-a-talk)) |
+| `talks` | `content/talks/<slug>/talk.yaml` | folder name | localized `title`, `event`, `date`, default deck `lang`, optional `translations`; the built deck sits beside it in `slides/` ([adding a talk](../operations/local-dev.md#adding-a-talk)) |
 
 Every post ends with a notice (`widgets/article/ArticleNotice`): a line for each flag the post sets, then the license from `site.license` in `shared/config` (CC BY-NC-SA 4.0). `detailsAltered: true` says names, organizations or details were anonymized or changed; set it whenever the body deviates from the facts for privacy. `aiAssisted: true` says the text was polished with AI.
 
@@ -51,7 +51,8 @@ Assets live next to the post that uses them. Images go through Astro's image pip
 | `/blog/og/quote-kit.json` | `src/app/pages/blog/og/quote-kit.json.ts` |
 | `/blog[/(en|ja)]/og/quote/<og\|story>/<slug>/<anchor>.png` | Worker, `worker/interfaces/http/quote-card.ts` |
 | `/blog/api/v1/highlights` (GET, POST) | Worker, `worker/interfaces/http/highlights.ts` |
-| `/talks/<slug>/` | `content/talks/<slug>/slides/`, served in dev and copied into the build as it is by `src/app/integrations/talk-decks.ts` |
+| `/talks/<slug>/`, `/talks/<slug>/<locale>/` | `content/talks/<slug>/slides/`, served in dev and copied into the build as it is by `src/app/integrations/talk-decks.ts` |
+| `/talks/_shared/…` | `public/talks/_shared/`, shared viewer assets for standalone decks |
 
 `[...locale]` is `undefined` for Chinese, `en` for English, and `ja` for Japanese (`localeParams()` in `shared/i18n`, backed by `@stv/i18n`). Post bodies are rendered once; links between posts are written locale-free (`/posts/<slug>`) and pointed at the reader's locale in the browser by `features/localize-links`.
 

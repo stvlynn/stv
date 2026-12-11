@@ -12,4 +12,7 @@ export function scene(opts, fn) {
   };
 }
 
-export const A = (name) => `assets/${name}`;
+export const A = (name) => new URL(`../../../assets/${name}`, import.meta.url).href;
+export const isEn = () => document.documentElement.lang.toLowerCase().startsWith("en");
+export const pick = (zh, en) => (isEn() ? en : zh);
+export const cps = (n) => (isEn() ? Math.round(n * 2.1) : n);

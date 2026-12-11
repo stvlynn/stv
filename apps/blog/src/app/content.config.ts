@@ -85,8 +85,10 @@ const talks = defineCollection({
     /** Where it was given, in its own name: "muShenzhen × AAIF". */
     event: z.string(),
     date: z.coerce.date(),
-    /** The language the deck is written in. */
+    /** The language served at the deck's root. */
     lang: z.enum(locales),
+    /** Additional editions under slides/<locale>/. */
+    translations: z.array(z.enum(locales)).default([]),
   }),
 });
 

@@ -1,0 +1,304 @@
+/* English typography and 1920x1080 layout adjustments for the muShenzhen talk deck. */
+
+body {
+  --serif: "Iowan Old Style", "New York", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-synthesis: weight;
+}
+
+#notes,
+body.presenter-mode #presenter {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+}
+
+.stg {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+}
+
+/* Display and body scale tuned for native English line widths at 1920x1080. */
+.h1 {
+  font-size: 112px;
+  line-height: 1.06;
+  letter-spacing: -2.2px;
+}
+
+.h1s {
+  font-size: 102px;
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+.h2 {
+  font-size: 62px;
+  line-height: 1.14;
+  letter-spacing: -1.2px;
+}
+
+.h2s {
+  font-size: 50px;
+  line-height: 1.16;
+  letter-spacing: -1px;
+}
+
+.lead,
+.leadl {
+  font-size: 30px;
+  line-height: 1.42;
+}
+
+.body {
+  font-size: 30px;
+  line-height: 1.4;
+}
+
+.cover-sub {
+  font-size: 34px;
+  line-height: 1.44;
+  width: 1120px;
+}
+
+.hand {
+  font-size: 40px;
+}
+
+#contact .hand {
+  font-size: 34px;
+}
+
+/* Equal-width section progress segments sized for English labels. */
+.step,
+.step-on {
+  width: 184px;
+  font-size: 23px;
+  padding: 9px 0;
+}
+
+.stepnav span {
+  font-size: 21px;
+  padding: 8px 20px;
+}
+
+/* Slide-specific 1920x1080 clearances. */
+#window .lead {
+  max-width: 1020px;
+}
+
+#case .lead {
+  font-size: 28px;
+}
+
+#internals .lead {
+  max-width: 1520px;
+  font-size: 28px;
+  line-height: 1.4;
+}
+
+#number .h2 {
+  font-size: 54px;
+}
+
+#relay .h2 {
+  font-size: 58px;
+}
+
+.qr4 .qrl {
+  font-size: 21px;
+}
+
+.qr4 .qrs {
+  font-size: 19px;
+}
+
+/* Scene-level English copy fits inside fixed recording stages. */
+.stg-card {
+  font-size: 17px;
+  max-width: 94%;
+}
+
+.tcard.key {
+  font-size: 23px;
+  line-height: 1.38;
+}
+
+.tmeter .warn {
+  font-size: 18px;
+}
+
+.agent.small .me,
+.agent.small .ai {
+  font-size: 19px;
+  line-height: 1.42;
+}
+
+#hook .term,
+#setup-install .term,
+#setup-connect .term,
+#setup-use .term,
+#relay .term {
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+#setup-use .agent .me,
+#setup-use .agent .ai,
+#setup-use .agent .composer {
+  font-size: 18px;
+  line-height: 1.42;
+}
+
+#setup-use .dash .mem .t,
+#relay .dash .mem .t {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.ix-list {
+  width: 590px;
+  gap: 4px;
+}
+
+.ix-fig {
+  left: 608px;
+}
+
+.ix-row {
+  padding: 9px 18px;
+  gap: 16px;
+}
+
+.ix-row b {
+  font-size: 22px;
+}
+
+.ix-row span {
+  font-size: 17px;
+  line-height: 1.32;
+  white-space: normal;
+}
+
+.bn-label {
+  font-size: 38px;
+  line-height: 1.22;
+}
+
+.bn-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.bn-facts div {
+  padding: 16px 18px;
+}
+
+.bn-facts b {
+  font-size: 30px;
+}
+
+.bn-facts span {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.bn-seg span {
+  font-size: 20px;
+}
+
+.hb-node b {
+  font-size: 22px;
+}
+
+.hb-node span {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.hb-node.pc b {
+  font-size: 30px;
+}
+
+.vs-node {
+  padding: 12px 14px;
+  gap: 5px;
+}
+
+.vs-node b {
+  font-size: 18px;
+  gap: 8px;
+}
+
+.vs-node b i {
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+  flex: none;
+}
+
+.vs-node span {
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.vs-card {
+  width: 800px;
+}
+
+.vs-f {
+  font-size: 17px;
+}
+
+.vs-f .v.mono {
+  font-size: 15px;
+}
+
+.ar-nav {
+  width: 246px;
+}
+
+.ar-ni {
+  font-size: 16px;
+  gap: 10px;
+}
+
+.ar-row {
+  font-size: 17px;
+}
+
+.ar-sub {
+  font-size: 13px;
+}
+
+.ar-remote {
+  font-size: 15px;
+}
+
+.mc {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.mg-tr {
+  grid-template-columns: 112px 1fr 124px 130px 72px;
+  font-size: 16px;
+}
+
+.wf-row {
+  grid-template-columns: 166px 1fr;
+}
+
+.mg-inject {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.gh-title b {
+  font-size: 23px;
+}
+
+.gh-item {
+  font-size: 16px;
+}
+
+.gh-diff .add {
+  font-size: 14px;
+  line-height: 1.4;
+}

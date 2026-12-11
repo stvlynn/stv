@@ -30,13 +30,17 @@ const posts = (await getPosts()).slice(0, POST_LIMIT).map(({ id, data }) => ({
   title: data.title,
   publishedAt: data.date.toISOString(),
 }));
-const talks = (await getTalks()).map(({ id, data }) => ({
-  href: `${talksBasePath}/${id}/`,
-  title: data.title,
-  event: data.event,
-  givenAt: data.date.toISOString(),
-  lang: data.lang,
-}));
+const talks = (await getTalks()).map(({ id, data }) => {
+  const lang = data.translations.includes(locale) ? locale : data.lang;
+  const root = `${talksBasePath}/${id}/`;
+  return {
+    href: lang === data.lang ? root : `${root}${lang}/`,
+    title: data.title,
+    event: data.event,
+    givenAt: data.date.toISOString(),
+    lang,
+  };
+});
 const ogImage = new URL('/opengraph-image.png', site.url);
 const languages = LOCALES.map((option) => ({
   href: localePath(option),
