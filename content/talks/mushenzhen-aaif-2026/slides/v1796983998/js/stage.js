@@ -128,6 +128,13 @@ export class Stage {
     this.applyCam();
     this._ro = new ResizeObserver(() => this.fit());
     this._ro.observe(host);
+    /* Keep overflowing .term.flow terminals scrolled to their newest line while starting from the top. */
+    this._mo = new MutationObserver(() => {
+      for (const el of this.desk.querySelectorAll(".term.flow")) {
+        el.scrollTop = el.scrollHeight;
+      }
+    });
+    this._mo.observe(this.desk, { childList: true, subtree: true, characterData: true });
     live.add(this);
   }
 
@@ -150,6 +157,7 @@ export class Stage {
     this.jobs.clear();
     live.delete(this);
     this._ro.disconnect();
+    this._mo.disconnect();
   }
 
   _advance(dt) {
@@ -221,6 +229,10 @@ export class Stage {
       x += n.offsetLeft;
       y += n.offsetTop;
       n = n.offsetParent;
+      if (n && n !== this.desk) {
+        x -= n.scrollLeft;
+        y -= n.scrollTop;
+      }
     }
     if (n === this.desk) return { x: x + el.offsetWidth * fx, y: y + el.offsetHeight * fy };
     const d = this.desk.getBoundingClientRect();
