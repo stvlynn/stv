@@ -20,6 +20,9 @@ export const zh: Dictionary = {
     title: '文章',
     all: '全部文章'
   },
+  talks: {
+    title: '演讲'
+  },
   photos: {
     title: '摄影',
     more: '在 Unsplash 查看更多',

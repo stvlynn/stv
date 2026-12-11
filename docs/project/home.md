@@ -6,6 +6,10 @@
 
 The gallery images and attribution are read from `apps/home/photos.json`. The snapshot was initially taken from the live stv.pm homepage. The optional update command uses the Unsplash adapter to refresh the metadata. Photos are served directly by Unsplash's CDN. The Pale Blue Dot photograph is used only by the homepage's Open Graph card (`/opengraph-image.png`). [Refresh procedure](../operations/local-dev.md#updating-the-gallery)
 
+## Talks
+
+Below Writing, the Talks section (`widgets/talks`) lists every talk in `content/talks/`, newest first: the title in the reader's language, the event under it, and the date. A row opens the deck at `/talks/<slug>/`, a standalone page in the deck's own language and style, outside the site's shell. The Astro route reads the `talks` collection and passes each talk's link, title, event, date and language to the island; with no talks the section is not shown. There is no separate talks index page. [Adding a talk](../operations/local-dev.md#adding-a-talk)
+
 ## Avatar
 
 The intro starts with the owner's GitHub avatar, loaded from GitHub's avatar host by login (`avatars.githubusercontent.com/stvlynn?s=…`, 1×, 2× and 3× sources; `entities/profile`). It is in the prerendered page, a new avatar shows up without a deploy (GitHub caches it for five minutes), and the build makes no GitHub request: an unauthenticated REST call from Cloudflare's shared build machines hits GitHub's hourly limit and failed deploys.

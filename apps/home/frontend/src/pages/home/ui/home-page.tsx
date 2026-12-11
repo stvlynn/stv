@@ -1,5 +1,6 @@
 import type { Photo } from '@/entities/photo'
 import type { Post } from '@/entities/post'
+import type { Talk } from '@/entities/talk'
 import { HomeMusicPlayer } from '@/features/play-music'
 import type { Locale } from '@/shared/i18n'
 import { Reveal } from '@/shared/ui/motion'
@@ -7,12 +8,15 @@ import { CoffeeChat } from '@/widgets/coffee-chat'
 import { Elsewhere } from '@/widgets/elsewhere'
 import { Intro } from '@/widgets/intro'
 import { PhotoWall } from '@/widgets/photo-wall'
+import { Talks } from '@/widgets/talks'
 import { Work } from '@/widgets/work'
 import { Writing } from '@/widgets/writing'
 
 export interface HomePageProps {
   locale: Locale
   posts: Post[]
+  /** Every talk, newest first. */
+  talks: Talk[]
   photos: Photo[]
 }
 
@@ -22,7 +26,7 @@ export interface HomePageProps {
  * header (language and theme menu) and the footer are the blog's, rendered
  * around the island by the Astro route.
  */
-export function HomePage({ locale, posts, photos }: HomePageProps) {
+export function HomePage({ locale, posts, talks, photos }: HomePageProps) {
   return (
     <div className="flex flex-col">
       <main className="flex-1">
@@ -37,6 +41,11 @@ export function HomePage({ locale, posts, photos }: HomePageProps) {
           <Reveal delay={0.4}>
             <Writing posts={posts} locale={locale} />
           </Reveal>
+          {talks.length > 0 && (
+            <Reveal delay={0.5}>
+              <Talks talks={talks} locale={locale} />
+            </Reveal>
+          )}
         </div>
         <div className="mx-auto mt-16 w-full max-w-4xl px-5 sm:px-6">
           <PhotoWall photos={photos} locale={locale} />

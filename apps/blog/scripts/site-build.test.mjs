@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
+import { join, relative } from 'node:path';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 
 const dist = new URL('../dist/', import.meta.url);
 const content = new URL('../../../content/posts/', import.meta.url);
@@ -100,6 +102,24 @@ test('embedded HTML and other passthrough files keep their bytes at the migrated
     }
   }
   assert.ok(attachments > 0);
+});
+
+test('each talk deck is served whole at /talks/<slug>/ and the homepage links to it', async () => {
+  const talks = new URL('../../../content/talks/', import.meta.url);
+  const home = await output('index.html');
+  let decks = 0;
+  for (const talk of await readdir(talks, { withFileTypes: true })) {
+    if (!talk.isDirectory()) continue;
+    const slides = new URL(`${talk.name}/slides/`, talks);
+    for (const file of await readdir(slides, { recursive: true, withFileTypes: true })) {
+      if (!file.isFile() || file.name === '.DS_Store') continue;
+      const path = relative(fileURLToPath(slides), join(file.parentPath, file.name));
+      assert.deepEqual(await readFile(new URL(`talks/${talk.name}/${path}`, dist)), await readFile(new URL(path, slides)), path);
+    }
+    assert.ok(home.includes(`href="/talks/${talk.name}/"`), talk.name);
+    decks += 1;
+  }
+  assert.ok(decks > 0);
 });
 
 test('each post publishes the text of its numbered blocks for highlight anchors', async () => {

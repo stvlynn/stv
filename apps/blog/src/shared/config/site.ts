@@ -34,3 +34,6 @@ export const passthroughAssetExtensions = ['.html', '.mov', '.mp4', '.webm', '.p
 /** Public URL prefix that a post and its passthrough assets live under. */
 export const blogBasePath = '/blog';
 export const postsBasePath = '/posts';
+
+/** Public URL prefix that each talk's deck is served under: `/talks/<slug>/`. */
+export const talksBasePath = '/talks';

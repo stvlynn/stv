@@ -20,6 +20,9 @@ export const ja: Dictionary = {
     title: '執筆',
     all: 'すべての記事'
   },
+  talks: {
+    title: '登壇'
+  },
   photos: {
     title: '写真',
     more: 'Unsplash でもっと見る',

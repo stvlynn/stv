@@ -22,6 +22,18 @@ The first build optimizes every image. Later builds reuse `apps/blog/node_module
 
 Export `UNSPLASH_ACCESS_KEY` and run `pnpm refresh:photos`. Review and commit the resulting `apps/home/photos.json` with the update. The command validates every returned photo and replaces the snapshot only after a successful fetch. `UNSPLASH_USERNAME` and `UNSPLASH_API_URL` can point to another profile or a local test stub. Ordinary builds read the checked-in snapshot.
 
+## Adding a talk
+
+Each talk is a folder, `content/talks/<slug>/`, served at `/talks/<slug>/` and listed in the homepage's Talks section ([homepage](../project/home.md#talks)):
+
+```text
+content/talks/<slug>/
+  talk.yaml     title (en, ja, zh), event, date, lang (the deck's language)
+  slides/       the deck's build output, with index.html at its root
+```
+
+Build the deck in its own repository and copy its output into `slides/` (for example `rsync -a --exclude .DS_Store <deck>/dist/ content/talks/<slug>/slides/`). The site copies `slides/` as it is, so the deck must use relative paths. To update a deck, rebuild it and replace `slides/` wholesale, so files a newer build dropped do not linger. A talk folder without `slides/index.html` fails the build.
+
 ## Checking the build
 
 ```sh

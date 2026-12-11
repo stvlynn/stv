@@ -70,4 +70,24 @@ const glossary = defineCollection({
   }),
 });
 
-export const collections = { posts, pages, glossary };
+/**
+ * Talks, one folder each: `content/talks/<slug>/talk.yaml` describes it, and
+ * `slides/` holds the built deck, served verbatim at `/talks/<slug>/`.
+ */
+const talks = defineCollection({
+  loader: glob({
+    pattern: '*/talk.yaml',
+    base: '../../content/talks',
+    generateId: ({ entry }) => entry.split('/')[0],
+  }),
+  schema: z.object({
+    title: localized,
+    /** Where it was given, in its own name: "muShenzhen × AAIF". */
+    event: z.string(),
+    date: z.coerce.date(),
+    /** The language the deck is written in. */
+    lang: z.enum(locales),
+  }),
+});
+
+export const collections = { posts, pages, glossary, talks };

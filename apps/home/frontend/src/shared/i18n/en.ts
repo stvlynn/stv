@@ -23,6 +23,9 @@ export const en = {
     title: 'Writing',
     all: 'All posts'
   },
+  talks: {
+    title: 'Talks'
+  },
   photos: {
     title: 'Photos',
     more: 'More on Unsplash',

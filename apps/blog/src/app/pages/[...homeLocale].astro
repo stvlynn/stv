@@ -2,10 +2,11 @@
 import SiteShell from '@app/layouts/SiteShell.astro';
 import { firstYear } from '@app/lib';
 import { getPosts } from '@entities/post';
+import { getTalks } from '@entities/talk';
 import { LocaleOptions } from '@features/switch-locale';
 import { ThemeScript, ThemeToggle } from '@features/switch-theme';
 import { SiteFooter } from '@widgets/site-footer';
-import { site } from '@shared/config';
+import { site, talksBasePath } from '@shared/config';
 import { localizePath } from '@shared/i18n';
 import { MenuPopover } from '@shared/ui';
 import { DEFAULT_LOCALE, getCopy, Home, LOCALE_META, LOCALES, localePath, OWNER_AVATAR } from '@stv/home';
@@ -28,6 +29,13 @@ const posts = (await getPosts()).slice(0, POST_LIMIT).map(({ id, data }) => ({
   slug: id,
   title: data.title,
   publishedAt: data.date.toISOString(),
+}));
+const talks = (await getTalks()).map(({ id, data }) => ({
+  href: `${talksBasePath}/${id}/`,
+  title: data.title,
+  event: data.event,
+  givenAt: data.date.toISOString(),
+  lang: data.lang,
 }));
 const ogImage = new URL('/opengraph-image.png', site.url);
 const languages = LOCALES.map((option) => ({
@@ -79,7 +87,7 @@ const languages = LOCALES.map((option) => ({
       </div>
     </div>
   </header>
-  <Home client:load locale={locale} posts={posts} photos={photos} />
+  <Home client:load locale={locale} posts={posts} talks={talks} photos={photos} />
   <!-- The blog's footer, set to the homepage's column (home-column in @stv/home's styles). -->
   <div class="home-column">
     <SiteFooter locale={locale} since={await firstYear()} />

@@ -1,0 +1,39 @@
+/* Web runtime for the deck: stage scaling, slide visibility, transitions, notes. */
+:root { color-scheme: dark; --stage-bg: #070707; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--stage-bg); color: #f5f5f5; }
+#deck p, #deck h1, #deck h2, #deck h3, #deck h4 { margin: 0; }
+#deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 50% 50%; }
+#deck > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; }
+#deck > section:not(.active):not(.leaving) { display: none !important; }
+#deck > section.active { z-index: 2; animation: deckIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+#deck > section.leaving { z-index: 1; animation: deckOut 0.5s ease both; pointer-events: none; }
+@keyframes deckIn { from { opacity: 0; } }
+@keyframes deckOut { to { opacity: 0; } }
+#deck aside { display: none; }
+
+#progress { position: fixed; left: 0; bottom: 0; width: 100%; height: 3px; background: #006dff; opacity: 0.75; transform-origin: 0 50%; transform: scaleX(0); transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: 20; }
+#notes { position: fixed; left: 24px; right: 24px; bottom: 18px; z-index: 30; display: none; gap: 18px; padding: 18px 22px; border-radius: 16px; background: rgba(12, 12, 12, 0.88); color: #e8e8e8; font: 18px/1.6 "PingFang SC", system-ui, sans-serif; backdrop-filter: blur(12px); box-shadow: 0 20px 50px -20px #000; }
+#notes .pos { color: #59a0ff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+body.show-notes #notes { display: flex; }
+
+#presenter { display: none; }
+body.presenter-mode #presenter { display: grid; position: fixed; right: 0; top: 0; bottom: 0; width: 38%; padding: 28px; box-sizing: border-box; grid-template-rows: auto auto 1fr auto; gap: 16px; background: #111; color: #f5f5f5; font: 20px/1.7 "PingFang SC", system-ui, sans-serif; border-left: 1px solid #2a2a2a; z-index: 40; }
+body.presenter-mode #presenter .clock { font: 600 56px/1 "SF Mono", Menlo, monospace; color: #59a0ff; cursor: pointer; }
+body.presenter-mode #presenter .now { color: #9a9a9a; font-size: 17px; }
+body.presenter-mode #presenter .body { overflow: auto; font-size: 22px; }
+body.presenter-mode #presenter .next { color: #9a9a9a; font-size: 17px; }
+body.presenter-mode #deck { left: 31%; }
+
+/* setup slides: left column */
+.stepcol { width: 600px; display: flex; flex-direction: column; gap: 30px; }
+.stepnav { display: flex; gap: 10px; }
+.stepnav span { font-size: 22px; padding: 8px 18px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #9a9a9a; }
+.stepnav span.on { background: #f5f5f5; color: #111; }
+.stepnav span.past { background: rgba(74,222,128,0.14); color: #4ade80; }
+.cmds { display: flex; flex-direction: column; gap: 10px; padding: 20px 24px; border-radius: 18px; background: #181818; box-shadow: inset 0 0 0 1px #2e2e2e; }
+.cmds p { font: 24px/1.4 "SF Mono", Menlo, monospace; color: #e8e8e8; }
+.cmds span { color: #ffcc00; margin-right: 14px; }
+.under { font-size: 24px; color: #b8b8b8; display: flex; gap: 14px; align-items: center; }
+.under b { font-size: 20px; padding: 4px 12px; border-radius: 999px; background: #006dff; color: #fff; font-weight: 600; }
+.stepn { width: 44px; height: 44px; flex: none; border-radius: 50%; background: #f5f5f5; color: #111; font: 600 22px/44px "SF Mono", Menlo, monospace; text-align: center; }
+.pg::after { content: none !important; }

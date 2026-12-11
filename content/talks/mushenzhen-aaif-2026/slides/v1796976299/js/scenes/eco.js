@@ -1,0 +1,391 @@
+import { h, icon, appWindow, menubar, toggle, appear, vanish, ease, lerp } from "../stage.js";
+import { scene, A } from "./util.js";
+
+const row = (ps, text = "", cls = "") => h(`div.row${cls ? "." + cls : ""}`, null, h(`span.ps${ps === "⏺" ? ".dim" : ""}`, { text: ps }), h("span", text ? { text } : null));
+
+/* Slide 14 · one memory, three entrances: a tilted 3D board with live packets. */
+export const hub = scene({ w: 1664, h: 620, frame: false }, async (st) => {
+  const board = h("div.hb-board");
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("viewBox", "0 0 1500 600");
+  svg.setAttribute("width", "1500");
+  svg.setAttribute("height", "600");
+  svg.classList.add("hb-links");
+  const SRC = [
+    ["mic", "听写结果"],
+    ["cursorText", "选中文本"],
+    ["clip", "剪贴板"],
+    ["bot", "Agent 会话"],
+    ["screen", "屏幕文字"],
+  ];
+  const node = (cls, x, y, ...kids) => {
+    const el = h(`div.hb-node.${cls}`, { style: { left: `${x}px`, top: `${y}px` } }, kids);
+    board.append(el);
+    return el;
+  };
+  SRC.forEach(([ic, t], i) => node("src", 20, 70 + i * 96, icon(ic, 20), h("span", { text: t })));
+  node("arion", 330, 210, h("img", { src: A("arion-256.png"), alt: "" }), h("b", { text: "Arion" }), h("span", { text: "端侧采集，脱敏后转发" }));
+  node("pc", 650, 160, h("img", { src: A("pc-mark.png"), alt: "" }), h("b", { text: "PowerContext" }), h("span", { text: "整理、隔离、按需检索" }), h("div.scopes", null, h("i", { text: "Scope · Arion" })));
+  node("use", 1060, 80, h("img", { src: A("minimax.svg"), alt: "" }), h("b", { text: "MiniMax Code" }), h("span", { text: "Skill + MCP，主动读写" }));
+  node("use", 1060, 340, h("img", { src: A("magpie-white.png"), alt: "", style: { width: "52px", height: "40px" } }), h("b", { text: "Magpie" }), h("span", { text: "网关自动补充上下文" }));
+  ["Claude Code", "Codex", "Gemini CLI"].forEach((t, i) => node("cli", 1370, 300 + i * 70, h("span", { text: t })));
+  const paths = [];
+  const P = (d, cls = "") => {
+    const p = document.createElementNS(svgNS, "path");
+    p.setAttribute("d", d);
+    if (cls) p.setAttribute("class", cls);
+    svg.append(p);
+    paths.push(p);
+    return p;
+  };
+  SRC.forEach((_, i) => P(`M230 ${100 + i * 96} C 290 ${100 + i * 96} 280 290 330 290`, "src"));
+  const aToPc = P("M650 290 L 650 290 M 690 290 L 650 290", "");
+  aToPc.setAttribute("d", "M590 290 C 620 290 620 290 650 290");
+  const pcToMm = P("M1010 250 C 1040 250 1030 160 1060 160");
+  const pcToMg = P("M1010 330 C 1040 330 1030 420 1060 420");
+  const mgToCli = [0, 1, 2].map((i) => P(`M1320 420 C 1345 420 1345 ${330 + i * 70} 1370 ${330 + i * 70}`, "cli"));
+  board.prepend(svg);
+  const dots = h("div.hb-dots");
+  board.append(dots);
+  st.mount(h("div.hb-cam", null, board));
+  const cam = board.parentElement;
+  paths.forEach((p) => {
+    const L = p.getTotalLength();
+    p.style.strokeDasharray = `${L}`;
+    p.style.strokeDashoffset = `${L}`;
+  });
+  const nodes = [...board.querySelectorAll(".hb-node")];
+  nodes.forEach((n) => (n.style.opacity = 0));
+  /* the board swings up from flat to a gentle 3D tilt */
+  await st.run(1600, (p) => {
+    const e = ease.outQuint(p);
+    cam.style.transform = `rotateX(${lerp(64, 24, e)}deg) rotateZ(${lerp(-14, 0, e)}deg) translateY(${lerp(120, 0, e)}px) scale(${lerp(0.85, 1, e)})`;
+    nodes.forEach((n, i) => {
+      const q = Math.min(1, Math.max(0, (p - (i / nodes.length) * 0.5) / 0.4));
+      n.style.opacity = q;
+      n.style.transform = `translateZ(${lerp(-60, 0, ease.out(q))}px)`;
+    });
+  });
+  const draw = (p, dur = 600) => {
+    const L = p.getTotalLength();
+    return st.run(dur, (q) => (p.style.strokeDashoffset = `${L * (1 - ease.inOut(q))}`));
+  };
+  const travel = (p, cls, dur = 800) => {
+    const d = h(`i.${cls}`);
+    dots.append(d);
+    const L = p.getTotalLength();
+    return st.run(dur, (q) => {
+      const pt = p.getPointAtLength(L * ease.inOut(q));
+      d.style.transform = `translate(${pt.x}px, ${pt.y}px)`;
+      if (q >= 1) d.remove();
+    });
+  };
+  await Promise.all(paths.slice(0, 5).map((p) => draw(p)));
+  await Promise.all(paths.slice(0, 5).map((p) => travel(p, "y", 900)));
+  await draw(aToPc, 400);
+  await travel(aToPc, "b", 600);
+  board.querySelector(".hb-node.pc").animate([{ boxShadow: "0 0 0 4px #59a0ff, 0 0 90px rgba(89,160,255,0.7)" }, { boxShadow: "0 0 0 1px rgba(255,255,255,0.12)" }], { duration: 900 });
+  await Promise.all([draw(pcToMm), draw(pcToMg)]);
+  await Promise.all([travel(pcToMm, "b"), travel(pcToMg, "b")]);
+  await Promise.all(mgToCli.map((p) => draw(p, 400)));
+  await Promise.all(mgToCli.map((p) => travel(p, "b", 600)));
+});
+
+/* Slide 15 · MiniMax Code: @PowerContext, save, new session, find it. */
+export const minimax = scene({ w: 1100, h: 860, wall: A("telo.jpg"), radius: 26 }, async (st) => {
+  st.desk.style.background = "radial-gradient(120% 90% at 30% 0%, #23201e, #0f0e0d)";
+  const log = h("div.mm-log");
+  const input = h("div.mm-input", null, h("span.ps", { text: ">" }), h("span.mm-text"));
+  const banner = h("div.mm-banner", null, h("img", { src: A("minimax.svg"), alt: "" }), h("div", null, h("b", { text: "MiniMax Code" }), h("span", { text: "~/arion · plugin: powercontext" })));
+  const tui = h("div.term.mm", null, banner, log, input);
+  const win = appWindow("mcode · ~/arion", { dark: true }, tui);
+  Object.assign(win.style, { left: "40px", top: "40px", width: "1020px", height: "780px" });
+  st.mount(win);
+  await st.tilt({ rx: 14, ry: 20, s: 0.86, z: -60 }, 0);
+  st.tilt({}, 1600);
+  await st.wait(700);
+  await st.zoom({ ...st.at(input, 0.4, 0.2), s: 1.55 }, 1000);
+  const text = input.querySelector(".mm-text");
+  await st.type(text, "", { caret: false });
+  await st.press(["@"], null, 140);
+  st.hudHide();
+  const menu = h("div.mm-menu", null, h("div.on", null, h("img", { src: A("pc-mark.png"), alt: "" }), h("b", { text: "PowerContext" }), h("span", { text: "项目上下文" })), h("div", null, icon("doc", 16), h("b", { text: "文件" })), h("div", null, icon("spark", 16), h("b", { text: "Skill" })));
+  input.append(appear(menu, 360, "translateY(10px) scale(0.97)"));
+  await st.wait(600);
+  await st.press(["↩"], null, 140);
+  st.hudHide();
+  vanish(menu, 200);
+  text.append(h("span.mention", { text: "@PowerContext" }), " ");
+  const car = await st.type(text, "记住：outbox 只负责投递，提炼和召回交给网关。", { cps: 28 });
+  await st.press(["↩"]);
+  car?.remove();
+  st.hudHide();
+  const user = h("div.mm-user", null, h("span.mention", { text: "@PowerContext" }), " 记住：outbox 只负责投递，提炼和召回交给网关。");
+  text.replaceChildren();
+  log.append(appear(user, 400));
+  await st.zoom({ ...st.at(log, 0.4, 0.8), s: 1.5 }, 700);
+  const tool = h("div.tool", null, h("span.ld"), h("span", { text: "powercontext · remember_memory" }));
+  log.append(appear(tool));
+  await st.wait(1100);
+  tool.classList.add("done");
+  const ok = row("⏺");
+  log.append(appear(ok));
+  await st.type(ok.lastChild, "已写入项目记忆。", { cps: 40, caret: false });
+  ok.lastChild.append(" ", h("span.refchip", { text: "mem_9a07 · rev 1" }));
+  await st.wait(900);
+  /* a new session */
+  await st.zoom({ s: 1 }, 800);
+  await st.press(["⌘", "N"], "新会话", 220);
+  await st.wait(300);
+  st.hudHide();
+  log.animate([{ opacity: 1, filter: "blur(0)" }, { opacity: 0, filter: "blur(8px)", transform: "translateY(-30px)" }], { duration: 450, fill: "forwards" });
+  await st.wait(460);
+  log.replaceChildren(h("div.sep", { text: "新会话 · 周五" }));
+  log.getAnimations().forEach((a) => a.cancel());
+  await st.zoom({ ...st.at(input, 0.4, 0.2), s: 1.55 }, 800);
+  const car2 = await st.type(text, "outbox 具体负责什么？", { cps: 22 });
+  await st.press(["↩"]);
+  car2?.remove();
+  st.hudHide();
+  log.append(appear(h("div.mm-user", { text: "outbox 具体负责什么？" })));
+  text.replaceChildren();
+  const tool2 = h("div.tool", null, h("span.ld"), h("span", { text: "powercontext · search_memory" }));
+  log.append(appear(tool2));
+  await st.zoom({ ...st.at(log, 0.4, 0.75), s: 1.5 }, 700);
+  await st.wait(1000);
+  tool2.classList.add("done");
+  const ans = row("⏺", "", "hl");
+  log.append(appear(ans, 600));
+  await st.type(ans.lastChild, "outbox 只负责投递，提炼和召回交给网关。", { cps: 36, caret: false });
+  ans.lastChild.append(" ", h("span.refchip", { text: "mem_9a07" }));
+  await st.zoom({ ...st.at(ans, 0.45, 0.5), s: 2.1 }, 900);
+  st.note("找回", "新会话，同一条记录，带引用", "top");
+  await st.wait(2400);
+  st.noteHide();
+  await st.zoom({ s: 1 }, 1100);
+});
+
+/* Slide 16 · Magpie: switch the plugin on, then open a request and read its hooks. */
+export const magpie = scene({ w: 1240, h: 820, wall: A("pink-motion.jpg"), radius: 26 }, async (st) => {
+  const nav = ["Agents", "Routing", "Plugins", "Logs"].map((t, i) => h(`span${i === 2 ? ".on" : ""}`, null, icon(["bot", "branch", "layers", "doc"][i], 16), t));
+  const page = h("div.mg-page");
+  const app = appWindow("Magpie", { cls: "mg", icon: h("img.wico", { src: A("magpie-ink.png"), alt: "" }) }, h("div.mg-wrap", null, h("div.mg-nav", null, nav), page));
+  Object.assign(app.style, { left: "30px", top: "30px", width: "1180px", height: "760px" });
+  st.mount(app);
+  await st.tilt({ rx: 16, ry: -18, s: 0.84, z: -60 }, 0);
+  st.tilt({}, 1600);
+
+  /* Plugins */
+  const sw = toggle(false);
+  const fields = h("div.mg-fields", null, h("div", null, h("span", { text: "Server" }), h("b.mono", { text: "http://127.0.0.1:17429" })), h("div", null, h("span", { text: "Scope" }), h("b", { text: "Arion" })), h("div", null, h("span", { text: "存回对话" }), h("b", { text: "可选 · 已开启" })));
+  fields.style.display = "none";
+  const plug = h("div.mg-plugin", null, h("div.ph", null, h("img", { src: A("pc-mark.png"), alt: "" }), h("div", null, h("b", { text: "gateway-powercontext" }), h("span", { text: "@magpie-community · 请求前补充记忆，回复后按需保存" })), sw), fields);
+  page.append(h("div.mg-title", { text: "Plugins" }), plug, h("div.mg-plugin.ghost", null, h("div.ph", null, icon("layers", 22), h("div", null, h("b", { text: "rate-limit-guard" }), h("span", { text: "示例插件" })), toggle(true))));
+  await st.wait(800);
+  await st.zoom({ ...st.at(plug, 0.6, 0.5), s: 1.6 }, 1000);
+  st.showCursor(st.at(plug, 0.4, 2.2).x, st.at(plug, 0.4, 2.2).y);
+  await st.move(st.at(sw, 0.5, 0.5), 900);
+  await st.click();
+  sw.classList.add("on");
+  fields.style.display = "";
+  appear(fields, 500);
+  await st.wait(1000);
+  await st.zoom({ s: 1 }, 800);
+
+  /* Logs */
+  const logsNav = nav[3];
+  await st.move(st.at(logsNav, 0.5, 0.5), 800);
+  await st.click();
+  nav.forEach((n) => n.classList.toggle("on", n === logsNav));
+  const table = h("div.mg-table", null, h("div.mg-tr.head", null, ["时间", "客户端", "模型", "记忆", "状态"].map((t) => h("span", { text: t }))));
+  page.replaceChildren(h("div.mg-title", { text: "Logs" }), table);
+  st.idle();
+  const ROWS = [
+    ["21:05:12", "Codex", "openai", "注入 2 条", "200"],
+    ["21:05:31", "Claude Code", "anthropic", "注入 1 条", "200"],
+    ["21:06:02", "Gemini CLI", "google", "注入 2 条", "200"],
+  ];
+  const trs = [];
+  for (const r of ROWS) {
+    const tr = h("div.mg-tr", null, r.map((t, i) => h(i === 3 ? "span.mem" : "span", { text: t })));
+    table.append(appear(tr, 420, "translateY(-14px)"));
+    trs.unshift(tr);
+    await st.wait(450);
+  }
+  await st.zoom({ ...st.at(table, 0.5, 0.35), s: 1.4 }, 900);
+  const target = table.querySelectorAll(".mg-tr")[1];
+  await st.move(st.at(target, 0.3, 0.5), 800);
+  await st.click();
+  target.classList.add("sel");
+  st.idle();
+  /* detail drawer with a hook waterfall */
+  const W = [
+    ["onRequest", "hook", 0, 6],
+    ["context/prepare", "pc", 6, 18],
+    ["上游模型", "up", 24, 64],
+    ["onResponse · 存回", "hook", 88, 8],
+  ];
+  const bars = W.map(([n, cls, x, w]) => h("div.wf-row", null, h("span", { text: n }), h("div.wf-track", null, h(`i.${cls}`, { style: { left: `${x}%`, width: `${w}%` } }))));
+  const inj = h("div.mg-inject", null, h("b", { text: "注入的上下文" }), h("div", null, h("span.chip.blue", { text: "约束" }), " outbox 只负责投递，提炼和召回交给网关"), h("div", null, h("span.chip.blue", { text: "决定" }), " 记忆中心只做采集端"));
+  const drawer = h("div.mg-drawer", null, h("div.mg-dh", null, h("b", { text: "请求详情" }), h("span.chip", { text: "Claude Code · anthropic" })), h("div.wf", null, bars), inj);
+  page.append(drawer);
+  drawer.animate([{ transform: "translateX(110%)" }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(0.2, 0.9, 0.25, 1)" });
+  await st.zoom({ ...st.at(drawer, 0.5, 0.42), s: 1.5 }, 1000);
+  for (const b of bars) {
+    const i = b.querySelector("i");
+    i.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 520, easing: "cubic-bezier(0.2, 0.9, 0.25, 1)", fill: "backwards" });
+    await st.wait(380);
+  }
+  await st.zoom({ ...st.at(inj, 0.5, 0.5), s: 1.85 }, 900);
+  inj.classList.add("hl");
+  st.note("自动补充", "客户端没装任何记忆工具", "top");
+  await st.wait(2400);
+  st.noteHide();
+  await st.zoom({ s: 1 }, 1100);
+});
+
+/* Slide 17 · Arion: hold the key, speak, release; the note lands in the editor and in memory. */
+export const arion = scene({ w: 1200, h: 820, wall: A("field.jpg"), radius: 26 }, async (st) => {
+  const doc = h("div.editor", null, h("h4", { text: "记忆中心 · 周三" }), h("div.li", { text: "outbox 重试测试已补" }), h("div.li", { text: "Nowledge 适配器排在下周" }));
+  const ins = h("div.li.ins");
+  doc.append(ins);
+  const notes = appWindow("备忘录", { cls: "notes" }, doc);
+  Object.assign(notes.style, { left: "150px", top: "90px", width: "900px", height: "520px" });
+  const arionIcon = h("span.mb-arion", { html: '<i></i><i></i><i></i><i></i>' });
+  const mb = menubar("备忘录", ["文件", "编辑", "格式", "窗口"], "周三 10:24");
+  mb.insertBefore(arionIcon, mb.lastChild);
+  const bars = h("span.bars", null, [6, 12, 18, 10, 22, 14, 8, 16, 11, 7].map((v, i) => h("i", { style: { "--h": `${v}px`, animationDelay: `${i * 55}ms` } })));
+  const draft = h("span.draft", null, h("bdi"));
+  const pill = h("div.pill", { style: { left: "50%", top: "690px", width: "150px", transform: "translateX(-50%) translateY(30px)", opacity: "0" } }, h("span.rec"), bars, draft);
+  st.mount(mb, notes, pill);
+  await st.tilt({ rx: 14, ry: -18, s: 0.86, z: -60 }, 0);
+  st.tilt({}, 1600);
+  await st.wait(600);
+  st.showCursor(900, 700);
+  await st.move(st.at(ins, 0.05, 0.5), 900);
+  await st.click();
+  ins.append(h("span.stg-caret.blink"));
+  st.idle();
+  await st.zoom({ x: 600, y: 520, s: 1.35 }, 900);
+  const [key] = st.hudShow(["右 ⌥"], "按住说话");
+  key.classList.add("down");
+  pill.style.opacity = "1";
+  pill.style.transform = "translateX(-50%)";
+  const say = ["记住一条约束", "记住一条约束，录音", "记住一条约束，录音永远先开麦", "记住一条约束，录音永远先开麦，网关和推理都排在后面"];
+  for (const t of say) {
+    draft.firstChild.textContent = t;
+    pill.style.width = `${Math.min(150 + t.length * 18, 720)}px`;
+    await st.wait(720);
+  }
+  key.classList.remove("down");
+  st.hudHide();
+  pill.classList.add("done");
+  draft.firstChild.textContent = "整理中…";
+  pill.style.width = "170px";
+  await st.wait(800);
+  ins.querySelector(".stg-caret")?.remove();
+  ins.textContent = "录音永远先开麦，网关和推理都排在后面。";
+  ins.classList.add("fresh");
+  appear(ins, 500, "translateY(6px)");
+  draft.firstChild.textContent = "已插入";
+  pill.style.width = "140px";
+  await st.zoom({ ...st.at(ins, 0.45, 0.5), s: 1.8 }, 900);
+  await st.wait(700);
+  pill.style.opacity = "0";
+  const toast = h("div.toast", { style: { right: "26px", top: "48px" } }, h("img", { src: A("arion-256.png"), alt: "" }), h("div", null, h("b", { text: "已存入记忆" }), h("span", { text: "脱敏后转发到 PowerContext" })));
+  st.lay(appear(toast, 600, "translateX(40px)"));
+  await st.zoom({ s: 1 }, 1000);
+  await st.wait(400);
+  vanish(toast, 300);
+  await st.zoom({ ...st.at(arionIcon, 0.2, 2.5), s: 1.7 }, 900);
+  st.showCursor(st.at(arionIcon, 0, 6).x, st.at(arionIcon, 0, 6).y);
+  await st.move(st.at(arionIcon, 0.5, 0.5), 700);
+  await st.click();
+  const menu = h("div.mb-menu", null,
+    h("div.mi.head", null, h("b", { text: "记忆中心" }), h("span.chip.green", { text: "已连接 PowerContext" })),
+    h("div.mi", null, icon("mic", 16), "听写结果", toggle(true)),
+    h("div.mi", null, icon("cursorText", 16), "选中文本", toggle(true)),
+    h("div.mi", null, icon("clip", 16), "剪贴板文本", toggle(false)),
+    h("div.mi.sep"),
+    h("div.mi", null, icon("gear", 16), "打开设置…"),
+  );
+  const ia = st.at(arionIcon, 0.5, 1);
+  Object.assign(menu.style, { left: `${ia.x - 250}px`, top: `${ia.y + 10}px` });
+  st.lay(appear(menu, 420, "translateY(-8px) scale(0.97)"));
+  st.idle();
+  await st.wait(2600);
+  await st.zoom({ s: 1 }, 1100);
+});
+
+/* Slide 18 · one long take: morning dictation, memory, evening recall through Magpie. */
+export const relay = scene({ w: 1840, h: 900, wall: A("dark-bloom.jpg"), radius: 28 }, async (st) => {
+  st.desk.style.background = "radial-gradient(130% 100% at 20% 0%, #f6f4ef, #dedad1)";
+  const clock = h("div.relay-clock", null, icon("clock", 20), h("b", { text: "10:24" }));
+  /* zone 1: notes + pill */
+  const n1 = h("div.editor", null, h("h4", { text: "记忆中心" }), h("div.li", { text: "outbox 重试已补" }), h("div.li.ins"));
+  const notes = appWindow("备忘录", {}, n1);
+  Object.assign(notes.style, { left: "40px", top: "120px", width: "560px", height: "420px" });
+  const pill = h("div.pill", { style: { left: "60px", top: "590px", width: "520px" } }, h("span.rec"), h("span.bars", null, [8, 14, 20, 12, 18, 9].map((v, i) => h("i", { style: { "--h": `${v}px`, animationDelay: `${i * 70}ms` } }))), h("span.draft", null, h("bdi", { text: "" })));
+  pill.style.opacity = "0";
+  /* zone 2: dashboard */
+  const list = h("div.memlist");
+  const dash = appWindow("", { cls: "browser" }, h("div.dash", null, h("div.side", null, h("div.brand", null, h("img", { src: A("pc-mark.png"), alt: "", style: { width: "22px" } }), "PowerContext"), h("span.on", null, icon("layers", 16), "Memory"), h("span", null, icon("doc", 16), "Source")), h("div.main", null, h("div.scopebar", null, h("span.chip.dark", { text: "Scope · Arion" })), list)));
+  dash.querySelector(".mw-bar").append(h("div.url", null, icon("lock", 13), "127.0.0.1:17429/memory"));
+  Object.assign(dash.style, { left: "650px", top: "140px", width: "560px", height: "460px" });
+  list.append(h("div.mem", null, h("div.t", { text: "记忆中心只做采集端" }), h("div.meta", null, h("span.chip", { text: "决定" }), h("span.chip", { text: "rev 1" }))));
+  /* zone 3: codex through magpie */
+  const tb = h("div.term.flow");
+  const codex = appWindow("codex · ~/arion · 经 Magpie", { dark: true }, tb);
+  Object.assign(codex.style, { left: "1260px", top: "120px", width: "540px", height: "520px" });
+  st.mount(notes, dash, codex, pill, clock);
+  await st.tilt({ rx: 18, ry: -14, s: 0.86, z: -80 }, 0);
+  st.tilt({}, 1600);
+  await st.wait(700);
+  /* morning */
+  await st.zoom({ x: 330, y: 420, s: 1.7 }, 1100);
+  const [key] = st.hudShow(["右 ⌥"]);
+  key.classList.add("down");
+  pill.style.opacity = "1";
+  const bdi = pill.querySelector("bdi");
+  for (const t of ["投递失败", "投递失败按指数退避重试", "投递失败按指数退避重试，上限一小时"]) {
+    bdi.textContent = t;
+    await st.wait(700);
+  }
+  key.classList.remove("down");
+  st.hudHide();
+  pill.style.opacity = "0";
+  const ins = n1.querySelector(".ins");
+  ins.textContent = "投递失败按指数退避重试，上限一小时。";
+  ins.classList.add("fresh");
+  appear(ins, 500);
+  await st.wait(700);
+  /* into memory */
+  await st.zoom({ x: 930, y: 380, s: 1.6 }, 1300);
+  const fresh = h("div.mem.hl", null, h("div.t", { text: "投递失败按指数退避重试，上限一小时" }), h("div.meta", null, h("span.chip.blue", { text: "约束" }), h("span.chip", { text: "来源 · Arion 听写" }), h("span.chip", { text: "rev 1" })));
+  list.prepend(appear(fresh, 700, "translateY(-20px)"));
+  await st.wait(1600);
+  /* evening */
+  const b = clock.querySelector("b");
+  await st.run(900, (p) => {
+    const m = Math.round(lerp(10 * 60 + 24, 21 * 60 + 5, ease.inOut(p)));
+    b.textContent = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+  });
+  await st.zoom({ x: 1530, y: 380, s: 1.65 }, 1300);
+  const r = row(">");
+  tb.append(r);
+  const car = await st.type(r.lastChild, "给 outbox 的投递加上重试。", { cps: 24 });
+  await st.press(["↩"]);
+  car?.remove();
+  st.hudHide();
+  const badge = h("div.tool.done", null, h("span.ld"), h("span", { text: "Magpie · 已注入 2 条记忆" }));
+  tb.append(appear(badge));
+  await st.wait(800);
+  const ans = row("⏺", "", "hl");
+  tb.append(appear(ans, 600));
+  await st.type(ans.lastChild, "按已有约束：指数退避，上限一小时；outbox 只投递。", { cps: 34, caret: false });
+  st.note("跨工具延续", "早上说的一句话，晚上的 Agent 已经知道", "top");
+  await st.wait(2400);
+  st.noteHide();
+  await st.zoom({ s: 1 }, 1200);
+});

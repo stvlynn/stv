@@ -1,5 +1,6 @@
-import { blogHomeUrl, formatPostDate, type Post, postTitle, postUrl } from '@/entities/post'
+import { blogHomeUrl, type Post, postTitle, postUrl } from '@/entities/post'
 import { getCopy, LOCALE_META, type Locale } from '@/shared/i18n'
+import { formatDay } from '@/shared/lib'
 import { QuietLink, Section } from '@/shared/ui/section'
 
 /** The blog's latest posts, newest first, in the edition for the reader's language. */
@@ -27,7 +28,7 @@ export function Writing({ posts, locale }: { posts: Post[]; locale: Locale }) {
                 dateTime={post.publishedAt.slice(0, 10)}
                 className="shrink-0 text-sm text-faint tabular-nums"
               >
-                {formatPostDate(post.publishedAt, locale)}
+                {formatDay(post.publishedAt, locale)}
               </time>
             </a>
           </li>

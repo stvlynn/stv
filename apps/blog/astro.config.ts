@@ -14,6 +14,7 @@ import { rehypeFigures } from './src/app/markdown/rehype-figures';
 import { rehypeInternalLinks } from './src/app/markdown/rehype-internal-links';
 import { rehypeTextBlocks } from './src/app/markdown/rehype-text-blocks';
 import { postAssets } from './src/app/integrations/post-assets';
+import { talkDecks } from './src/app/integrations/talk-decks';
 
 export default defineConfig({
   site: site.url,
@@ -22,7 +23,7 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
-  integrations: [react(), sitemap(), postAssets()],
+  integrations: [react(), sitemap(), postAssets(), talkDecks()],
   image: { layout: 'constrained', responsiveStyles: true },
   markdown: {
     syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid', 'math'] },
