@@ -13,8 +13,8 @@ export const hub = scene({ w: 1664, h: 620, frame: false }, async (st) => {
   svg.setAttribute("height", "600");
   svg.classList.add("hb-links");
   const SRC = [
-    ["mic", "听写结果"],
-    ["cursorText", "选中文本"],
+    ["mic", "听写"],
+    ["cursorText", "选中文字"],
     ["clip", "剪贴板"],
     ["bot", "Agent 会话"],
     ["screen", "屏幕文字"],
@@ -248,7 +248,7 @@ export const magpie = scene({ w: 1240, h: 820, wall: A("pink-motion.jpg"), radiu
     ["onResponse · 存回", "hook", 88, 8],
   ];
   const bars = W.map(([n, cls, x, w]) => h("div.wf-row", null, h("span", { text: n }), h("div.wf-track", null, h(`i.${cls}`, { style: { left: `${x}%`, width: `${w}%` } }))));
-  const inj = h("div.mg-inject", null, h("b", { text: "注入的上下文" }), h("div", null, h("span.chip.blue", { text: "约束" }), " outbox 只负责投递，提炼和召回交给网关"), h("div", null, h("span.chip.blue", { text: "决定" }), " 记忆中心只做采集端"));
+  const inj = h("div.mg-inject", null, h("b", { text: "注入的上下文" }), h("div", null, h("span.chip.blue", { text: "约束" }), " outbox 只负责投递，提炼和召回交给网关"), h("div", null, h("span.chip.blue", { text: "决定" }), " 记忆门户只做采集端"));
   const drawer = h("div.mg-drawer", null, h("div.mg-dh", null, h("b", { text: "请求详情" }), h("span.chip", { text: "Claude Code · anthropic" })), h("div.wf", null, bars), inj);
   page.append(drawer);
   drawer.animate([{ transform: "translateX(110%)" }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(0.2, 0.9, 0.25, 1)" });
@@ -268,7 +268,7 @@ export const magpie = scene({ w: 1240, h: 820, wall: A("pink-motion.jpg"), radiu
 
 /* Slide 17 · Arion: hold the key, speak, release; the note lands in the editor and in memory. */
 export const arion = scene({ w: 1200, h: 820, wall: A("field.jpg"), radius: 26 }, async (st) => {
-  const doc = h("div.editor", null, h("h4", { text: "记忆中心 · 周三" }), h("div.li", { text: "outbox 重试测试已补" }), h("div.li", { text: "Nowledge 适配器排在下周" }));
+  const doc = h("div.editor", null, h("h4", { text: "记忆门户 · 周三" }), h("div.li", { text: "outbox 重试测试已补" }), h("div.li", { text: "Nowledge 适配器排在下周" }));
   const ins = h("div.li.ins");
   doc.append(ins);
   const notes = appWindow("备忘录", { cls: "notes" }, doc);
@@ -324,10 +324,10 @@ export const arion = scene({ w: 1200, h: 820, wall: A("field.jpg"), radius: 26 }
   await st.move(st.at(arionIcon, 0.5, 0.5), 700);
   await st.click();
   const menu = h("div.mb-menu", null,
-    h("div.mi.head", null, h("b", { text: "记忆中心" }), h("span.chip.green", { text: "已连接 PowerContext" })),
-    h("div.mi", null, icon("mic", 16), "听写结果", toggle(true)),
-    h("div.mi", null, icon("cursorText", 16), "选中文本", toggle(true)),
-    h("div.mi", null, icon("clip", 16), "剪贴板文本", toggle(false)),
+    h("div.mi.head", null, h("b", { text: "记忆门户" }), h("span.chip.green", { text: "已连接 PowerContext" })),
+    h("div.mi", null, icon("mic", 16), "听写", toggle(true)),
+    h("div.mi", null, icon("cursorText", 16), "选中文字", toggle(true)),
+    h("div.mi", null, icon("clip", 16), "剪贴板", toggle(false)),
     h("div.mi.sep"),
     h("div.mi", null, icon("gear", 16), "打开设置…"),
   );
@@ -344,7 +344,7 @@ export const relay = scene({ w: 1840, h: 900, wall: A("dark-bloom.jpg"), radius:
   st.desk.style.background = "radial-gradient(130% 100% at 20% 0%, #f6f4ef, #dedad1)";
   const clock = h("div.relay-clock", null, icon("clock", 20), h("b", { text: "10:24" }));
   /* zone 1: notes + pill */
-  const n1 = h("div.editor", null, h("h4", { text: "记忆中心" }), h("div.li", { text: "outbox 重试已补" }), h("div.li.ins"));
+  const n1 = h("div.editor", null, h("h4", { text: "记忆门户" }), h("div.li", { text: "outbox 重试已补" }), h("div.li.ins"));
   const notes = appWindow("备忘录", {}, n1);
   Object.assign(notes.style, { left: "40px", top: "120px", width: "560px", height: "420px" });
   const pill = h("div.pill", { style: { left: "60px", top: "590px", width: "520px" } }, h("span.rec"), h("span.bars", null, [8, 14, 20, 12, 18, 9].map((v, i) => h("i", { style: { "--h": `${v}px`, animationDelay: `${i * 70}ms` } }))), h("span.draft", null, h("bdi", { text: "" })));
@@ -354,7 +354,7 @@ export const relay = scene({ w: 1840, h: 900, wall: A("dark-bloom.jpg"), radius:
   const dash = appWindow("", { cls: "browser" }, h("div.dash", null, h("div.side", null, h("div.brand", null, h("img", { src: A("pc-mark.png"), alt: "", style: { width: "22px" } }), "PowerContext"), h("span.on", null, icon("layers", 16), "Memory"), h("span", null, icon("doc", 16), "Source")), h("div.main", null, h("div.scopebar", null, h("span.chip.dark", { text: "Scope · Arion" })), list)));
   dash.querySelector(".mw-bar").append(h("div.url", null, icon("lock", 13), "127.0.0.1:17429/memory"));
   Object.assign(dash.style, { left: "650px", top: "140px", width: "560px", height: "460px" });
-  list.append(h("div.mem", null, h("div.t", { text: "记忆中心只做采集端" }), h("div.meta", null, h("span.chip", { text: "决定" }), h("span.chip", { text: "rev 1" }))));
+  list.append(h("div.mem", null, h("div.t", { text: "记忆门户只做采集端" }), h("div.meta", null, h("span.chip", { text: "决定" }), h("span.chip", { text: "rev 1" }))));
   /* zone 3: codex through magpie */
   const tb = h("div.term.flow");
   const codex = appWindow("codex · ~/arion · 经 Magpie", { dark: true }, tb);

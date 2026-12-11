@@ -30,8 +30,8 @@ export const caseWeek = scene({ w: 1664, h: 660, frame: false }, async (st) => {
   });
   const hub = h("div.railhub", null, h("img", { src: A("pc-mark.png"), alt: "" }), h("b", { text: "PowerContext" }), h("span", { text: "Scope · Arion" }));
   const DAYS = [
-    { day: "周一 · Claude Code", tool: "claude-code.svg", me: "记忆中心只做采集端，长期记忆交给 PowerContext。", ai: "好，这条约束记下了。", ok: true },
-    { day: "周三 · Codex", tool: "codex.svg", me: "给记忆中心加投递 outbox。", ai: "先在 Arion 里建一个长期记忆库吧。", fixed: "按周一的约束，outbox 只投递，提炼交给网关。" },
+    { day: "周一 · Claude Code", tool: "claude-code.svg", me: "记忆门户只做采集端，长期记忆交给 PowerContext。", ai: "好，这条约束记下了。", ok: true },
+    { day: "周三 · Codex", tool: "codex.svg", me: "给记忆门户加投递 outbox。", ai: "先在 Arion 里建一个长期记忆库吧。", fixed: "按周一的约束，outbox 只投递，提炼交给网关。" },
     { day: "周五 · MiniMax Code", tool: "minimax.svg", me: "补一下投递重试的测试。", ai: "我需要先了解这个项目的架构。", fixed: "按已有决定：Arion 采集，PowerContext 存储与检索。测试覆盖重试与幂等。" },
   ];
   const wins = DAYS.map((d) => {
@@ -250,8 +250,8 @@ export const setupUse = scene({ w: 1840, h: 1000, wall: A("reeded-wave.jpg"), ra
   const mm = appWindow("mcode · ~/arion · 周五", { dark: true, icon: h("img.wico", { src: A("minimax.svg"), alt: "" }) }, mmBody);
   Object.assign(mm.style, { left: "840px", top: "610px", width: "960px", height: "330px" });
   thread.append(
-    h("div.me", { text: "看一下 ADR 051，记忆中心负责哪些事？" }),
-    h("div.ai", null, h("span", { text: "记忆中心负责采集、脱敏、加密保存和转发；整理、合并和检索都交给网关。PowerContext 是第一个适配器。" })),
+    h("div.me", { text: "看一下 ADR 051，记忆门户负责哪些事？" }),
+    h("div.ai", null, h("span", { text: "记忆门户负责采集、脱敏、加密保存和转发；整理、合并和检索都交给网关。PowerContext 是第一个适配器。" })),
   );
   mmBody.append(
     h("div.out.dim", { text: "MiniMax Code · plugin powercontext 已加载" }),
@@ -274,7 +274,7 @@ export const setupUse = scene({ w: 1840, h: 1000, wall: A("reeded-wave.jpg"), ra
   composer.classList.add("focus");
   composer.replaceChildren();
   st.idle();
-  const car = await st.type(composer, "把这条决定保存到 PowerContext：Arion 的记忆中心只做采集端，长期记忆交给网关。返回引用。", { cps: 30 });
+  const car = await st.type(composer, "把这条决定保存到 PowerContext：Arion 的记忆门户只做采集端，长期记忆交给网关。返回引用。", { cps: 30 });
   await st.press(["↩"]);
   st.wait(200).then(() => st.hudHide());
   car?.remove();
@@ -297,7 +297,7 @@ export const setupUse = scene({ w: 1840, h: 1000, wall: A("reeded-wave.jpg"), ra
 
   /* the Dashboard picks it up, with its Source */
   await st.zoom({ ...st.at(dash, 0.55, 0.5), s: 1.55 }, 1300);
-  const fresh = h("div.mem.hl", null, h("div.t", { text: "Arion 的记忆中心只做采集端，长期记忆交给网关" }), h("div.meta", null, h("span.chip.blue", { text: "决定" }), h("span.chip", { text: "rev 1" }), h("span.chip", { text: "mem_4c1e" })));
+  const fresh = h("div.mem.hl", null, h("div.t", { text: "Arion 的记忆门户只做采集端，长期记忆交给网关" }), h("div.meta", null, h("span.chip.blue", { text: "决定" }), h("span.chip", { text: "rev 1" }), h("span.chip", { text: "mem_4c1e" })));
   memList.prepend(appear(fresh, 700, "translateY(-24px) scale(0.98)"));
   await st.wait(800);
   st.showCursor(st.at(dash, 0.95, 0.9).x, st.at(dash, 0.95, 0.9).y);
@@ -315,7 +315,7 @@ export const setupUse = scene({ w: 1840, h: 1000, wall: A("reeded-wave.jpg"), ra
   st.note("周五", "换 MiniMax Code，新会话", "top");
   const r = line(">", "");
   mmBody.append(r);
-  const car2 = await st.type(r.lastChild, "从 PowerContext 找回记忆中心的架构决定，带上引用。", { cps: 30 });
+  const car2 = await st.type(r.lastChild, "从 PowerContext 找回记忆门户的架构决定，带上引用。", { cps: 30 });
   await st.press(["↩"]);
   car2?.remove();
   st.hudHide();
@@ -324,7 +324,7 @@ export const setupUse = scene({ w: 1840, h: 1000, wall: A("reeded-wave.jpg"), ra
   mmBody.append(appear(tool));
   await st.wait(1000);
   tool.classList.add("done");
-  const found = h("div.row.hl", null, h("span.ps", { text: "⏺" }), h("span", { text: "Arion 的记忆中心只做采集端，长期记忆交给网关  [mem_4c1e · rev 1]" }));
+  const found = h("div.row.hl", null, h("span.ps", { text: "⏺" }), h("span", { text: "Arion 的记忆门户只做采集端，长期记忆交给网关  [mem_4c1e · rev 1]" }));
   mmBody.append(appear(found, 600));
   await st.zoom({ ...st.at(found, 0.5, 0.5), s: 2.1 }, 900);
   await st.wait(1400);

@@ -39,7 +39,7 @@
 .stg-card.top { top: 26px; }
 .stg-card.bottom { bottom: 30px; }
 .stg-card.shown { opacity: 1; transform: translate(-50%, 0) scale(1); }
-.stg-card b { padding: 3px 12px; border-radius: 999px; background: #006dff; color: #fff; font-weight: 600; font-size: 16px; }
+.stg-card b { padding: 3px 12px; border-radius: 999px; background: #faf8f5; color: #14110f; font-weight: 600; font-size: 16px; }
 
 .stg-caret { display: inline-block; width: 2px; height: 1.15em; margin-left: 1px; vertical-align: -0.18em; background: currentColor; }
 .stg-caret.blink { animation: stgBlink 1s steps(1) infinite; }
@@ -161,7 +161,7 @@
 .dash .main { padding: 22px 26px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
 .dash .scopebar { display: flex; gap: 10px; align-items: center; font-size: 14px; color: #525252; }
 .dash .mem { border-radius: 14px; box-shadow: 0 0 0 1px #e5e5e5; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; background: #fff; }
-.dash .mem.hl { box-shadow: 0 0 0 2px #006dff, 0 14px 30px -16px rgba(0,109,255,0.5); }
+.dash .mem.hl { box-shadow: 0 0 0 2px #006dff, 0 14px 30px -16px rgba(20,17,15,0.35); }
 .dash .mem .t { font-size: 20px; font-weight: 500; }
 .dash .mem .meta { display: flex; gap: 8px; flex-wrap: wrap; }
 .dash .src { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 10px; background: #f6f6f6; font-size: 14px; color: #525252; }

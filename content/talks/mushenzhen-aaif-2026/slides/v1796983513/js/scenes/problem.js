@@ -18,7 +18,7 @@ export const hook = scene({ w: 1120, h: 860, wall: A("amber-orbs.jpg"), radius: 
   const a1 = row(">");
   termA.append(a1);
   await st.zoom({ ...st.at(winA, 0.42, 0.42), s: 1.32 }, 1100);
-  const car = await st.type(a1.lastChild, "Arion 的记忆中心只做采集端，长期记忆交给 PowerContext。记住这条。", { cps: 24 });
+  const car = await st.type(a1.lastChild, "Arion 的记忆门户只做采集端，长期记忆交给 PowerContext。记住这条。", { cps: 24 });
   await st.press(["↩"]);
   car?.remove();
   await st.wait(260);
@@ -154,7 +154,7 @@ export const islands = scene({ w: 1664, h: 620, frame: false }, async (st) => {
   const ring = h("div.orbit");
   const me = h("div.orb-me", null, icon("user", 44), h("b", { text: "你" }));
   const APPS = [
-    { name: "语音备忘", ic: "mic", tint: "#ffcc00", body: [h("div.wave", null, Array.from({ length: 22 }, (_, i) => h("i", { style: { height: `${8 + ((i * 37) % 26)}px` } }))), h("p", { text: "“记忆中心只做采集端”" })] },
+    { name: "语音备忘", ic: "mic", tint: "#ffcc00", body: [h("div.wave", null, Array.from({ length: 22 }, (_, i) => h("i", { style: { height: `${8 + ((i * 37) % 26)}px` } }))), h("p", { text: "“记忆门户只做采集端”" })] },
     { name: "飞书", ic: "chat", tint: "#4ade80", body: [h("p.bub", { text: "网关先接哪家？" }), h("p.bub.me", { text: "先接 PowerContext" })] },
     { name: "终端", ic: "terminal", tint: "#f5f5f5", dark: true, body: [h("p.mono", { text: "$ go test ./..." }), h("p.mono.err", { text: "FAIL  portal  0.21s" })] },
     { name: "浏览器", ic: "globe", tint: "#59a0ff", body: [h("p.url", { text: "powercontext.oceanbase.io" }), h("p", { text: "context/prepare 的字节预算" })] },

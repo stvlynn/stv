@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>别把上下文留在对话框里</title>
 <link rel="preload" href="assets/fonts/kinghwa-oldsong.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="v1796979701/css/deck.css">
-<link rel="stylesheet" href="v1796979701/css/web.css">
-<link rel="stylesheet" href="v1796979701/css/stage.css">
-<link rel="stylesheet" href="v1796979701/css/scenes.css">
+<link rel="stylesheet" href="v1796983513/css/deck.css">
+<link rel="stylesheet" href="v1796983513/css/web.css">
+<link rel="stylesheet" href="v1796983513/css/stage.css">
+<link rel="stylesheet" href="v1796983513/css/scenes.css">
 </head>
 <body>
 <main id="deck">
@@ -29,7 +29,7 @@
 <img src="assets/qr-repo.png" alt="oceanbase/powercontext 仓库二维码" style="width:224px;height:224px;object-fit:contain">
 <p class="qrl">扫码 Star 仓库</p>
 </div>
-<aside>大家好，我是 Steven。今天在 muShenzhen 跟大家聊一个我自己每天都被折磨的问题：平时写代码、用输入法记灵感，只要换个工具或者关掉窗口，昨晚刚定好的架构规矩就全忘了。今天结合我给 PowerContext 提 PR、用 Magpie 接网关，还有在自己的 Arion 输入法里做记忆中心的踩坑经验，聊聊怎么把上下文从单个对话框里解放出来。右下角是仓库码，感兴趣可以先扫。</aside>
+<aside>大家好，我是 Steven。今天在 muShenzhen 跟大家聊一个我自己每天都被折磨的问题：平时写代码、用输入法记灵感，只要换个工具或者关掉窗口，昨晚刚定好的架构规矩就全忘了。今天结合我给 PowerContext 提 PR、用 Magpie 接网关，还有在自己的 Arion 输入法里做记忆门户的踩坑经验，聊聊怎么把上下文从单个对话框里解放出来。右下角是仓库码，感兴趣可以先扫。</aside>
 </section>
 
 <section id="speaker" style="align-items:center;justify-content:center;background:#0b0b0b">
@@ -65,7 +65,7 @@
 </div>
 <div data-scene="hook" style="position:absolute;left:800px;top:90px;width:1020px;height:860px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>正式开始前先做个小调查。周一晚上我在 Claude Code 里跟它反复交代清楚：Arion 的记忆中心只做采集，长期记忆交给 PowerContext。到了周三，我换 Codex 开新会话让它加个记忆模块，它二话不说就要在 Arion 里自己建一个 SQLite 记忆库——周一说的话全当没听见。遇过这种事的朋友，举个手？好，看来大家都被坑过。工具越用越多，结果全耗在重复交代背景上了。</aside>
+<aside>正式开始前先做个小调查。周一晚上我在 Claude Code 里跟它反复交代清楚：Arion 的记忆门户只做采集，长期记忆交给 PowerContext。到了周三，我换 Codex 开新会话让它加个记忆模块，它二话不说就要在 Arion 里自己建一个 SQLite 记忆库——周一说的话全当没听见。遇过这种事的朋友，举个手？好，看来大家都被坑过。工具越用越多，结果全耗在重复交代背景上了。</aside>
 </section>
 
 <section id="window" class="foot">
@@ -100,7 +100,7 @@
 <p class="lead">周一 Claude Code 定架构 → 周三 Codex 写 outbox → 周五 MiniMax Code 补测试<span class="en" lang="en">Mon: Claude Code sets the architecture → Wed: Codex writes the outbox → Fri: MiniMax Code adds tests</span></p>
 <div data-scene="caseWeek" style="position:absolute;left:128px;top:300px;width:1664px;height:660px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>直接看一个真实场景。最近我在给 Arion 输入法写记忆中心：周一用 Claude Code 定架构，约定好它只做采集端；周三换 Codex 写 outbox 投递；周五再用 MiniMax Code 补重试测试。以前每换一个工具，我都要把周一的话从头再讲一遍，漏一句它就自由发挥。接上 PowerContext 之后，三个工具挂在同一个 Scope 下，周一拍板的决定，周三和周五直接就能用，还带着引用。下面三页很快过一遍怎么配。</aside>
+<aside>直接看一个真实场景。最近我在给 Arion 输入法写记忆门户：周一用 Claude Code 定架构，约定好它只做采集端；周三换 Codex 写 outbox 投递；周五再用 MiniMax Code 补重试测试。以前每换一个工具，我都要把周一的话从头再讲一遍，漏一句它就自由发挥。接上 PowerContext 之后，三个工具挂在同一个 Scope 下，周一拍板的决定，周三和周五直接就能用，还带着引用。下面三页很快过一遍怎么配。</aside>
 </section>
 
 <section id="setup-install" class="foot" style="justify-content:center">
@@ -149,10 +149,10 @@
 
 <section id="internals" class="foot">
 <h2 class="h2">这三步背后，发生了什么<span class="en" lang="en">What happens behind these three steps</span></h2>
-<p class="lead">按 → 逐层看：原始输入先存成证据，确认保存才成记忆</p>
-<div data-scene="internals" style="position:absolute;left:128px;top:348px;width:1664px;height:612px"></div>
+<p class="lead">把 PowerContext 想成一间图书馆：Source 是还书车，几种记忆分架摆放，每次请求现装一篮</p>
+<div data-scene="internals" style="position:absolute;left:128px;top:380px;width:1664px;height:596px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>刚才三步是用法，这一页把底层拆开看。底上是存储和鉴权，顶上是 Hook 和 MCP。这里最关键的设计是把 Source 和 Memory 分开了：Hook 平时采进来的只是原始证据，不算数；只有你明确要求保存，才写进一条 Memory，而且每次修改只追加 revision，绝不覆盖历史。换工具时，它会按字节预算把相关记忆塞进下一轮上下文，还附带引用。如果走网关模式，请求发出前和放行前还会再过两道检查。</aside>
+<aside>刚才三步是用法，这一页把里面拆开看，可以把 PowerContext 想成一间小图书馆。还书口是采集：Hook 和 MCP 把 Agent 的输入写进 Source。Source 是还书车，一条作用域里的流水，它本身不生成记忆。推车到书架前才上架：有生成模型才抽取成原子记忆，或者你显式写入；车上的原件还留着。书架分三层：最上面一本本的书是原子记忆，中间的杂志盒是话题记忆，有标题、摘要和细节，最下面的卡片柜是经验，从情境到教训；这几类的定时任务默认都是关的。架顶一幅画像，一个作用域一份 Markdown 快照，请求点名 profile 才读，不在默认召回里；旁边的收件盘是 Dream，只排队提案，不另建存储，没有模型就是空的。每次 prepare 现装一篮，从三层里各挑相关的，上限 8000 字节，书架上的原件不动。最后过门禁就是 Gateway 注入：prepare 成功才把这篮内容接到最后一条用户消息末尾，这一轮用完就丢。</aside>
 </section>
 
 <section id="number" class="blue foot">
@@ -170,7 +170,7 @@
 <p class="sec-no rise" style="--i:2">02</p>
 <h1 class="h1 rise" style="--i:3">接进日常工具<span class="en" lang="en">Plugged into everyday tools</span></h1>
 <p class="lead rise" style="--i:4;color:#e8e8e8;width:1100px">从输入法、模型网关到编码终端，共用同一份记忆<span class="en" lang="en">From the input method to the model gateway and the coding terminal, one shared memory</span></p>
-<aside>底座和数据都聊完了，第二部分看它怎么融进日常工具里。单跑一个记忆服务还不够，平时写代码、记灵感全在具体客户端里。接下来看三个真实接法：终端里用 MiniMax Code、网关层用 Magpie，还有我自己做的 Arion 输入法。</aside>
+<aside>底座和数据都聊完了，第二部分看它怎么融进日常工具里。单跑一个记忆服务还不够，平时写代码、记灵感全在具体客户端里。接下来顺着数据走一遍：先是 Arion 输入法采集，看一句话怎么变成一条记录，再连上记忆网关送进 PowerContext，然后看 MiniMax Code 和 Magpie 两种读法，最后整条串起来。</aside>
 </section>
 
 <section id="hub" class="foot">
@@ -179,6 +179,53 @@
 <div data-scene="hub" style="position:absolute;left:128px;top:300px;width:1664px;height:640px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
 <aside>整条链路其实就这张图。中间是 PowerContext，管记忆提炼、Scope 隔离和召回。左边是 Arion 输入法，专心当采集器，把语音听写、选区、剪贴板这些碎片脱敏后送进去。右边是干活的终端：MiniMax Code 靠插件显式读写，Magpie 网关则在模型请求必经之路上自动补上下文，后面的 Claude Code、Codex、Gemini CLI 全都能吃到这一份记忆。</aside>
+</section>
+
+<section id="arion" style="padding:0px;flex-direction:row;gap:0px">
+<div class="col" style="width:760px;height:1080px;box-sizing:border-box;padding:128px 72px 128px 128px;gap:28px;justify-content:center;background:#111111">
+<img class="rise" src="assets/arion-256.png" alt="Arion 图标" style="width:80px;height:80px;object-fit:contain">
+<h2 class="h2s rise" style="--i:1">Arion：<br>在输入法里顺手记下来<span class="en" lang="en">Arion: jot it down in your input method</span></h2>
+<p class="lead rise" style="--i:2">本地语音听写与日常输入，脱敏后直接转发给记忆服务<span class="en" lang="en">Local voice dictation and everyday typing, redacted and forwarded to the memory service</span></p>
+<div class="col" style="gap:14px;margin-top:8px">
+<div class="row inl" style="gap:18px;--i:4"><svg aria-label="麦克风" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#ffcc00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg><p style="font-size:28px">听写</p></div>
+<div class="row inl" style="gap:18px;--i:5"><svg aria-label="选中文字" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#ffcc00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1"/><path d="M7 22h1a4 4 0 0 0 4-4v-1"/><path d="M7 2h1a4 4 0 0 1 4 4v1"/></svg><p style="font-size:28px">选中文字</p></div>
+<div class="row inl" style="gap:18px;--i:6"><svg aria-label="剪贴板" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#ffcc00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg><p style="font-size:28px">剪贴板</p></div>
+<div class="row inl" style="gap:18px;--i:7"><svg aria-label="Agent" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#ffcc00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><path d="M8 16h.01"/><path d="M16 16h.01"/></svg><p style="font-size:28px">Agent 会话</p></div>
+<div class="row inl" style="gap:18px;--i:8"><svg aria-label="屏幕" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#ffcc00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><p style="font-size:28px">屏幕文字</p></div>
+</div>
+</div>
+<div data-scene="arion" style="position:absolute;left:790px;top:90px;width:1090px;height:900px"></div>
+<aside>先从源头说起：链路的起点是我自己做的 Arion 输入法，macOS 和 Windows 都能用。它走本地优先路线，按住快捷键说话，底层跑 Qwen3-ASR，音频不出本机。记忆门户定位很克制，只当采集端：在本机做完捕获、脱敏和加密保存，再转给 PowerContext。屏幕里这句话说完松手，文字上屏的同时，证据也顺手存好了。它还内置了个只读的 arion mcp，方便本机 Agent 随时来查。</aside>
+</section>
+
+<section id="latency" style="padding:0px;flex-direction:row;gap:0px">
+<div class="col" style="width:760px;height:1080px;box-sizing:border-box;padding:128px 64px 128px 128px;gap:28px;justify-content:center;background:#111111">
+<h2 class="h2s rise" style="--i:1">从一句话到一条记忆<span class="en" lang="en">From one spoken sentence to one memory record</span></h2>
+<p class="lead rise" style="--i:2">上屏后在本机生成记录、脱敏、加密保存，再批量发给 PowerContext<span class="en" lang="en">After the text lands, Arion builds a record, redacts and encrypts it locally, then sends it to PowerContext in batches</span></p>
+<div class="col" style="gap:22px;margin-top:12px">
+<div class="row inl" style="--i:3"><div class="ics"><svg aria-label="麦克风" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#ffcc00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg></div><p style="font-size:25px;line-height:1.35">只有成功上屏的文字才会生成记录</p></div>
+<div class="row inl" style="--i:4"><div class="ics"><svg aria-label="时钟" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#59a0ff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><p style="font-size:25px;line-height:1.35">同一句话当天重复采集，只算一条</p></div>
+<div class="row inl" style="--i:5"><div class="ics"><svg aria-label="计时器" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#f87171" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M10 2h4"/></svg></div><p style="font-size:25px;line-height:1.35">保存前先脱敏，再加密存在本机</p></div>
+<div class="row inl" style="--i:6"><div class="ics"><svg aria-label="闪电" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#4ade80" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></div><p style="font-size:25px;line-height:1.35">采集不等网络，发送失败自动重试</p></div>
+</div>
+</div>
+<div data-scene="latency" style="position:absolute;left:790px;top:90px;width:1090px;height:900px"></div>
+<aside>Arion 采到的一句话，具体是怎么进 PowerContext 的？按住快捷键说话，识别在本机跑；这时候后台的记忆任务会直接取消，听写永远优先。松手上屏之后，只有真正写进输入框的文字才会生成一条记录，预览、取消的都不算。记录里带着来源、应用和一个 SourceID，同一句话当天重复采集只会算一条。接着在本机脱敏，密钥、令牌换成标记，只记次数；然后用 SQLCipher 加密存在本机，这一步不等网络。最后进发送队列，按批发给 PowerContext，断网就退避重试，最长一小时，重发也不会重复。</aside>
+</section>
+
+<section id="boundary" class="light" style="padding:0px;flex-direction:row;gap:0px">
+<div class="col" style="width:760px;height:1080px;box-sizing:border-box;padding:128px 64px 128px 128px;gap:28px;justify-content:center">
+<h2 class="h2s rise" style="--i:1">把 Arion<br>连上记忆网关<span class="en" lang="en">Connecting Arion to the memory gateway</span></h2>
+<p class="leadl rise" style="--i:2">所有来源出厂关闭，没经确认数据不出本机</p>
+<div class="col" style="gap:22px;margin-top:12px">
+<div class="row inl" style="--i:3"><div class="icsl"><svg aria-label="开关" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#0f0f0f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="22" height="14" rx="7"/><circle cx="8" cy="12" r="3"/></svg></div><p style="font-size:25px;line-height:1.35">五类输入来源默认关闭，逐项手动开启</p></div>
+<div class="row inl" style="--i:4"><div class="icsl"><svg aria-label="钥匙" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#0f0f0f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg></div><p style="font-size:25px;line-height:1.35">保存前先在本地脱敏密钥，只保留命中计数</p></div>
+<div class="row inl" style="--i:5"><div class="icsl"><svg aria-label="服务器" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#0f0f0f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></svg></div><p style="font-size:25px;line-height:1.35">连到本机以外的网关要勾选确认，按来源选择发送内容</p></div>
+<div class="row inl" style="--i:6"><div class="icsl"><svg aria-label="隐藏" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#0f0f0f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M2 2l20 20"/></svg></div><p style="font-size:25px;line-height:1.35">屏幕截图不保存，Agent 会话只读访问</p></div>
+</div>
+</div>
+<div data-scene="boundary" style="position:absolute;left:790px;top:90px;width:1090px;height:900px"></div>
+<aside>Arion 采到的东西怎么进 PowerContext？在 Arion 设置的「记忆」里连上记忆网关。隐私这块我们守着底线：Arion 五个来源出厂默认全关，我自己也只开了听写和选中文字。任何内容保存前先在本机跑脱敏——比如剪贴板里不小心带了 API key、Bearer token 或者 JWT，进库前直接抹成 redacted，只留一个命中计数。想连本机以外的网关，必须先勾选「允许发送到本机以外的这个地址」，连接按钮才能点；连上之后也什么都不发，要在「发送」里按来源逐项选。</aside>
 </section>
 
 <section id="minimax" style="padding:0px;flex-direction:row;gap:0px">
@@ -191,7 +238,7 @@
 <div class="row rise" style="gap:24px;--i:8"><div class="focus" style="padding:14px"><img src="assets/qr-minimax.png" alt="PowerContext MiniMax 接入文档二维码" style="width:132px;height:132px;object-fit:contain"></div><p class="small" style="color:#b8b8b8">扫码看接入文档<br>和真实宿主验收记录</p></div>
 </div>
 <div data-scene="minimax" style="position:absolute;left:790px;top:80px;width:1090px;height:920px"></div>
-<aside>先看 MiniMax Code，也就是 mcode。PowerContext 给它配了现成的 Skill 和 Streamable HTTP MCP，终端跑一句 setup minimax 就能装好。用起来跟平时聊天一样：在对话里直接说一句，它就调 PowerContext 存下这条规范、给个引用；下回 /new 开新会话，一问就查出来。左下角二维码是接入文档，里面附了真实宿主的验收记录。</aside>
+<aside>记忆进了 PowerContext，接下来看编码工具怎么读。先看 MiniMax Code，也就是 mcode。PowerContext 给它配了现成的 Skill 和 Streamable HTTP MCP，终端跑一句 setup minimax 就能装好。用起来跟平时聊天一样：在对话里直接说一句，它就调 PowerContext 存下这条规范、给个引用；下回 /new 开新会话，一问就查出来。左下角二维码是接入文档，里面附了真实宿主的验收记录。</aside>
 </section>
 
 <section id="magpie" style="padding:0px;flex-direction:row;gap:0px">
@@ -209,23 +256,6 @@
 <aside>有些工具不想一个个装插件怎么办？可以用本机网关 yetone/magpie，把 Claude Code、Codex、Gemini CLI 全拢到一起。在 Plugins 里打开 gateway-powercontext 填上 Scope 之后，每次请求路过网关，onRequest 会先去查一遍记忆拼进请求里，回复回来也能顺手存回去。Logs 里能直接看到花了几毫秒、注入了哪几条。这个异步 hook 我先在 fork 里跑通，后来作者已经收进主线了——客户端一行不改，召回也不额外调大模型。</aside>
 </section>
 
-<section id="arion" style="padding:0px;flex-direction:row;gap:0px">
-<div class="col" style="width:760px;height:1080px;box-sizing:border-box;padding:128px 72px 128px 128px;gap:28px;justify-content:center;background:#111111">
-<img class="rise" src="assets/arion-256.png" alt="Arion 图标" style="width:80px;height:80px;object-fit:contain">
-<h2 class="h2s rise" style="--i:1">Arion：<br>在输入法里顺手记下来<span class="en" lang="en">Arion: jot it down in your input method</span></h2>
-<p class="lead rise" style="--i:2">本地语音听写与日常输入，脱敏后直接转发给记忆服务<span class="en" lang="en">Local voice dictation and everyday typing, redacted and forwarded to the memory service</span></p>
-<div class="col" style="gap:14px;margin-top:8px">
-<div class="row inl" style="gap:18px;--i:4"><svg aria-label="麦克风" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#ffcc00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg><p style="font-size:28px">听写结果</p></div>
-<div class="row inl" style="gap:18px;--i:5"><svg aria-label="选中文本" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#ffcc00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1"/><path d="M7 22h1a4 4 0 0 0 4-4v-1"/><path d="M7 2h1a4 4 0 0 1 4 4v1"/></svg><p style="font-size:28px">选中文本</p></div>
-<div class="row inl" style="gap:18px;--i:6"><svg aria-label="剪贴板" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#ffcc00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg><p style="font-size:28px">剪贴板文本</p></div>
-<div class="row inl" style="gap:18px;--i:7"><svg aria-label="Agent" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#ffcc00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><path d="M8 16h.01"/><path d="M16 16h.01"/></svg><p style="font-size:28px">本机 Agent 会话</p></div>
-<div class="row inl" style="gap:18px;--i:8"><svg aria-label="屏幕" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#ffcc00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><p style="font-size:28px">屏幕文字</p></div>
-</div>
-</div>
-<div data-scene="arion" style="position:absolute;left:790px;top:90px;width:1090px;height:900px"></div>
-<aside>第三个入口是我自己做的 Arion 输入法，macOS 和 Windows 都能用。它走本地优先路线，按住快捷键说话，底层跑 Qwen3-ASR，音频不出本机。记忆中心定位很克制，只当采集端：在本机做完捕获、脱敏和加密保存，再转给 PowerContext。屏幕里这句话说完松手，文字上屏的同时，证据也顺手存好了。它还内置了个只读的 arion mcp，方便本机 Agent 随时来查。</aside>
-</section>
-
 <section id="relay" class="foot">
 <h2 class="h2">完整串联：早上说的话，晚上代码里直接用<span class="en" lang="en">End to end: said in the morning, used in code at night</span></h2>
 <p class="lead">早上在输入法里记下一条约定，晚上编码 Agent 自动读到<span class="en" lang="en">A convention noted in the IME in the morning is picked up by the coding agent at night</span></p>
@@ -240,56 +270,23 @@
 <div class="scrimb"></div>
 <div class="steps fade" style="--i:1"><p class="step">问题</p><p class="step">方案</p><p class="step">接入</p><p class="step-on">实践</p></div>
 <p class="sec-no rise" style="--i:2">03</p>
-<h1 class="h1 rise" style="--i:3">工程实践与开源协作<span class="en" lang="en">Engineering practice and open-source collaboration</span></h1>
-<p class="lead rise" style="--i:4;color:#e8e8e8;width:1100px">低延迟、数据隐私，以及提 PR 的一些经验<span class="en" lang="en">Low latency, data privacy, and lessons from contributing PRs</span></p>
-<aside>链路跑通只是开始，第三部分聊聊做进高频工具时死守的几条底线。记忆系统如果做进输入法，卡半秒或者漏一条密钥，用户马上就会卸载。最后几页分享我们在延迟、隐私边界上的取舍，以及我给 PowerContext 提 PR 攒下的实战经验。</aside>
+<h1 class="h1 rise" style="--i:3">开源协作<span class="en" lang="en">Open-source collaboration</span></h1>
+<p class="lead rise" style="--i:4;color:#e8e8e8;width:1100px">给 PowerContext 提 PR 的一些经验<span class="en" lang="en">Lessons from contributing PRs to PowerContext</span></p>
+<aside>链路讲完了，最后一部分聊开源协作：我给 PowerContext 提 PR 攒下的一些经验。</aside>
 </section>
 
-<section id="latency" class="foot">
-<h2 class="h2">先保住输入法不卡顿<span class="en" lang="en">Keep the input method responsive first</span></h2>
-<p class="lead">语音听写永远优先，记忆任务全部让路后台<span class="en" lang="en">Voice dictation always comes first; memory work runs in the background</span></p>
-<div class="row grow" style="gap:48px;align-items:center">
-<div class="col" style="width:640px;flex:none;gap:28px">
-<div class="row inl" style="--i:2"><div class="ics"><svg aria-label="麦克风" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#ffcc00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg></div><p style="font-size:28px;line-height:1.35">按下就录，不等待网络或模型响应</p></div>
-<div class="row inl" style="--i:3"><div class="ics"><svg aria-label="时钟" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#59a0ff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><p style="font-size:28px;line-height:1.35">切换窗口时后台预计算词表，缓存 10 分钟</p></div>
-<div class="row inl" style="--i:4"><div class="ics"><svg aria-label="计时器" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#f87171" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M10 2h4"/></svg></div><p style="font-size:28px;line-height:1.35">检索超时直接跳过，前台不做重试</p></div>
-<div class="row inl" style="--i:5"><div class="ics"><svg aria-label="闪电" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#4ade80" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></div><p style="font-size:28px;line-height:1.35">开始录音立即暂停后台记忆任务</p></div>
+<section id="pr" style="padding:0px;flex-direction:row;gap:0px">
+<div class="col" style="width:760px;height:1080px;box-sizing:border-box;padding:128px 64px 128px 128px;gap:28px;justify-content:center;background:#111111">
+<h2 class="h2s rise" style="--i:1">给 PowerContext 提 PR 的几点经验<span class="en" lang="en">Lessons from contributing to PowerContext</span></h2>
+<p class="lead rise" style="--i:2">守住仓库规范、中英文文档同步，并在真实环境跑通<span class="en" lang="en">Follow the repo's conventions, keep Chinese and English docs in sync, test in a real environment</span></p>
+<div class="col" style="gap:22px;margin-top:12px">
+<div class="row inl" style="--i:3"><div class="ics"><svg aria-label="规则" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#59a0ff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><p style="font-size:25px;line-height:1.35">先读 AGENTS.md，让 Coding Agent 按统一规范写代码</p></div>
+<div class="row inl" style="--i:4"><div class="ics"><svg aria-label="双语" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#59a0ff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg></div><p style="font-size:25px;line-height:1.35">中英文文档同步修改，保持内容一致</p></div>
+<div class="row inl" style="--i:5"><div class="ics"><svg aria-label="测试" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#59a0ff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6"/><path d="M10 2v7.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V2"/><path d="M7 16h10"/></svg></div><p style="font-size:25px;line-height:1.35">测试覆盖外部可观察行为，修 bug 附带回归用例</p></div>
+<div class="row inl" style="--i:6"><div class="ics"><svg aria-label="验证" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#59a0ff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><p style="font-size:25px;line-height:1.35">写清实测与 Mock 范围，附上 AI 使用声明</p></div>
 </div>
-<div data-scene="latency" style="position:absolute;left:800px;top:404px;width:1000px;height:556px"></div>
 </div>
-<div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>输入法讲究毫秒级响应，我们在 Arion 里定死几条铁律：第一，按下录音绝对不许等网络。第二，你切窗口的时候，后台已经提前算好场景词表，缓存十分钟。第三，召回到点没回来直接跳过，绝不在前台死等重试，右边红线就是死线。第四，语音听写永远最大，一按录音立刻把后台记忆任务停掉，等你松手上屏了它再接着跑。就连高频词也要两天出现三次以上、并且你亲自点添加才会进热词。</aside>
-</section>
-
-<section id="boundary" class="light foot">
-<h2 class="h2">默认不收集，先脱敏再上传<span class="en" lang="en">Nothing collected by default; redact before upload</span></h2>
-<p class="leadl">所有来源出厂关闭，没经确认数据不出本机</p>
-<div class="row grow" style="gap:48px;align-items:center">
-<div class="col" style="width:640px;flex:none;gap:26px">
-<div class="row inl" style="--i:2"><div class="icsl"><svg aria-label="开关" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#0f0f0f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="22" height="14" rx="7"/><circle cx="8" cy="12" r="3"/></svg></div><p style="font-size:28px;line-height:1.35">五类输入来源默认关闭，逐项手动开启</p></div>
-<div class="row inl" style="--i:3"><div class="icsl"><svg aria-label="钥匙" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#0f0f0f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg></div><p style="font-size:28px;line-height:1.35">保存前先在本地脱敏密钥，只保留命中计数</p></div>
-<div class="row inl" style="--i:4"><div class="icsl"><svg aria-label="服务器" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#0f0f0f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></svg></div><p style="font-size:28px;line-height:1.35">连接远程网关需弹窗确认，按来源勾选范围</p></div>
-<div class="row inl" style="--i:5"><div class="icsl"><svg aria-label="隐藏" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#0f0f0f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M2 2l20 20"/></svg></div><p style="font-size:28px;line-height:1.35">屏幕截图不保存，Agent 会话只读访问</p></div>
-</div>
-<div data-scene="boundary" style="position:absolute;left:800px;top:300px;width:1000px;height:660px"></div>
-</div>
-<div class="foot-row"><p class="foot-ll">PowerContext · muShenzhen</p><p class="foot-rl pg"></p></div>
-<aside>隐私这块我们踩过底线：Arion 五个来源出厂默认全关，我自己也只开了听写和选中文本。任何内容保存前先在本机跑脱敏——比如剪贴板里不小心带了 API key、Bearer token 或者 JWT，进库前直接抹成 redacted，只留一个命中计数。想连远程网关，必须弹窗让你确认数据会离开本机，而且按来源逐项勾选允许发什么，没勾之前全部留在本机。</aside>
-</section>
-
-<section id="pr" class="foot">
-<h2 class="h2">给 PowerContext 提 PR 的几点经验<span class="en" lang="en">Lessons from contributing to PowerContext</span></h2>
-<p class="lead">守住仓库规范、中英文文档同步，并在真实环境跑通<span class="en" lang="en">Follow the repo's conventions, keep Chinese and English docs in sync, test in a real environment</span></p>
-<div class="row grow" style="gap:48px;align-items:center">
-<div class="col" style="width:680px;flex:none;gap:26px">
-<div class="row inl" style="--i:2"><div class="ics"><svg aria-label="规则" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#59a0ff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><p style="font-size:28px;line-height:1.35">先读 AGENTS.md，让 Coding Agent 按统一规范写代码</p></div>
-<div class="row inl" style="--i:3"><div class="ics"><svg aria-label="双语" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#59a0ff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg></div><p style="font-size:28px;line-height:1.35">中英文文档同步修改，保持内容一致</p></div>
-<div class="row inl" style="--i:4"><div class="ics"><svg aria-label="测试" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#59a0ff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6"/><path d="M10 2v7.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V2"/><path d="M7 16h10"/></svg></div><p style="font-size:28px;line-height:1.35">测试覆盖外部可观察行为，修 bug 附带回归用例</p></div>
-<div class="row inl" style="--i:5"><div class="ics"><svg aria-label="验证" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#59a0ff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><p style="font-size:28px;line-height:1.35">写清实测与 Mock 范围，附上 AI 使用声明</p></div>
-</div>
-<div data-scene="pr" style="position:absolute;left:800px;top:404px;width:1000px;height:556px"></div>
-</div>
-<div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
+<div data-scene="pr" style="position:absolute;left:790px;top:90px;width:1090px;height:900px"></div>
 <aside>最后顺手分享几个我给 PowerContext 提 PR 摸出的习惯。第一，仓库用 AGENTS.md 统一管住所有 Coding Agent，动手前先让它读一遍。第二，中英文文档必须同步改、逐句对齐。第三，写测试只测外部行为，修 bug 一定要补回归，别为了刷覆盖率瞎写。第四，提 PR 时要老实写清楚哪部分是真实宿主跑通的、哪部分是 Mock 的，再附上验证命令和 AI 使用声明。我们在 GitHub、飞书群和 Discord 都活跃，欢迎来一起写。</aside>
 </section>
 
@@ -361,6 +358,6 @@
 <div id="progress"></div>
 <div id="notes"><span class="pos"></span><p class="txt"></p></div>
 <div id="presenter"><div class="clock">00:00</div><div class="now"></div><div class="body"></div><div class="next"></div></div>
-<script type="module" src="v1796979701/js/deck.js"></script>
+<script type="module" src="v1796983513/js/deck.js"></script>
 </body>
 </html>
