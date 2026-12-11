@@ -32,6 +32,7 @@ import { SlideGrid, SlidePreview } from '@features/preview-slides';
 import { deviceName, useRemoteClient, type ClientPhase } from '@features/remote-control';
 import { interpolate } from '@shared/i18n';
 import type { RemoteMessages } from '../model/copy';
+import { SpeakerNotes } from './SpeakerNotes';
 
 interface Props {
   messages: RemoteMessages;
@@ -105,7 +106,7 @@ export function TalkRemote({ messages: m }: Props) {
   useWakeLock(client.phase === 'ready');
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+    <div className="mx-auto flex h-dvh w-full max-w-6xl flex-col px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))]">
       {client.phase === 'ready' && client.deck ? (
         <Controller client={client} deck={client.deck} m={m} />
       ) : (
@@ -247,63 +248,87 @@ function Controller({ client, deck, m }: { client: Client; deck: NonNullable<Cli
         </span>
       </header>
 
-      <main className="grid flex-1 grid-rows-[auto_auto_minmax(10rem,1fr)_auto] gap-3 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:grid-rows-[auto_auto_1fr] landscape:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] landscape:grid-rows-[auto_auto_1fr]">
-        <div
-          className="touch-pan-y md:col-start-1 landscape:col-start-1"
-          onPointerDown={onSwipeStart}
-          onPointerUp={onSwipeEnd}
-          onPointerCancel={() => (swipe.current = null)}
-        >
-          <SlidePreview deck={deck} index={index} className="rounded-2xl ring-1 ring-border">
-            <InkSurface
-              tool={tool === 'navigate' ? null : tool}
-              color={inkColor(color)}
-              slide={index}
-              size={deck.size}
-              strokes={strokes}
-              onStrokes={(at, list) => setStrokes((current) => new Map(current).set(at, list))}
-              onInk={ink}
-            />
-          </SlidePreview>
-        </div>
+      <main className="flex min-h-0 flex-1 flex-col gap-3 wide:grid wide:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="contents wide:flex wide:min-h-0 wide:flex-col wide:gap-3 wide:overflow-y-auto">
+          <div
+            className="relative order-1 shrink-0 touch-pan-y"
+            onPointerDown={onSwipeStart}
+            onPointerUp={onSwipeEnd}
+            onPointerCancel={() => (swipe.current = null)}
+          >
+            <SlidePreview deck={deck} index={index} className="rounded-2xl ring-1 ring-border">
+              <InkSurface
+                tool={tool === 'navigate' ? null : tool}
+                color={inkColor(color)}
+                slide={index}
+                size={deck.size}
+                strokes={strokes}
+                onStrokes={(at, list) => setStrokes((current) => new Map(current).set(at, list))}
+                onInk={ink}
+              />
+            </SlidePreview>
+            {tool === 'pen' ? (
+              <IconButton size="sm" label={m['talkRemote.clear']} onClick={clearInk} className="absolute top-2 right-2 z-10">
+                <Eraser aria-hidden />
+              </IconButton>
+            ) : null}
+          </div>
 
-        <div className="flex flex-wrap items-center gap-2 md:col-start-1 landscape:col-start-1">
-          <Segmented<Tool>
-            label={m['talkRemote.tool']}
-            iconOnly
-            value={tool}
-            onValueChange={setTool}
-            options={[
-              { value: 'navigate', label: m['talkRemote.navigate'], icon: <Hand aria-hidden /> },
-              { value: 'laser', label: m['talkRemote.laser'], icon: <Zap aria-hidden /> },
-              { value: 'pen', label: m['talkRemote.pen'], icon: <PenLine aria-hidden /> },
-            ]}
-          />
-          {tool !== 'navigate' ? (
-            <Segmented<InkToken>
-              label={m['talkRemote.color']}
+          <div className="order-2 flex shrink-0 items-center gap-2">
+            <Segmented<Tool>
+              label={m['talkRemote.tool']}
               iconOnly
-              value={color}
-              onValueChange={setColor}
-              options={INK_TOKENS.map((token) => ({
-                value: token,
-                label: m[SWATCH_NAME[token]],
-                icon: <span aria-hidden className={`size-3.5 rounded-full ${SWATCH[token]}`} />,
-              }))}
+              value={tool}
+              onValueChange={setTool}
+              options={[
+                { value: 'navigate', label: m['talkRemote.navigate'], icon: <Hand aria-hidden /> },
+                { value: 'laser', label: m['talkRemote.laser'], icon: <Zap aria-hidden /> },
+                { value: 'pen', label: m['talkRemote.pen'], icon: <PenLine aria-hidden /> },
+              ]}
             />
-          ) : null}
-          {tool === 'pen' ? (
-            <IconButton label={m['talkRemote.clear']} onClick={clearInk}>
-              <Eraser aria-hidden />
-            </IconButton>
-          ) : null}
+            {tool !== 'navigate' ? (
+              <Segmented<InkToken>
+                label={m['talkRemote.color']}
+                iconOnly
+                value={color}
+                onValueChange={setColor}
+                options={INK_TOKENS.map((token) => ({
+                  value: token,
+                  label: m[SWATCH_NAME[token]],
+                  icon: <span aria-hidden className={`size-3.5 rounded-full ${SWATCH[token]}`} />,
+                }))}
+              />
+            ) : null}
+          </div>
+
+          <div className="order-4 flex shrink-0 flex-col gap-3 wide:mt-auto">
+            <div className="flex items-center gap-3">
+              {next ? (
+                <SlidePreview deck={deck} index={index + 1} className="w-28 shrink-0 rounded-lg ring-1 ring-border sm:w-36" />
+              ) : null}
+              <p className="min-w-0 text-sm">
+                <span className="block text-muted-foreground">{next ? m['talkRemote.upNext'] : m['talkRemote.end']}</span>
+                {next ? <span className="line-clamp-2 text-foreground">{next.title}</span> : null}
+              </p>
+            </div>
+            <div className="grid grid-cols-[1fr_2fr] gap-3">
+              <Button variant="secondary" size="lg" disabled={!live} onClick={() => move(-1)}>
+                <ChevronLeft aria-hidden />
+                {m['talkRemote.previous']}
+              </Button>
+              <Button size="lg" disabled={!live} onClick={() => move(1)}>
+                {m['talkRemote.next']}
+                <ChevronRight aria-hidden />
+              </Button>
+            </div>
+          </div>
         </div>
 
         <section
           aria-label={m['talkRemote.notes']}
-          className="flex min-h-0 flex-col rounded-3xl border border-border bg-card md:col-start-2 md:row-span-2 md:row-start-1 landscape:col-start-2 landscape:row-span-2 landscape:row-start-1"
+          className="order-3 flex min-h-32 flex-1 flex-col rounded-3xl border border-border bg-card wide:min-h-0"
         >
-          <div className="flex items-center justify-between gap-2 px-5 pt-3">
+          <div className="flex shrink-0 items-center justify-between gap-2 px-5 pt-3">
             <h2 className="text-sm font-medium text-muted-foreground">{m['talkRemote.notes']}</h2>
             <span className="inline-flex gap-1">
               <IconButton variant="ghost" size="sm" label={m['talkRemote.smaller']} disabled={noteSize === 0} onClick={() => sizeNotes(-1)}>
@@ -320,32 +345,8 @@ function Controller({ client, deck, m }: { client: Client; deck: NonNullable<Cli
               </IconButton>
             </span>
           </div>
-          <div className={`min-h-0 flex-1 overflow-y-auto px-5 pt-2 pb-5 leading-relaxed whitespace-pre-line text-foreground ${NOTE_SIZES[noteSize]}`}>
-            {slide?.notes || <span className="text-muted-foreground">{m['talkRemote.noNotes']}</span>}
-          </div>
+          <SpeakerNotes key={index} notes={slide?.notes ?? ''} empty={m['talkRemote.noNotes']} className={NOTE_SIZES[noteSize]} />
         </section>
-
-        <div className="flex flex-col gap-3 md:col-start-1 landscape:col-start-1">
-          <div className="flex items-center gap-3">
-            {next ? (
-              <SlidePreview deck={deck} index={index + 1} className="w-28 shrink-0 rounded-lg ring-1 ring-border sm:w-36" />
-            ) : null}
-            <p className="min-w-0 text-sm">
-              <span className="block text-muted-foreground">{next ? m['talkRemote.upNext'] : m['talkRemote.end']}</span>
-              {next ? <span className="line-clamp-2 text-foreground">{next.title}</span> : null}
-            </p>
-          </div>
-          <div className="grid grid-cols-[1fr_2fr] gap-3">
-            <Button variant="secondary" size="lg" disabled={!live} onClick={() => move(-1)}>
-              <ChevronLeft aria-hidden />
-              {m['talkRemote.previous']}
-            </Button>
-            <Button size="lg" disabled={!live} onClick={() => move(1)}>
-              {m['talkRemote.next']}
-              <ChevronRight aria-hidden />
-            </Button>
-          </div>
-        </div>
       </main>
 
       <Drawer open={slidesOpen} onOpenChange={setSlidesOpen}>

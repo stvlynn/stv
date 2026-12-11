@@ -35,6 +35,10 @@ export interface DeckHost {
   run(action: DeckActionKey): void;
   on(type: 'slide', fn: (index: number) => void): () => void;
   on(type: 'view', fn: (view: ConsoleView | null) => void): () => void;
+  /** Fires once the deck has drawn its stills, with how many it drew. */
+  on(type: 'stills', fn: (count: number) => void): () => void;
+  /** Slide `index` at its finished frame, when the deck draws its content with script. */
+  still(index: number): Element | null;
   view(): ConsoleView | null;
   open(view?: ConsoleView): void;
   close(): void;

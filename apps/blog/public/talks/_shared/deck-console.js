@@ -22,6 +22,7 @@
  *       reducedMotion: { get, set },
  *     },
  *     actions: { presenter: () => {}, replay: () => {} }, // optional
+ *     still: async (slide) => element | null,              // optional
  *   });
  *   // after every slide change:
  *   deckConsole.changed();
@@ -31,6 +32,11 @@
  * when the deck loads, before the console has ever opened. While a remote
  * control session is active the frame is restored on reload, hidden, so
  * the phone stays connected.
+ *
+ * `still` is for slides whose content a script draws (demo scenes): it
+ * returns a detached copy of the slide at its finished frame, or null when
+ * the markup alone shows it. The module asks for every slide once, one at a
+ * time, after the deck loads, and previews use those copies.
  */
 
 const OPTION_KEYS = ['notes', 'progress', 'clickToAdvance', 'reducedMotion', 'hideCursor'];
@@ -64,7 +70,8 @@ export function mountDeckConsole(adapter) {
 
   if (!STRINGS[adapter.locale]) throw new TypeError(`mountDeckConsole: \`locale\` must be one of ${Object.keys(STRINGS).join(', ')}`);
   const { locale } = adapter;
-  const listeners = { slide: new Set(), view: new Set() };
+  const listeners = { slide: new Set(), view: new Set(), stills: new Set() };
+  const stills = new Map();
   const emit = (type, value) => listeners[type].forEach((fn) => fn(value));
 
   const options = { ...adapter.options, hideCursor: cursorOption() };
@@ -99,7 +106,9 @@ export function mountDeckConsole(adapter) {
       if (typeof fn !== 'function') throw new Error(`deck console: no action "${action}"`);
       fn();
     },
-    /** `slide` fires with the new index, `view` with the open view or null. */
+    /** The slide at its finished frame, when the deck drew one (see `still`). */
+    still: (i) => stills.get(i) ?? null,
+    /** `slide` fires with the new index, `view` with the open view or null, `stills` when the stills are ready. */
     on(type, fn) {
       listeners[type].add(fn);
       return () => listeners[type].delete(fn);
@@ -166,6 +175,18 @@ export function mountDeckConsole(adapter) {
   });
 
   if (sessionStorage.getItem(KEEP_KEY) === '1') ensureFrame();
+
+  if (typeof adapter.still === 'function') {
+    const drawStills = async () => {
+      for (const [i, slide] of adapter.slides.entries()) {
+        const copy = await adapter.still(slide);
+        if (copy) stills.set(i, copy);
+      }
+      emit('stills', stills.size);
+    };
+    const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 1000));
+    idle(() => drawStills().catch((error) => console.error('deck console: stills', error)));
+  }
 
   return { changed: () => emit('slide', adapter.index()) };
 }

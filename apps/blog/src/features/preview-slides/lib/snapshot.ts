@@ -27,17 +27,35 @@ export function slideTitle(slide: Element, lang: string): string {
   return collapse(copy.textContent ?? '') || slide.id;
 }
 
-/** Speaker notes: paragraphs of the slide's `aside`, separated by blank lines. */
+/** Removes the indent every line of `text` shares, so Markdown written inside an indented `aside` keeps its structure. */
+export function dedent(text: string): string {
+  const lines = text.replace(/\t/g, '  ').split('\n');
+  const indents = lines.filter((line) => line.trim()).map((line) => line.length - line.trimStart().length);
+  const cut = indents.length ? Math.min(...indents) : 0;
+  return lines.map((line) => line.slice(cut).trimEnd()).join('\n').trim();
+}
+
+/**
+ * Speaker notes, as Markdown. An `aside` of plain text is taken as written
+ * (so it may be Markdown); one of paragraphs and list items becomes
+ * paragraphs and bullets.
+ */
 export function slideNotes(slide: Element): string {
   const aside = slide.querySelector('aside');
   if (!aside) return '';
   const blocks = [...aside.querySelectorAll('p, li')];
-  if (blocks.length === 0) return collapse(aside.textContent ?? '');
-  return blocks.map((block) => collapse(block.textContent ?? '')).filter(Boolean).join('\n\n');
+  if (blocks.length === 0) return dedent(aside.textContent ?? '');
+  return blocks
+    .map((block) => {
+      const text = collapse(block.textContent ?? '');
+      return text && block.localName === 'li' ? `- ${text}` : text;
+    })
+    .filter(Boolean)
+    .join('\n\n');
 }
 
-function snapshotSlide(slide: Element, lang: string): SlideSnapshot {
-  const copy = slide.cloneNode(true) as Element;
+function snapshotSlide(slide: Element, still: Element | null, lang: string): SlideSnapshot {
+  const copy = (still ?? slide).cloneNode(true) as Element;
   copy.querySelectorAll('aside').forEach((aside) => aside.remove());
   copy.classList.remove(LEAVING_CLASS);
   copy.classList.add(SHOWN_CLASS);
@@ -54,7 +72,7 @@ export function snapshotDeck(host: DeckHost): DeckSnapshot {
     stylesheets: [...doc.querySelectorAll<HTMLLinkElement>('link[rel~="stylesheet"]')].map((link) => link.href),
     stage: { tag: host.stage.localName, id: host.stage.id, className: host.stage.getAttribute('class') ?? '' },
     size: host.size,
-    slides: host.slides.map((slide) => snapshotSlide(slide, lang)),
+    slides: host.slides.map((slide, i) => snapshotSlide(slide, host.still(i), lang)),
     editions: [...doc.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')].map((link) => ({
       lang: link.hreflang,
       href: link.href,

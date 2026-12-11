@@ -67,6 +67,7 @@ function Console({ host, messages: m, locale, remotePath }: Props & { host: Deck
 
   useEffect(() => {
     const offSlide = host.on('slide', setIndex);
+    const offStills = host.on('stills', () => setDeck(snapshotDeck(host)));
     const offView = host.on('view', (next) => {
       setView(next);
       if (next) {
@@ -84,6 +85,7 @@ function Console({ host, messages: m, locale, remotePath }: Props & { host: Deck
     });
     return () => {
       offSlide();
+      offStills();
       offView();
     };
   }, [host, startPairing, stopPairing]);

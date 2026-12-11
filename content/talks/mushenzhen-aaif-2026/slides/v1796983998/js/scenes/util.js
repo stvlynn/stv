@@ -4,6 +4,8 @@ import { Stage } from "../stage.js";
 export function scene(opts, fn) {
   return (host, ctx) => {
     const st = new Stage(host, opts);
+    /* a still (the console's slide preview) plays straight to its last frame, whatever the deck's motion setting */
+    if (ctx?.still) st.fast = true;
     const ctl = { stop: () => st.stop(), stage: st };
     Promise.resolve()
       .then(() => fn(st, ctx, ctl))

@@ -175,7 +175,7 @@ export class Stage {
 
   run(dur, step) {
     if (!this.alive) return new Promise(() => {});
-    if (window.STAGE_FAST) {
+    if (window.STAGE_FAST || this.fast) {
       step?.(1, 16);
       return Promise.resolve();
     }

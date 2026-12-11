@@ -88,6 +88,8 @@ export function useRemoteHost({ host, remotePath, snapshot, onInk }: Options) {
   useEffect(() => {
     if (!session) return;
     host.keepAlive(true);
+    let welcomed = false;
+    const welcome = () => channel.send({ type: 'welcome', deck: callbacks.current.snapshot(), index: host.index() });
     const channel: HostChannel = new RemoteChannel('host', session.room, session.key, {
       status: setStatus,
       peer: setPresent,
@@ -98,7 +100,8 @@ export function useRemoteHost({ host, remotePath, snapshot, onInk }: Options) {
               channel.send({ type: 'rejected' });
               return;
             }
-            channel.send({ type: 'welcome', deck: callbacks.current.snapshot(), index: host.index() });
+            welcome();
+            welcomed = true;
             channel.startDirect();
             return;
           case 'go':
@@ -120,8 +123,13 @@ export function useRemoteHost({ host, remotePath, snapshot, onInk }: Options) {
     });
     sessionChannel.current = channel;
     const offSlide = host.on('slide', (index) => channel.send({ type: 'state', index }));
+    // The deck finished drawing its scenes' stills: the remote's previews get them too.
+    const offStills = host.on('stills', () => {
+      if (welcomed) welcome();
+    });
     return () => {
       offSlide();
+      offStills();
       channel.close();
       sessionChannel.current = null;
       setPresent(false);

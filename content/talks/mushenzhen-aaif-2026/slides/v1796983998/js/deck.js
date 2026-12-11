@@ -193,6 +193,29 @@ if (presenter) {
 
 /* ---------- shared console: Esc overview, settings, phone remote ---------- */
 
+/* How long a still's scenes get to settle; most finish in a few frames, the hand-timed ones keep their first beats. */
+const STILL_MS = 1500;
+
+/* A slide with scenes, played offscreen to its finished frame, for the console's previews. */
+async function still(slide) {
+  const hosts = slide.querySelectorAll("[data-scene]");
+  if (hosts.length === 0) return null;
+  const copy = slide.cloneNode(true);
+  copy.removeAttribute("id");
+  copy.classList.remove("leaving");
+  copy.classList.add("active");
+  copy.inert = true;
+  Object.assign(copy.style, { visibility: "hidden", pointerEvents: "none", zIndex: "-1" });
+  deck.append(copy);
+  const controls = [...copy.querySelectorAll("[data-scene]")].map((host) => SCENES[host.dataset.scene]?.(host, { slide: copy, still: true }));
+  await new Promise((resolve) => setTimeout(resolve, STILL_MS));
+  controls.forEach((ctl) => ctl?.stop?.());
+  copy.remove();
+  copy.inert = false;
+  for (const name of ["visibility", "pointer-events", "z-index"]) copy.style.removeProperty(name);
+  return copy;
+}
+
 const deckConsole = presenter
   ? null
   : mountDeckConsole({
@@ -210,6 +233,7 @@ const deckConsole = presenter
         reducedMotion: { get: () => Boolean(window.STAGE_FAST), set: (on) => (window.STAGE_FAST = on) },
       },
       actions: { presenter: openPresenter, replay },
+      still,
     });
 
 window.deckGo = (n) => go(n - 1);

@@ -7,3 +7,6 @@
 @import "@stv/design/styles.css";
 
 @source "../../../node_modules/@astrafoundry/design/dist";
+
+/* The remote's two-column layout: an iPad, or any screen held sideways. */
+@custom-variant wide (@media (min-width: 48rem), (orientation: landscape));
