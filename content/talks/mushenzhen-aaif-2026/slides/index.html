@@ -37,7 +37,10 @@
 <p class="qrl" style="flex:1;display:flex;align-items:center">扫码 Star 仓库</p>
 </div>
 </div>
-<aside>大家好，我是 Steven。今天在 muShenzhen 聊一个写代码时天天遇到的麻烦：切一个工具，或者新开一个会话，昨晚定好的架构约束就丢了。结合我给 PowerContext 提 PR、接入 Magpie 模型网关，以及在自研的 Arion 输入法里做记忆门户的经验，今天我们看怎么把项目上下文放到会话之外共享。右下角有英文版幻灯片和项目仓库的二维码，大家可以按需扫码。</aside>
+<aside>- 先跟大家打个招呼，我是 Steven，平时做 AI 产品，业余给 **PowerContext** 写代码，也在打理 **Arion** 等几个独立工具
+- 今天聊一个每天写代码都会撞上的麻烦：**换个工具或者新开会话，昨晚刚定好的架构约束就丢了**
+- 整场会顺着一条真实工作流展开：用 **PowerContext** 把记忆放在会话之外，前端接 **Arion** 输入法采集，后端通过 **Magpie** 网关或 **MiniMax Code** 读回代码里
+- 右下角有**英文版幻灯片**和**项目仓库**二维码，可以先扫</aside>
 </section>
 
 <section id="speaker" style="align-items:center;justify-content:center;background:#0b0b0b">
@@ -60,7 +63,10 @@
 <div class="row" style="gap:40px"><div class="row" style="gap:12px"><svg aria-label="X" viewBox="0 0 24 24" width="24" height="24" fill="#b8b8b8"><g transform="translate(3 3) scale(0.75)"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></g></svg><p class="mono" style="font-size:26px;color:#b8b8b8">x.com/stv_lynn</p></div><div class="row" style="gap:12px"><svg aria-label="个人主页" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#b8b8b8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/></svg><p class="mono" style="font-size:26px;color:#b8b8b8">stv.pm</p></div></div>
 </div>
 </div>
-<aside>先做个简单介绍。我在深圳南山一家科技公司做 AI 产品经理，业余时间给 PowerContext 贡献代码。平时写东西对工程细节和交互质感要求比较高，尽量避开拼凑出来的粗糙方案。下班后在打理独立工作室 AstraFoundry，主做跨平台输入法 Arion，还有 Lyra 和 Telo 几个小工具。今天分享的坑和解法，全都来自我用多个 Coding Agent 协作开发这些项目时的真实经历。</aside>
+<aside>- 我在深圳南山一家科技公司做 AI 产品经理，业余时间给 **PowerContext** 贡献代码
+- 平时做东西比较较真工程细节和交互质感，尽量避开拼凑出来的方案
+- 下班后在打理独立工作室 **AstraFoundry**，目前在磨跨平台输入法 **Arion**，还有 **Lyra** 和 **Telo**
+- 今天分享的所有做法和踩坑，都来自我用多个 Coding Agent 协作写这些项目时的真实记录</aside>
 </section>
 
 <section id="hook" class="foot" style="justify-content:center">
@@ -73,7 +79,11 @@
 </div>
 <div data-scene="hook" style="position:absolute;left:800px;top:90px;width:1020px;height:860px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>正式展开前先问大家一个问题。周一晚上我在 Claude Code 里把边界定得很清楚：Arion 的记忆门户只负责采集，长期记忆交给 PowerContext。周三换到 Codex 新开会话，让它加一个记忆模块，它转头就准备在 Arion 内部建一套独立的 SQLite 记忆库，把周一的约束忘得一干二净。遇到过类似情况的朋友可以举个手。工具越换越多，大量的精力其实耗在反复交代同一套背景上。</aside>
+<aside>> 先举个手：**同时订阅了好几个 Agent Plan 的朋友**，平时一个 Agent 到限额了，你们是怎么让另一个 Agent 接着干活的？
+
+- 用 **Magpie** 做网关路由确实是个好思路，能把请求无缝切到另一家模型
+- 我以前自己常干的一件事，是让新 Agent _直接去检索另一个 Agent 的对话 session_，顺着它干到一半的活继续写；结果等原 Agent **额度恢复**，切回来又得重新交代一遍现在干到哪了
+- 就像画面里这样：周一跟 `Claude Code` 定好只做采集，周三换 `Codex` 开新会话，它照样准备自己在项目里另建一套记忆库</aside>
 </section>
 
 <section id="window" class="foot">
@@ -81,7 +91,10 @@
 <p class="lead">报错和日志越堆越多，最关键那条很快被淹没<span class="en" lang="en">As errors and logs pile up, the one line that matters gets buried</span></p>
 <div data-scene="tunnel" style="position:absolute;left:128px;top:320px;width:1664px;height:600px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>有人会想，现在上下文窗口已经给到 1M，把历史全塞进去就够了吗。实际跑下来，长对话照样容易遗忘。屏幕正前方这张蓝卡是周一定下的约束，后面每修一轮 bug，测试报错、代码 diff 和否决过的方案一层层堆进来，蓝卡就被推到了对话深处。右上角用量逼近 1M 时，这条规则依然留在窗口里，模型注意力却早被后面的噪音带偏了，这就是 Context Rot。单纯拉大窗口，依然很难守住关键约束。</aside>
+<aside>- 有人会问，现在窗口都给到 `1M` 了，把历史全塞进去就够了吗？
+- 看屏幕这条 `1M` 进度条：周一那张蓝卡规则还在窗口里，但后面每修一次 bug，报错日志、代码 diff 和否决过的旧方案一层层堆进来，蓝卡就被推到了对话深处
+- 到了后半程，模型注意力早被近期的报错噪音带偏了，这就是 **Context Rot**
+- **单纯拉长窗口，依然很难守住前置约束**</aside>
 </section>
 
 <section id="islands" class="foot">
@@ -89,7 +102,9 @@
 <p class="lead">语音、群聊、终端、文档、剪贴板，全靠人肉复制粘贴<span class="en" lang="en">Voice, group chats, terminals, docs, clipboard: all copied by hand</span></p>
 <div data-scene="islands" style="position:absolute;left:128px;top:300px;width:1664px;height:620px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>就算单个窗口够装，日常工作也天然拆在五六个地方。语音备忘录里记了一段想法，飞书群里刚敲定接口格式，终端里躺着测试报错，浏览器开着接口文档，剪贴板里还留着堆栈信息。这些上下文各自锁在对应的应用里，每次切换窗口，都要靠人手一遍遍复制粘贴过去。</aside>
+<aside>- 就算单个窗口装得下，我们每天干活本来也拆在五六个工具里
+- 语音备忘录里记了一段思路，飞书群里刚敲定接口，终端里躺着测试报错，浏览器开着文档，剪贴板里还留着堆栈
+- 这些信息全锁在各自的应用里，每次切换窗口，全靠自己**一遍遍复制粘贴**过去</aside>
 </section>
 
 <section id="section-arch" class="sec" data-transition="fade">
@@ -100,7 +115,9 @@
 <p class="sec-no rise" style="--i:2">01</p>
 <h1 class="h1 rise" style="--i:3">独立的记忆层<span class="en" lang="en">A standalone memory layer</span></h1>
 <p class="lead rise" style="--i:4;color:#e8e8e8;width:1100px">用开源的 PowerContext，把项目约定留在会话之外<span class="en" lang="en">Keep project conventions outside the session with open-source PowerContext</span></p>
-<aside>看清这两个痛点之后，第一部分聊解法。要让上下文跨工具流转，第一步是把它迁出单个聊天会话，存进一个独立、可共享的记忆层。我用的是 Apache 2.0 协议开源的 oceanbase/powercontext。它把零散的对话、文档和任务整理成可检索、可更新、能追溯源头的数据，再通过 HTTP、MCP、Python SDK 或原生插件，按需交给任意客户端读取。</aside>
+<aside>- 看完这两个痛点，第一部分先看怎么把上下文**迁出单个聊天会话**，放到一个独立、共享的地方
+- 我用的是 Apache 2.0 开源的 `oceanbase/powercontext`
+- 它能把零散的对话、文档和任务存成_可检索、可更新、能追溯源头_的数据，再通过 `HTTP`、`MCP`、Python SDK 或原生插件，随时交给任意客户端读取</aside>
 </section>
 
 <section id="case" class="foot">
@@ -108,7 +125,9 @@
 <p class="lead">周一 Claude Code 定架构 → 周三 Codex 写 outbox → 周五 MiniMax Code 补测试<span class="en" lang="en">Mon: Claude Code sets the architecture → Wed: Codex writes the outbox → Fri: MiniMax Code adds tests</span></p>
 <div data-scene="caseWeek" style="position:absolute;left:128px;top:300px;width:1664px;height:660px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>先看一个实际开发中的一周。我在写 Arion 的记忆门户时，周一用 Claude Code 确定架构，约定采集与存储分离；周三切到 Codex 写 outbox 投递逻辑；周五换 MiniMax Code 补重试测试。过去每换一个工具，都要把周一的决定重新喂一遍，少说一句模型就按自己的猜测另起炉灶。接入 PowerContext 之后，三个工具绑定同一个 Scope，周三和周五可以直接读出周一的约束，还能带上原始引用。下面用三页快速过一遍配置流程。</aside>
+<aside>- 看一个真实开发中的一周：周一 `Claude Code` 定采集架构，周三 `Codex` 写 outbox 投递，周五 `MiniMax Code` 补重试测试
+- 以前每换一个工具，都要把周一的决定重新交代一遍；少说一句，模型就按自己的猜测另写一套
+- 接上 **PowerContext** 之后，三个工具绑定同一个 `Scope`（项目的记忆边界），_周三和周五直接就能带着引用读出周一的约束_</aside>
 </section>
 
 <section id="setup-install" class="foot" style="justify-content:center">
@@ -124,7 +143,9 @@
 </div>
 <div data-scene="setupInstall" style="position:absolute;left:780px;top:100px;width:1040px;height:860px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>第一步是安装和启动。先用一条脚本装好 CLI，接着运行 config init 进入交互向导。存储选 SQLite 就能直接开跑，部署选本机，填好模型 API 和常用的 Agent。运行 service install 把它注册成后台服务，关掉终端也能持续运行。看到控制台输出 ready，本地的 Dashboard 就可以打开了。</aside>
+<aside>- 第一步先把服务装好跑起来：一键脚本装完 CLI，运行 `powercontext config init` 进入交互向导
+- 存储选 `SQLite` 就能直接开跑，部署选本机，再填好模型 API 和要接的 Agent
+- 跑一句 `powercontext service install` 挂成后台服务，关掉终端照样跑；看到 `ready` 就能打开 **Dashboard**</aside>
 </section>
 
 <section id="setup-connect" class="foot" style="justify-content:center">
@@ -140,7 +161,9 @@
 </div>
 <div data-scene="setupConnect" style="position:absolute;left:760px;top:100px;width:1060px;height:860px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>第二步是把编码工具接入进来。先给项目建一个 Scope，作用相当于项目的记忆隔离空间，指向同一个 Scope 的工具就可以共享记忆。接着两条 setup 命令分别配置好 Codex 和 MiniMax Code，再跑一遍 doctor 检查插件、Hook 和服务连通性。首次打开 Codex 时，在 /hooks 里点一下信任，接入就完成了。</aside>
+<aside>- 第二步把工具接进来：先用 `powercontext scope create` 建一个 `Scope`，让指向同一个项目的工具共用这份记忆
+- 接着跑 `setup codex` 和 `setup minimax` 配好插件与 Hook，再用 `doctor` 检查一遍链路连通性
+- 首次打开 `Codex` 时，记得进 `/hooks` 点一下 **信任**，接入就完成了</aside>
 </section>
 
 <section id="setup-use" class="foot">
@@ -152,7 +175,9 @@
 </div>
 <div data-scene="setupUse" style="position:absolute;left:128px;top:336px;width:1664px;height:624px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>日常使用只需要自然语言。周一在 Codex 里直接让它把这条架构决定存进 PowerContext，工具会返回一个引用编号；切到 Dashboard 点开这条记录，能溯源到当时的会话和版本号。周五换到 MiniMax Code，新会话里直接查询，就能带出同一个引用。如果开发做到一半要换人或切工具，说一句交接当前工作，它还会把已验证进度和下一步计划打包成一份 Handoff。</aside>
+<aside>- 日常用起来很简单：周一在 `Codex` 里直接用自然语言让它存下这条架构决定，工具会返回一个引用编号（比如 `mem_4c1e`）
+- 到 **Dashboard** 点开这条记录，能直接溯源到当时的那次会话和具体 `rev` 版本
+- 周五换到 `MiniMax Code`，新会话里一查就能带出同一个引用；做到一半要换人或切工具，说一句**交接当前工作**，它会把已验证进度和下一步打包成一份 `Handoff`</aside>
 </section>
 
 <section id="demo-try" class="foot" style="flex-direction:row;align-items:center;gap:120px">
@@ -166,12 +191,12 @@
 </div>
 <div class="focus qr pop" style="--i:5;padding:36px;gap:18px"><img src="assets/qr-grok.png" alt="在 Grok Bot 中打开演示提示词的二维码" style="width:400px;height:400px;object-fit:contain"><p class="qrl" style="font-size:28px">Grok Bot</p></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>现场用五分钟，让大家用手机看到两个 Agent 共用一份记忆。
+<aside>> 现场 5 分钟：大家用手机就能看到两个 Agent 怎样共用一份记忆
 
-- 0:00–0:30 先说一句：记忆放在 PowerContext Server 上，不在某一个 Agent 的对话框里。第一个 Agent 部署服务并写下一个秘密数字，第二个 Agent 只拿到接入信息，要把这个数字读出来。
-- 0:30–2:30 请大家扫码。链接会打开 Grok Bot 并填好提示词，要自己点发送。它读取 powercontext-demo-skill，在云端 Sandbox 里装 PowerContext 1.6.2，用 hostc 开公网 HTTPS 地址，写入「秘密记忆」加六位数字，最后只回一段 Prompt B。
-- 等待时讲：Server 只监听 Sandbox 本机，公网请求只经过隧道，必须带一次性的 Bearer Token。
-- 没有 Grok 账号的人看我屏幕上这一份。部署失败就念出真实的报错，不让它编地址。</aside>
+- **0:00–0:30**：先说明一件事，记忆存在 **PowerContext Server** 上，脱离某一个 Agent 的对话框；第一个 Agent 写入一个六位秘密数字，第二个 Agent 只拿接入信息去查
+- **0:30–2:30**：请大家扫码打开 **Grok Bot** 点发送，它会读 `powercontext-demo-skill`，在云端 Sandbox 里装好 `1.6.2`，用 `hostc` 开公网 HTTPS，存进一条 `秘密记忆` 加六位数字，接着只回一段 **Prompt B**
+- 等待时补充：Server 只监听 Sandbox 本机，公网请求穿过隧道时必须带一次性 **Bearer Token**
+- 没有 Grok 登录的观众看大屏即可；如果部署报错直接念出真实错误，禁止模型编造地址</aside>
 </section>
 
 <section id="demo-check" class="foot">
@@ -193,10 +218,9 @@
 </dl>
 </div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>- 2:30–3:00 投影一份 Prompt B：有公网地址、Token、Scope ID 和 MCP URL，没有那个数字。
-- 3:00–4:30 把 Prompt B 发给第二个 Agent。它要能执行命令或注册远程 MCP，比如新开一个 Grok Bot 会话、WorkBuddy、Claude Code 或 Codex；普通的 ChatGPT 网页对话连不上任意地址。它调用 search_memory，或者 POST /v1/memory/search，报出六位数字和 artifact_id。
-- 4:30–5:00 对照两段对话：第一个 Agent 的回复和第二个 Agent 收到的 Prompt B 里都没有这个数字，它只存在 PowerContext 里，第二个 Agent 是自己查出来的。
-- 收尾：演示结束后请 Grok Bot 停掉这次的 Server 和隧道，屏幕上的 Token 就失效了。</aside>
+<aside>- **2:30–3:00**：投影展示一份 **Prompt B**，里面只有公网 URL、一次性 Token、`Scope ID` 和 `MCP URL`，**省略了那个六位数字**
+- **3:00–4:30**：把 Prompt B 发给第二个能调命令或远程 MCP 的 Agent（比如新开一个 Grok Bot、WorkBuddy、Claude Code 或 Codex；网页端纯聊天无法访问外部地址），让它调 `search_memory` 或 `POST /v1/memory/search`，报出六位数字和 `artifact_id`
+- **4:30–5:00**：对照两边对话，确认刚才写入的对话和 Prompt B 里都没有这个数字，第二个 Agent 是自己从 **PowerContext** 查出来的；演示结束让 Grok Bot 运行 `stop.sh` 停掉隧道、作废 Token</aside>
 </section>
 
 <section id="internals" class="foot">
@@ -204,14 +228,26 @@
 <p class="lead">把 PowerContext 想成一间图书馆：Source 是还书车，几种记忆分架摆放，每次请求现装一篮</p>
 <div data-scene="internals" style="position:absolute;left:128px;top:380px;width:1664px;height:596px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>前面三步看的是用法，这一页拆开内部机制。屏幕上的图用图书馆做了个简化示意，落到真实的数据链路其实很清楚，一共七步。第一二步是采集与留存：Hook 和 MCP 先把对话输入写入按 Scope 隔离的原始事件流 Source，这一步只做流水记录。第三四步是分层沉淀：配好生成模型后，系统会从中抽取原子记忆，或者由你显式写入；在此之上还有归纳标题和摘要的话题记忆，以及记录情境与教训的经验卡片，它们的后台定时任务默认处于关闭状态。第五步是两个旁路机制：每个 Scope 有一份 Markdown 画像快照，只在明确点名 profile 时加载；Dream 则是一个提案队列，没有配置模型时保持空置。第六步是按需组装：每次调用 prepare，系统从各层挑出匹配的条目，受限于 8000 字节预算拼成当轮上下文，已存的记忆条目保持原样。第七步是网关注入：prepare 成功返回后，网关才把这批上下文附在末尾用户消息之后，仅作用于当前这一轮对话。 每一步的动作停下后，放进或取出的那本书会拉到镜头前翻开，书页上是这个概念的定义和一个例子。按下一页，书合上回到原位，再进入下一步。</aside>
+<aside>> 屏幕用图书馆做个简化示意，拆到程序里其实是 **7 步数据链路**，下面一步步讲清楚这几个概念
+
+- **1. 采集**：Agent 触发 Hook、MCP、HTTP 或 SDK 发过来的内容，先原样收进来
+- **2. `Source`（原始证据流）**：每个 `Scope` 各有一条 `Source`，相当于这个项目的**原始日志流**。比如周一早上语音记下的_“投递失败按指数退避重试，上限一小时”_，这一步只负责把原始证据原样留底，提炼交给后面的步骤
+- **3. `Atomic Memory`（原子记忆）**：从 `Source` 里抽出来的独立条目，**一条只记一件事**（一个决定、一条约束、一个事实或下一步）。可以手动让 Agent 写，配好生成模型后也会自动抽取；每次修改都会留下新 `revision`，就像周三 Codex 读到的那条约束
+- **4. `Topic Memory` 与 `Experience`（话题记忆与经验）**：零散条目多了以后会整理成两种高阶记忆。**话题记忆**把同一件事的标题、摘要和来龙去脉串成一篇（比如“Arion 记忆门户”把采集和投递规则拢在一起）；**经验**专门记一次任务做完后的情境、做法和教训（比如“重试测试要覆盖一小时上限”），经验提案要先过审核，批准后才会参与召回
+- **5. `Profile` 与 `Dream`（画像与修订提案队列）**：**`Profile`** 存的是这个 `Scope` 稳定少变的长期背景和协作习惯（比如“提交信息用 Conventional Commits”），平时默认跳过，只在请求明确点名 `profile` 时才读；**`Dream`** 则是后台的修改起草员，依据新证据给标签、Profile 或原子记忆起草合并与修订提案（比如“把两条重复的重试约束合并”），放进审核队列，人确认前现有记忆保持原样
+- **6. `PreparedContext`（按需组装上下文）**：每次发请求前现拼一轮上下文：挑出匹配当前问题的有效记忆和已批准经验，加上点名的 `Profile` 与 `Topic`，排序后卡在默认 **8,000 字节**预算内裁剪，库里的原始记录保持原样
+- **7. `Gateway` 注入**：只有 `prepare` 成功返回，网关才把拼好的这批内容附在末尾用户消息后面，仅对当前这一轮有效，用完即散
+- _翻页提示_：每一步停下后，对应的书会拉到镜头前翻开展示定义和例子；按下一页合上再走下一步</aside>
 </section>
 
 <section id="number" class="blue foot">
 <h2 class="h2" style="color:#ffffff;font-size:56px">解出同样 16 题，总 Token 少了 32.57%<span class="en" lang="en">Same 16 tasks solved with 32.57% fewer tokens</span></h2>
 <div data-scene="bench" style="position:absolute;left:128px;top:230px;width:1664px;height:700px"></div>
 <div class="foot-row"><p class="foot-l" style="color:#ffffff">同一组 24 个 SWE-bench Pro 任务，两组都解出同样 16 个 · 数据来自 oceanbase/powercontext 公开基准</p><p class="foot-r pg" style="color:#ffffff"></p></div>
-<aside>下面直接看一组基准对照。PowerContext 仓库公开了 24 个 SWE-bench Pro 任务的评测结果：开启记忆与对照组都解出了同样的 16 题。打开网关模式并结合代码检索后，总 Token 消耗由 26.41M 降为 17.81M，整体省下接近三分之一，而且这已经把生成记忆花掉的 2.04M 算进去了。如果只看解题阶段，Token 降幅达到 40.3%，估算模型成本降了 15.42%。在另一轮对照里，主模型调用次数由 708 次降为 539 次。原因很直接：Agent 起手就能定位到对应文件和代码行，省去了 170 次无效试错。</aside>
+<aside>- 仓库公开了 **24 个 SWE-bench Pro 任务**的对照评测，开与关记忆两组都解出了同样的 **16 题**
+- 打开网关模式并结合代码检索后，总 Token 消耗由 `26.41M` 降为 `17.81M`（**少了 32.57%**），而且这已经算上了生成记忆花掉的 `2.04M`
+- 单看解题阶段，Token 少了 **40.30%**，估算模型成本降了 **15.42%**
+- 另一轮对照里，主模型调用由 `708` 次降为 `539` 次：Agent 起手就找对文件和代码行，_省去 170 次无效试错_</aside>
 </section>
 
 <section id="section-eco" class="sec" data-transition="fade">
@@ -222,7 +258,8 @@
 <p class="sec-no rise" style="--i:2">02</p>
 <h1 class="h1 rise" style="--i:3">接进日常工具<span class="en" lang="en">Plugged into everyday tools</span></h1>
 <p class="lead rise" style="--i:4;color:#e8e8e8;width:1100px">从输入法、模型网关到编码终端，共用同一份记忆<span class="en" lang="en">From the input method to the model gateway and the coding terminal, one shared memory</span></p>
-<aside>了解完记忆底座和实测数据，第二部分看怎么把它接进每天使用的工具链。光有一个后台记忆服务作用有限，写代码、记想法都发生在具体的客户端里。接下来沿着数据流走一遍：先看前端的 Arion 输入法怎样把口述内容变成安全记录，再看记忆网关如何连接 PowerContext，然后对比 MiniMax Code 和 Magpie 两种读取方式，收尾再把整条链路连起来跑一遍。</aside>
+<aside>- 第二部分看怎么把这套记忆接进每天用的工具链
+- 顺着数据走一遍：**Arion** 在端侧怎样把口述变成安全记录，通过网关写进 **PowerContext**，再看 **MiniMax Code** 和 **Magpie** 两种读法，收尾把整条链路连起来</aside>
 </section>
 
 <section id="hub" class="foot">
@@ -230,7 +267,9 @@
 <p class="lead">Arion 收集输入，PowerContext 管理记忆，编码工具随时读取<span class="en" lang="en">Arion collects input, PowerContext manages memory, coding tools read it anytime</span></p>
 <div data-scene="hub" style="position:absolute;left:128px;top:300px;width:1664px;height:640px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>整条链路都在这张图里。PowerContext 居中负责记忆抽取、Scope 隔离和按需召回。左侧的 Arion 输入法专注采集端，把语音听写、划词选区和剪贴板等输入在本地脱敏后送进来。右侧对接两类编码入口：MiniMax Code 通过原生 Skill 和 MCP 主动读写，Magpie 网关则拦在模型请求必经之路上自动补全上下文，让后面的 Claude Code、Codex 和 Gemini CLI 共同消费这一份记忆。</aside>
+<aside>- 整条链路看这张图：**PowerContext** 居中负责记忆抽取、Scope 隔离和按需召回
+- 左边的 **Arion** 输入法专心做采集，把语音听写、选区文字和剪贴板内容在本地脱敏后送进去
+- 右边两条消费路径：`MiniMax Code` 靠 Skill 和 MCP 主动读写；`Magpie` 网关拦在模型请求必经之路上自动补全上下文，让 `Claude Code`、`Codex` 和 `Gemini CLI` 共用这一份记忆</aside>
 </section>
 
 <section id="arion" style="padding:0px;flex-direction:row;gap:0px">
@@ -247,7 +286,9 @@
 </div>
 </div>
 <div data-scene="arion" style="position:absolute;left:790px;top:90px;width:1090px;height:900px"></div>
-<aside>先看数据入口，我自己开发的跨平台输入法 Arion，支持 macOS 和 Windows。它坚持本地优先，按住快捷键说话时调用本机的 Qwen3-ASR 做识别，音频全程留在本机处理。里面的记忆门户定位很克制，只做采集端：在端侧完成捕获、脱敏和加密保存，再转发给 PowerContext。屏幕里这句话说完松手，文字上屏的同时，记忆证据也顺手留存了。另外它内置了一个只读的 arion mcp，方便本机其他 Agent 随时检索这些记录。</aside>
+<aside>- 先看源头：跨平台输入法 **Arion**（macOS / Windows），走本地优先路线，按住快捷键说话时直接调用本机 `Qwen3-ASR`，音频全程留在本机处理
+- 里面的记忆门户定位很克制，只做采集端：在端侧完成捕获、脱敏和加密保存，再转发给 **PowerContext**
+- 演示里松手后文字上屏，证据记录同步存好；它还内置了只读的 `arion mcp`，方便本机其他 Agent 直接来查</aside>
 </section>
 
 <section id="latency" style="padding:0px;flex-direction:row;gap:0px">
@@ -262,7 +303,10 @@
 </div>
 </div>
 <div data-scene="latency" style="position:absolute;left:790px;top:90px;width:1090px;height:900px"></div>
-<aside>刚才那句话落进 PowerContext 之前，内部走了七步。按住快捷键开始录音时，后台的记忆任务会立刻让路并取消，确保听写响应优先。松手上屏时，只有实际写入目标输入框的文字才会生成记录，中间的预览和中途取消都会被过滤掉。每条记录附带来源、应用名以及用文本、应用和当天日期算出的 SourceID，同一天重复录入同一句话只计一条。接着在本地做脱敏，把密钥或令牌替换成占位符并只留命中次数，再写进本地 SQLCipher 加密库，全程零网络阻塞。之后进 outbox 队列按批发出，断网时按指数退避重试，上限一小时，服务端靠 SourceID 幂等去重。</aside>
+<aside>- 按住快捷键开始录音时，后台记忆任务立即让路取消，保证听写响应永远优先
+- 松手上屏时，仅实际写入目标输入框的文字才生成记录，预览和中途取消都会被过滤；每条带着来源、应用名和 `sha256(text + app + date)` 去重 ID，当天同一句只算一条
+- 落库前先在本地脱敏（把密钥、令牌抹成占位符，只留命中次数），再加密写进本机 `SQLCipher`，零网络阻塞
+- 之后进 `outbox` 队列按批发出，断网按指数退避重试（上限 1 小时），服务端靠去重 ID 幂等接收</aside>
 </section>
 
 <section id="boundary" class="light" style="padding:0px;flex-direction:row;gap:0px">
@@ -277,7 +321,10 @@
 </div>
 </div>
 <div data-scene="boundary" style="position:absolute;left:790px;top:90px;width:1090px;height:900px"></div>
-<aside>Arion 怎样接上记忆网关，都在设置里的记忆面板完成。隐私边界必须守死：五类输入来源出厂默认全关，我自己平时也只打开听写和选中文字。所有内容入库前先过一遍本地脱敏，剪贴板里哪怕带上了 API key、Bearer token 或 JWT，落库前也会被抹成 redacted 占位符，只记命中次数。只要网关地址指向本机以外，连接按钮默认锁死，必须手动勾选允许发送到本机以外的地址才会解锁；连上之后默认依然静默，还需要在发送面板里逐项勾选来源才开始同步。截图本身一律零留存，Agent 会话也只做只读采集。</aside>
+<aside>- **5 类输入来源出厂默认全关**，我自己平时也只打开**听写**和**选中文字**
+- 所有内容进库前先过一遍本地脱敏，剪贴板里哪怕误带了 API key、Bearer token 或 JWT，也会先被抹成 `redacted` 占位符，只记命中次数
+- 想连本机以外的地址时，连接按钮默认锁死，必须先勾选允许发送到本机以外的地址才会解锁；连上之后默认依然静默，还需要在**发送**页按来源逐项勾选
+- 屏幕截图一律零留存，Agent 会话也只做只读采集</aside>
 </section>
 
 <section id="minimax" style="padding:0px;flex-direction:row;gap:0px">
@@ -290,7 +337,9 @@
 <div class="row rise" style="gap:24px;--i:8"><div class="focus" style="padding:14px"><img src="assets/qr-minimax.png" alt="PowerContext MiniMax 接入文档二维码" style="width:132px;height:132px;object-fit:contain"></div><p class="small" style="color:#b8b8b8">扫码看接入文档<br>和真实宿主验收记录</p></div>
 </div>
 <div data-scene="minimax" style="position:absolute;left:790px;top:80px;width:1090px;height:920px"></div>
-<aside>数据进入 PowerContext 之后，看编码工具怎么读取。先看 MiniMax Code，简称 mcode。PowerContext 给它准备了原生 Skill 和基于 Streamable HTTP 的 MCP，在终端跑一条 setup minimax 就能一次性配好。交互方式和平时对话一致：直接用自然语言让它记住某条规范，它会调用 PowerContext 写进去并吐出引用 ID；下次用 /new 开启全新会话，一问就能凭引用把约定取回来。左下角二维码是接入文档，里面附带了真实宿主的验收记录。</aside>
+<aside>- 终端跑一条 `powercontext setup minimax`，自动装好 `powercontext-project-context` Skill 和 Streamable HTTP MCP
+- 用起来跟平时聊天一样：直接说要记住某条规范，它会写入 PowerContext 并返回引用；下次 `/new` 开新会话，一问就能带出同一个引用
+- 左下角二维码是接入文档，里面附了真实宿主的验收记录</aside>
 </section>
 
 <section id="magpie" style="padding:0px;flex-direction:row;gap:0px">
@@ -305,7 +354,9 @@
 </div>
 </div>
 <div data-scene="magpie" style="position:absolute;left:770px;top:90px;width:1110px;height:900px"></div>
-<aside>要是手头客户端多、懒得逐个装插件，可以架一层本地模型网关 yetone/magpie，把 Claude Code、Codex 和 Gemini CLI 统一收口进来。在 Plugins 页面启用 gateway-powercontext 并填上 Scope 之后，每次请求经过网关，onRequest 钩子就会先调一次 context/prepare，把匹配的记忆拼进请求，模型返回时还能顺手把新结论存回去。在 Logs 抽屉里能直接看到每个环节的耗时和注入的条目。这个异步插件是我先在 fork 里跑通、随后由作者合入主线的，客户端代码零改动，召回环节也零额外模型调用。</aside>
+<aside>- 手头客户端多、懒得逐个装插件，可以在 `Claude Code`、`Codex`、`Gemini CLI` 前面架一层本地网关 `yetone/magpie`
+- 在 Plugins 打开 `gateway-powercontext` 填好 `Scope` 后，每次请求经过网关，`onRequest` 会先调 `context/prepare` 把匹配的记忆拼进请求，收到回复也能按需存回去
+- `Logs` 抽屉里能直接看到毫秒级耗时和注入了哪几条；这个异步 Hook 我先在 fork 里跑通并已合入上游主线，客户端零改动，召回环节零额外模型调用</aside>
 </section>
 
 <section id="relay" class="foot">
@@ -313,7 +364,9 @@
 <p class="lead">早上在输入法里记下一条约定，晚上编码 Agent 自动读到<span class="en" lang="en">A convention noted in the IME in the morning is picked up by the coding agent at night</span></p>
 <div data-scene="relay" style="position:absolute;left:128px;top:404px;width:1664px;height:566px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>把前面三个组件串起来，就是我每天的实际工作流。早上十点二十四分，我在备忘录里按住右 Option 用 Arion 口述了一句：投递失败按指数退避重试，上限一小时。文字记进备忘录的同时，脱敏后同步进了 PowerContext。到了晚上九点零五分，我在 Codex 里让它给 outbox 加上重试逻辑。请求路过 Magpie 时，网关自动把早上记下的那条约束注入进上下文，Codex 当场就按指数退避写好了代码。早上随口记录的规则，晚上写代码时自然就生效了。</aside>
+<aside>- 早上 **10:24** 在备忘录按住右 `Option` 对 **Arion** 口述：_“投递失败按指数退避重试，上限一小时”_，文字上屏的同时脱敏同步进 **PowerContext**
+- 晚上 **21:05** 在 `Codex` 让它给 outbox 加重试，请求路过 **Magpie** 时自动带上了早上那条约束，Codex 直接按指数退避写完代码
+- 早上随口记的规矩，晚上写代码时自然就用上了</aside>
 </section>
 
 <section id="section-craft" class="sec" data-transition="fade">
@@ -324,7 +377,7 @@
 <p class="sec-no rise" style="--i:2">03</p>
 <h1 class="h1 rise" style="--i:3">开源协作<span class="en" lang="en">Open-source collaboration</span></h1>
 <p class="lead rise" style="--i:4;color:#e8e8e8;width:1100px">给 PowerContext 提 PR 的一些经验<span class="en" lang="en">Lessons from contributing PRs to PowerContext</span></p>
-<aside>整条使用链路讲完了，第三部分分享一点给 PowerContext 提 PR 攒下来的开源协作习惯。</aside>
+<aside>- 整条工作流串完了，第三部分收尾分享几个给 **PowerContext** 提 PR 攒下的开源协作习惯</aside>
 </section>
 
 <section id="pr" style="padding:0px;flex-direction:row;gap:0px">
@@ -339,7 +392,10 @@
 </div>
 </div>
 <div data-scene="pr" style="position:absolute;left:790px;top:90px;width:1090px;height:900px"></div>
-<aside>给开源项目用 AI 辅助写代码，有四条习惯很管用。第一，先让 Coding Agent 读一遍仓库里的 AGENTS.md，把代码风格和边界先立住。第二，中英文文档必须放在同一个 PR 里同步修改，逐句对齐。第三，测试只盯外部可观察的行为，修 bug 一定要补上回归用例，避免为了凑覆盖率写空测试。第四，PR 描述里老实把真实宿主跑通的范围和 Mock 测试拆开写清，附上验证命令和 AI 使用声明。我们在 GitHub、飞书群和 Discord 都很活跃，欢迎一起参与建设。</aside>
+<aside>- **先读 `AGENTS.md`**：让 Coding Agent 动手前先看一遍仓库规范，代码风格和边界才稳
+- **中英文文档同 PR 同步**：`docs/en` 与 `docs/zh` 放在一个 PR 里逐句对齐修改
+- **测试盯外部行为**：修 bug 必补回归用例，避免为了凑覆盖率写空测试
+- **实测与 Mock 拆开写**：PR 描述里写清真实宿主跑通了哪些、Mock 了哪些，附上验证命令和 AI 使用声明</aside>
 </section>
 
 <section id="qa" style="justify-content:center" data-transition="fade">
@@ -359,7 +415,12 @@
 <div class="col" style="gap:14px;align-items:center;width:212px"><img src="assets/qr-arion.png" alt="Arion 仓库二维码" style="width:196px;height:196px;object-fit:contain"><p class="qrl">Arion</p><p class="qrs">输入法</p></div>
 <div class="col" style="gap:14px;align-items:center;width:212px"><img src="assets/qr-magpie.png" alt="Magpie 仓库二维码" style="width:196px;height:196px;object-fit:contain"><p class="qrl">Magpie</p><p class="qrs">模型网关</p></div>
 </div>
-<aside>分享的内容就到这里，接下来留五分钟给大家提问。屏幕上列了三个我日常思考比较多的问题：长期记忆和临时交接怎么划界，MCP 主动调用和网关自动注入分别适合什么场景，以及端侧采集怎样同时保住响应速度和隐私边界。右侧是今天提到的三个开源项目二维码，欢迎大家举手交流，也可以说说你自己的上下文方案。</aside>
+<aside>> 留 5 分钟给大家提问，屏幕列了三个我日常思考比较多的问题：
+
+- 长期记忆和临时 `Handoff` 该怎么划界？
+- 什么时候用 `MCP` 主动调，什么时候用网关自动注入？
+- 端侧采集怎样同时保住响应速度和隐私边界？
+- 右侧是 **PowerContext**、**Arion**、**Magpie** 的仓库码，欢迎举手交流或说说你的方案</aside>
 </section>
 
 <section id="contributors" style="padding:0px" data-transition="magic">
@@ -378,7 +439,8 @@
 <div class="row" style="gap:12px;justify-content:center"><svg aria-label="星标" viewBox="0 0 24 24" width="30" height="30" fill="#0f0f0f" stroke="#0f0f0f" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><p style="font-size:30px;font-weight:600;color:#0f0f0f">扫码点个 Star</p></div>
 <p class="mono" style="font-size:24px;color:#737373;text-align:center">github.com/oceanbase/powercontext</p>
 </div>
-<aside>PowerContext 走到今天，背后是这 113 位真实提交过代码的开发者，我也在里面，就是亮起蓝圈那个头像。如果你对上下文工程或 Agent 记忆感兴趣，可以扫右侧二维码点个 Star，去仓库里挑一个合适的 issue 上手，文档、客户端集成和测试用例都很欢迎。</aside>
+<aside>- **PowerContext** 走到今天，背后是这 **113 位**真实提交过代码的开发者，蓝圈那个是我的头像
+- 感兴趣可以扫右侧点个 `Star`，挑一个合适的 issue 上手，文档、客户端集成和测试用例都很欢迎</aside>
 </section>
 
 <section id="contact" style="flex-direction:row;gap:36px;align-items:stretch">
@@ -403,7 +465,8 @@
 <div class="focus qr grow pop" style="animation-delay:1.15s"><img src="assets/qr-discord.png" alt="FirstLab Discord 频道二维码" style="width:184px;height:184px;object-fit:contain"><p class="qrl">FirstLab 社区</p><p class="qrs">Discord 扫码加入</p></div>
 </div>
 </div>
-<aside>这是我的个人联系方式。右边四个二维码依次是我的微信、PowerContext 飞书交流群、项目仓库和 FirstLab 的 Discord 频道。想深聊上下文工程、Arion 输入法或者独立产品开发，随时扫码联系我。散场后我就在会场附近，欢迎找我喝杯咖啡接着聊。谢谢大家的时间。</aside>
+<aside>- 右边四个二维码分别是我的个人微信、**PowerContext** 飞书交流群、GitHub 仓库和 **FirstLab** Discord 频道
+- 散场后我就在现场，欢迎找我喝杯咖啡接着聊上下文工程、Arion 或独立产品</aside>
 </section>
 
 </main>

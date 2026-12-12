@@ -31,7 +31,10 @@
 <img src="../assets/qr-repo.png" alt="QR code for the oceanbase/powercontext repository" style="width:224px;height:224px;object-fit:contain">
 <p class="qrl">Scan to star the repo</p>
 </div>
-<aside>Hi everyone, I'm Steven. Today at muShenzhen, I want to talk about a daily annoyance when coding with AI: the moment you switch tools or start a new session, the architecture rules you settled last night are gone. Drawing from my PRs to PowerContext, wiring up the Magpie gateway, and building a memory portal in my own Arion input method, let's look at how to share context outside a single chat box. The repo QR code is in the bottom right if you'd like to scan it now.</aside>
+<aside>- Hi everyone, I'm Steven, an AI PM by day, **PowerContext** contributor and maker of **Arion** after hours
+- Today's talk is about a daily friction when coding with AI: **switch tools or open a new session, and yesterday's architecture rules vanish**
+- We'll walk through one real workflow: **PowerContext** for shared memory outside the chat, **Arion** for on-device capture, and **Magpie** / **MiniMax Code** for reading it back into code
+- Bottom-right QR links to the **GitHub repo**</aside>
 </section>
 
 <section id="speaker" style="align-items:center;justify-content:center;background:#0b0b0b">
@@ -54,7 +57,10 @@
 <div class="row" style="gap:40px"><div class="row" style="gap:12px"><svg aria-label="X" viewBox="0 0 24 24" width="24" height="24" fill="#b8b8b8"><g transform="translate(3 3) scale(0.75)"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></g></svg><p class="mono" style="font-size:26px;color:#b8b8b8">x.com/stv_lynn</p></div><div class="row" style="gap:12px"><svg aria-label="Personal website" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#b8b8b8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/></svg><p class="mono" style="font-size:26px;color:#b8b8b8">stv.pm</p></div></div>
 </div>
 </div>
-<aside>Quick introduction first. I work as an AI Product Manager at a tech company in Nanshan, Shenzhen, and contribute code to PowerContext on the side. I care a lot about engineering detail and interaction polish, and try to steer clear of cobbled-together shortcuts. After hours I run my indie studio AstraFoundry, building the cross-platform Arion input method along with Lyra and Telo. Everything I'm sharing today comes straight from real bugs and fixes while building those projects with coding agents.</aside>
+<aside>- I work as an AI Product Manager in Nanshan, Shenzhen, and contribute code to **PowerContext** on the side
+- I care a lot about engineering detail and interaction polish, and try to avoid cobbled-together shortcuts
+- After hours I run **AstraFoundry**, building the cross-platform **Arion** IME along with **Lyra** and **Telo**
+- Everything I'm sharing today comes from building these projects across multiple coding agents</aside>
 </section>
 
 <section id="hook" class="foot" style="justify-content:center">
@@ -67,7 +73,11 @@
 </div>
 <div data-scene="hook" style="position:absolute;left:800px;top:90px;width:1020px;height:860px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>Before we start, a quick show of hands. On Monday night in Claude Code, I set a clear boundary: Arion's memory portal handles capture only, and long-term memory belongs to PowerContext. On Wednesday, I opened a fresh Codex session and asked it to add a memory module. Right away, it proposed building a separate SQLite memory store inside Arion, forgetting Monday's rule completely. Hands up if you've run into this. As we adopt more tools, a huge amount of time goes into repeating the exact same background.</aside>
+<aside>> Quick show of hands: **Anyone subscribed to multiple agent plans at once?** When one agent hits its usage limit, how do you get another agent to pick up the work?
+
+- Routing requests through **Magpie** is a clean approach that lets you switch seamlessly
+- What I used to do by hand: point the new agent _straight at the old agent's session logs_ to continue; once the original quota resets, switch back and re-explain where things stand
+- Just like on screen: Monday `Claude Code` agrees on capture-only, Wednesday `Codex` opens a fresh session and still tries to build its own store</aside>
 </section>
 
 <section id="window" class="foot">
@@ -75,7 +85,10 @@
 <p class="lead">As errors and logs pile up, the one rule that matters gets buried</p>
 <div data-scene="tunnel" style="position:absolute;left:128px;top:320px;width:1664px;height:600px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>You might think a 1M-token context window solves this if you just put everything in. In practice, long threads still drop earlier constraints. That blue card up front is Monday's rule. As we fix bugs, stack traces, diffs, and rejected plans pile in and push that card to the back of the thread. By the time usage nears 1M in the top right, the rule is still inside the window, yet the model's attention has already drifted to the recent noise. That is Context Rot. Making the window larger on its own still fails to hold key rules.</aside>
+<aside>- You might ask: we have `1M`-token windows now, why not dump the whole history in?
+- Watch the `1M` meter on screen: Monday's blue rule card is still in the window, yet stack traces, diffs, and rejected plans keep pushing it to the back
+- Late in the thread, the model's attention drifts to recent error noise, which is **Context Rot**
+- **Stretching the window alone still fails to hold key upfront rules**</aside>
 </section>
 
 <section id="islands" class="foot">
@@ -83,7 +96,9 @@
 <p class="lead">Voice memos, chats, terminals, docs, clipboard — all moved by hand</p>
 <div data-scene="islands" style="position:absolute;left:128px;top:300px;width:1664px;height:620px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>Even when one window is enough, daily work still splits across half a dozen apps. An idea goes into Voice Memos, an API contract gets settled in Feishu, failing tests sit in the terminal, docs stay open in the browser, and a stack trace sits in your clipboard. Each piece stays locked inside its own tool, leaving you to copy and paste everything by hand whenever you switch windows.</aside>
+<aside>- Even when one window fits, daily work splits across five or six separate apps
+- Ideas sit in Voice Memos, API contracts get settled in Feishu, failing tests sit in the terminal, docs stay in the browser, and stack traces sit in the clipboard
+- Everything stays trapped inside its own app, leaving you to **copy and paste by hand** every time you switch windows</aside>
 </section>
 
 <section id="section-arch" class="sec" data-transition="fade">
@@ -94,7 +109,9 @@
 <p class="sec-no rise" style="--i:2">01</p>
 <h1 class="h1 rise" style="--i:3">A standalone memory layer</h1>
 <p class="lead rise" style="--i:4;color:#e8e8e8;width:1100px">Keep project conventions outside the session with open-source PowerContext</p>
-<aside>With those two pain points clear, part one covers the fix. For context to move across tools, it first needs to leave individual chat threads and live in a shared, standalone layer. I use oceanbase/powercontext, open-sourced under Apache 2.0. It turns scattered chats, docs, and tasks into searchable, updatable, traceable records, served on demand to any client over HTTP, MCP, Python SDK, or native plugins.</aside>
+<aside>- After those two pain points, part one moves context **outside a single chat session** into a shared layer
+- I use `oceanbase/powercontext`, open-sourced under Apache 2.0
+- It turns scattered chats, docs, and tasks into _searchable, updatable, traceable_ records, served on demand via `HTTP`, `MCP`, Python SDK, or native plugins</aside>
 </section>
 
 <section id="case" class="foot">
@@ -102,7 +119,9 @@
 <p class="lead">Mon: Claude Code sets the architecture → Wed: Codex writes the outbox → Fri: MiniMax Code adds tests</p>
 <div data-scene="caseWeek" style="position:absolute;left:128px;top:300px;width:1664px;height:660px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>Let's look at a real week of building Arion's memory portal. On Monday, Claude Code sets the architecture so capture stays separate from storage. On Wednesday, Codex writes the delivery outbox. On Friday, MiniMax Code adds retry tests. Normally, switching tools means re-explaining Monday's decision every time, and leaving out one detail sends the model off on its own guess. With PowerContext connected, all three agents share one Scope, so Wednesday and Friday can read Monday's rule directly with citations. Next, let's walk through setup in three quick steps.</aside>
+<aside>- A real week in code: Monday `Claude Code` sets the capture architecture, Wednesday `Codex` writes the delivery outbox, Friday `MiniMax Code` adds retry tests
+- Before, every tool switch meant re-explaining Monday's decision; miss one detail and the model invents its own approach
+- With **PowerContext**, all three bind to the same `Scope` (the project's memory boundary), so _Wednesday and Friday pull Monday's rule directly with citations_</aside>
 </section>
 
 <section id="setup-install" class="foot" style="justify-content:center">
@@ -118,7 +137,9 @@
 </div>
 <div data-scene="setupInstall" style="position:absolute;left:780px;top:100px;width:1040px;height:860px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>Step one is getting it installed and running. One script installs the CLI, then config init opens the setup wizard. Picking SQLite and local deployment gets you started right away after entering your model API and agents. Running service install registers it as a background service so closing your terminal keeps it alive. Once ready appears, the local Dashboard is good to go.</aside>
+<aside>- Step 1 gets the server up: run the install script, then `powercontext config init` for the wizard
+- Pick `SQLite` and local deployment to start right away, then enter your model API and agents
+- Run `powercontext service install` to keep it running after the terminal closes; once `ready` prints, the **Dashboard** is live</aside>
 </section>
 
 <section id="setup-connect" class="foot" style="justify-content:center">
@@ -134,7 +155,9 @@
 </div>
 <div data-scene="setupConnect" style="position:absolute;left:760px;top:100px;width:1060px;height:860px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>Step two wires up your coding tools. First, create a Scope for the project, which acts as its memory isolation boundary so every tool pointing to that Scope shares the same data. Next, two setup commands configure Codex and MiniMax Code, and doctor checks plugins, hooks, and server access end to end. On your first Codex session, click trust in /hooks and the setup is done.</aside>
+<aside>- Step 2 wires up your tools: `powercontext scope create` creates a `Scope` so tools pointing at the same project share memory
+- Next, run `setup codex` and `setup minimax` to install plugins and hooks, then `doctor` to verify the chain
+- On your first `Codex` launch, click **Trust** inside `/hooks` and setup is done</aside>
 </section>
 
 <section id="setup-use" class="foot">
@@ -146,7 +169,9 @@
 </div>
 <div data-scene="setupUse" style="position:absolute;left:128px;top:300px;width:1664px;height:660px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>Day-to-day usage works in plain language. On Monday in Codex, tell it to save that architecture decision to PowerContext, and it returns a citation ID. Open the record in the Dashboard and you can trace it straight back to the session and revision. On Friday in MiniMax Code, a single query pulls back that same decision and citation. When handing off mid-task to a teammate or another tool, ask it to hand off current work and it packages verified progress and next steps into a Handoff.</aside>
+<aside>- Day-to-day use is plain language: tell `Codex` on Monday to save the rule and get a reference ID (like `mem_4c1e`)
+- Open the record in **Dashboard** to trace straight back to the original session and `rev`
+- Query it on Friday in `MiniMax Code` to get the same citation; say **hand off current work** mid-task to package progress into a `Handoff`</aside>
 </section>
 
 <section id="demo-try" class="foot" style="flex-direction:row;align-items:center;gap:120px">
@@ -160,12 +185,12 @@
 </div>
 <div class="focus qr pop" style="--i:5;padding:36px;gap:18px"><img src="../assets/qr-grok.png" alt="QR code that opens the demo prompt in Grok Bot" style="width:400px;height:400px;object-fit:contain"><p class="qrl" style="font-size:28px">Grok Bot</p></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>Five minutes for everyone to see, on their phone, two agents share one memory.
+<aside>> Live 5-minute demo: two agents on your phone share one memory
 
-- 0:00–0:30 The memory lives on the PowerContext Server, not inside any one agent's chat. The first agent deploys the server and writes down a secret number. The second agent gets only the connection details and has to read the number back.
-- 0:30–2:30 Ask everyone to scan. The link opens Grok Bot with the prompt filled in; they still press Send. It reads powercontext-demo-skill, installs PowerContext 1.6.2 in a cloud sandbox, opens a public HTTPS URL with hostc, saves "秘密记忆" plus a six-digit number, and replies with Prompt B only.
-- While it runs: the server listens only inside the sandbox, public requests come in through the tunnel, and each one needs the one-time Bearer token.
-- People without a Grok account follow the run on my screen. If a deployment fails, read out the real error; don't let the agent invent an address.</aside>
+- **0:00–0:30**: Memory lives on **PowerContext Server**, outside any one agent's chat; Agent A writes a 6-digit secret number, Agent B gets only connection info to look it up
+- **0:30–2:30**: Scan to open **Grok Bot** prefilled and tap Send; it reads `powercontext-demo-skill`, installs `1.6.2` in a cloud sandbox, opens HTTPS via `hostc`, saves `秘密记忆` + 6 digits, and returns **Prompt B** only
+- While running: Server listens inside the sandbox only; tunnel requests require the one-time **Bearer Token**
+- Without a Grok login, follow the main screen; if deployment fails, read out the real error and never invent an endpoint</aside>
 </section>
 
 <section id="demo-check" class="foot">
@@ -187,10 +212,9 @@
 </dl>
 </div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>- 2:30–3:00 Put one Prompt B on screen: the public URL, the token, the Scope ID and the MCP URL, and no number.
-- 3:00–4:30 Send Prompt B to a second agent that can run commands or register a remote MCP server, such as a new Grok Bot chat, WorkBuddy, Claude Code or Codex. A plain ChatGPT web chat cannot reach an arbitrary address. It calls search_memory or POST /v1/memory/search and reports the six-digit number and its artifact_id.
-- 4:30–5:00 Compare the two chats: neither the first agent's reply nor the Prompt B the second agent received contains the number. It lives only in PowerContext; the second agent looked it up itself.
-- To close: ask Grok Bot to stop this server and tunnel, and the token on screen stops working.</aside>
+<aside>- **2:30–3:00**: Put **Prompt B** on screen: public URL, one-time Token, `Scope ID`, `MCP URL`, **with the 6-digit number omitted**
+- **3:00–4:30**: Send Prompt B to a second agent that can run commands or remote MCP (new Grok Bot chat, WorkBuddy, Claude Code, or Codex; plain web chat cannot reach custom endpoints); it calls `search_memory` or `POST /v1/memory/search` and names the 6 digits + `artifact_id`
+- **4:30–5:00**: Compare both chats to verify the number lived only in **PowerContext**; run `stop.sh` via Grok Bot to stop the tunnel and revoke the token</aside>
 </section>
 
 <section id="internals" class="foot">
@@ -198,14 +222,26 @@
 <p class="lead">Think of PowerContext as a small library: Source is the returns cart, memories sit on separate shelves, and each request packs a fresh basket</p>
 <div data-scene="internals" style="position:absolute;left:128px;top:364px;width:1664px;height:612px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>That covers usage; now let's look under the hood. The diagram on screen uses a library as a visual shorthand, while the actual data path comes down to seven concrete steps. Steps one and two handle intake and raw storage: hooks and MCP write input into Source, a scoped event stream that keeps the original log intact. Steps three and four handle structured extraction: when a generation model is configured, it extracts atomic memories, or you write them explicitly; above that sit topic memories with titles and summaries, plus experience cards capturing situations and lessons, with background cron jobs off by default. Step five covers two side paths: each Scope holds a Markdown profile snapshot loaded only when explicitly requested, and Dream acts as a proposal queue that stays empty without a model. Step six assembles context on demand: each prepare call picks matching items within an 8,000-byte budget while leaving stored records untouched. Step seven is gateway injection: only after prepare succeeds does the gateway append that context to the last user message for that single turn. When each step's motion stops, the book being shelved or pulled zooms to the camera and opens on the concept's definition and an example. The next press closes it back into place and moves on.</aside>
+<aside>> The diagram uses a library as shorthand; in code it is a **7-step data pipeline**: here is what each concept means
+
+- **1. Capture**: Hooks, MCP, HTTP, or SDK send agent input in as-is
+- **2. `Source` (raw evidence stream)**: Each `Scope` has its own `Source`, like a **raw log stream** for the project. For example, Monday morning's dictation _"Retry failed deliveries with exponential backoff, capped at one hour"_ is saved verbatim here first; extraction waits for the next steps
+- **3. `Atomic Memory`**: Standalone records pulled from `Source`, **holding one thing per record** (a decision, constraint, fact, or next step). Write it explicitly or let a generation model extract it; every edit creates a new `revision`, like the rule Codex reads on Wednesday
+- **4. `Topic Memory` & `Experience`**: As records grow, they roll up into two higher layers. **Topic Memory** groups a title, summary, and details around one subject (like "Arion memory portal" bundling capture and outbox rules); **Experience** captures situation, action, outcome, and lesson from finished work (like "Retry tests must cover the 1h cap") and enters recall only after review approval
+- **5. `Profile` & `Dream`**: **`Profile`** stores stable, rarely changing background and preferences for the Scope (like "Conventional Commits"), skipped by default unless `profile` is requested; **`Dream`** drafts evidence-backed merges or edits to tags, Profile, and Atomic Memory (like "Merge two duplicate retry rules") and queues them for review so existing records stay untouched until approved
+- **6. `PreparedContext` (on-demand assembly)**: Packed fresh before each request by selecting matching active memories and approved experiences, plus named `Profile` or `Topic`, ranked and trimmed to an **8,000-byte** default budget while stored records stay intact
+- **7. `Gateway` injection**: Only when `prepare` succeeds does the gateway append that assembled block to the last user message for that single turn
+- _Stage cue_: When each step settles, its book opens to show the definition and example; next step closes it</aside>
 </section>
 
 <section id="number" class="blue foot">
 <h2 class="h2" style="color:#ffffff">Same 16 tasks solved with 32.57% fewer tokens</h2>
 <div data-scene="bench" style="position:absolute;left:128px;top:230px;width:1664px;height:700px"></div>
 <div class="foot-row"><p class="foot-l" style="color:#ffffff">Same 24 SWE-bench Pro tasks, both solved the exact same 16 · Data from oceanbase/powercontext public benchmark</p><p class="foot-r pg" style="color:#ffffff"></p></div>
-<aside>Let's look at benchmark numbers from the repo. Across 24 SWE-bench Pro tasks, both the baseline and memory-enabled runs solved the exact same 16 tasks. With gateway mode and code retrieval enabled, total tokens dropped from 26.41M down to 17.81M, saving nearly a third even after counting the 2.04M tokens spent generating memories. Looking at the solve phase alone, token usage fell by 40.3%, and estimated model cost dropped by 15.42%. In a separate run, main model calls dropped from 708 down to 539. The reason is straightforward: the agent hits the right file and line early instead of burning 170 wasted retries.</aside>
+<aside>- Public **24-task SWE-bench Pro** comparison: both baseline and memory runs solved the exact same **16 tasks**
+- With gateway mode and code retrieval on, total tokens dropped from `26.41M` to `17.81M` (**32.57% fewer**), even counting the `2.04M` tokens spent generating memories
+- Looking at the solve phase alone, tokens dropped **40.30%**, and estimated model cost fell **15.42%**
+- In a separate run, main model calls dropped from `708` to `539`: the agent lands on the right file early, _saving 170 wasted retries_</aside>
 </section>
 
 <section id="section-eco" class="sec" data-transition="fade">
@@ -216,7 +252,8 @@
 <p class="sec-no rise" style="--i:2">02</p>
 <h1 class="h1 rise" style="--i:3">Plugged into everyday tools</h1>
 <p class="lead rise" style="--i:4;color:#e8e8e8;width:1100px">From input method to model gateway to coding terminal — one shared memory</p>
-<aside>With the core engine and numbers covered, part two looks at how this plugs into everyday tools. A background memory server helps little if your notes and coding happen inside separate clients. Next, we trace the full data path: starting with how Arion turns spoken input into safe local records, then connecting the memory gateway to PowerContext, comparing MiniMax Code and Magpie on the read side, and running the full loop end to end.</aside>
+<aside>- Part 2 looks at plugging this memory layer into everyday tools
+- Follow the data path: **Arion** captures and redacts on device → writes into **PowerContext** → read back via **MiniMax Code** or **Magpie** → full daily loop</aside>
 </section>
 
 <section id="hub" class="foot">
@@ -224,7 +261,9 @@
 <p class="lead">Arion captures input, PowerContext manages memory, coding tools read it anytime</p>
 <div data-scene="hub" style="position:absolute;left:128px;top:300px;width:1664px;height:640px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>This diagram shows the full pipeline. PowerContext sits in the center, managing extraction, Scope isolation, and recall. On the left, the Arion input method stays focused on capture, taking dictation, selected text, and clipboard items, redacting them on device, and forwarding them in. On the right are two coding entry points: MiniMax Code reads and writes explicitly via its Skill and MCP, while the Magpie gateway sits on the model request path to inject context automatically for Claude Code, Codex, and Gemini CLI.</aside>
+<aside>- Here is the whole pipeline: **PowerContext** sits in the center handling extraction, Scope isolation, and recall
+- On the left, **Arion** focuses purely on capture (dictation, selections, clipboard), redacting locally before sending
+- On the right, `MiniMax Code` reads and writes explicitly via Skill + MCP, while `Magpie` sits on the model request path to auto-inject context for `Claude Code`, `Codex`, and `Gemini CLI`</aside>
 </section>
 
 <section id="arion" style="padding:0px;flex-direction:row;gap:0px">
@@ -241,7 +280,9 @@
 </div>
 </div>
 <div data-scene="arion" style="position:absolute;left:790px;top:90px;width:1090px;height:900px"></div>
-<aside>Let's start at the input source: my cross-platform input method Arion, running on macOS and Windows. It is local-first: hold the hotkey to speak and Qwen3-ASR runs on device, so audio stays on your machine. Its memory portal stays narrow by design as a capture endpoint: capture, redaction, and encrypted storage all happen locally before forwarding to PowerContext. As soon as you release the key in the demo, text lands in the app while the evidence record saves alongside it. It also bundles a read-only arion mcp so local agents can query those records directly.</aside>
+<aside>- Start at the input source: cross-platform **Arion** IME (macOS / Windows), local-first with on-device `Qwen3-ASR` so audio stays on your machine
+- Its memory portal stays narrow as a capture endpoint: capture, redaction, and encrypted storage happen locally before forwarding to **PowerContext**
+- Releasing the key commits text and saves the evidence record together; built-in read-only `arion mcp` lets local agents query it anytime</aside>
 </section>
 
 <section id="latency" style="padding:0px;flex-direction:row;gap:0px">
@@ -256,7 +297,10 @@
 </div>
 </div>
 <div data-scene="latency" style="position:absolute;left:790px;top:90px;width:1090px;height:900px"></div>
-<aside>Here are the seven steps a dictated line goes through before reaching PowerContext. The moment you press the hotkey to record, any background memory task yields and cancels so dictation stays responsive. On release, only text that actually commits into the target input box creates a record; previews and cancelled takes are dropped. Each record carries its source, app name, and a SourceID hashed from text, app, and date, so repeating the same line on the same day counts once. Local redaction runs next, replacing keys and tokens with placeholders while keeping only a hit count, followed by encrypted storage in local SQLCipher with zero network wait. Finally, it enters the outbox queue in batches, retrying offline with exponential backoff up to one hour while the server deduplicates by SourceID.</aside>
+<aside>- Pressing the record hotkey cancels any background memory job immediately so dictation stays responsive
+- Only text that actually commits into the target box creates a record (previews and cancelled takes are dropped); `sha256(text + app + date)` ensures same-day repeats count once
+- Before saving, keys and tokens are redacted locally (hit count only), then encrypted into local `SQLCipher` with zero network wait
+- Next it enters the `outbox` queue in batches, retrying offline with exponential backoff up to `1h` while the server deduplicates by ID</aside>
 </section>
 
 <section id="boundary" class="light" style="padding:0px;flex-direction:row;gap:0px">
@@ -271,7 +315,10 @@
 </div>
 </div>
 <div data-scene="boundary" style="position:absolute;left:790px;top:90px;width:1090px;height:900px"></div>
-<aside>Connecting Arion to the memory gateway happens inside the Memory settings pane. We enforce strict privacy defaults: all five input sources ship off, and I personally only enable dictation and selected text. Everything runs through local redaction before storage, so even if an API key, Bearer token, or JWT slips into your clipboard, it turns into a redacted placeholder with only a hit count recorded. Pointing to any non-local gateway locks the Connect button until you check the explicit consent box for sending data off-device. Even after connecting, forwarding stays silent until you toggle each source under Send. Screenshots are never saved, and agent sessions stay read-only.</aside>
+<aside>- **All 5 sources ship off by default**; I personally only turn on **Dictation** and **Selected text**
+- Everything runs through local redaction before hitting storage, turning API keys, Bearer tokens, or JWTs into `redacted` placeholders with only a hit count
+- Pointing at any non-local gateway locks `Connect` until you check explicit off-device consent; even after connecting, forwarding stays silent until toggled per source under **Send**
+- Screenshots are never saved, and agent sessions stay read-only</aside>
 </section>
 
 <section id="minimax" style="padding:0px;flex-direction:row;gap:0px">
@@ -284,7 +331,9 @@
 <div class="row rise" style="gap:24px;--i:8"><div class="focus" style="padding:14px"><img src="../assets/qr-minimax.png" alt="QR code for PowerContext MiniMax integration docs" style="width:132px;height:132px;object-fit:contain"></div><p class="small" style="color:#b8b8b8">Scan for setup docs<br>&amp; real-host acceptance log</p></div>
 </div>
 <div data-scene="minimax" style="position:absolute;left:790px;top:80px;width:1090px;height:920px"></div>
-<aside>Once records live in PowerContext, how do coding tools read them? First is MiniMax Code, or mcode. PowerContext ships a ready-made Skill and a Streamable HTTP MCP that install in one shot with setup minimax. Using it feels like ordinary chat: tell it in plain language to remember a convention and it writes to PowerContext and returns a reference ID. Later, in a fresh /new session, ask a question and it brings back that rule with its citation. The QR code in the bottom left links to the setup guide and real-host acceptance log.</aside>
+<aside>- One command `powercontext setup minimax` installs the `powercontext-project-context` Skill and Streamable HTTP MCP
+- Feels like normal chat: tell it to remember a rule and get a reference ID; start a `/new` session later and query that rule back with its citation
+- Bottom-left QR links to the setup guide and real-host acceptance log</aside>
 </section>
 
 <section id="magpie" style="padding:0px;flex-direction:row;gap:0px">
@@ -299,7 +348,9 @@
 </div>
 </div>
 <div data-scene="magpie" style="position:absolute;left:770px;top:90px;width:1110px;height:900px"></div>
-<aside>If you use several clients and would rather avoid installing plugins in each one, you can place the local model gateway yetone/magpie in front of Claude Code, Codex, and Gemini CLI. Turn on gateway-powercontext under Plugins and set your Scope. Every request passing through triggers onRequest to call context/prepare and attach relevant memories, with optional write-back when the reply returns. The Logs drawer shows exact timing and which items were injected. I prototyped this async hook in a fork first and the author merged it upstream. Clients need zero changes, and recall makes zero extra LLM calls.</aside>
+<aside>- If you use multiple CLI clients and want **zero client changes**, put the local gateway `yetone/magpie` in front of `Claude Code`, `Codex`, and `Gemini CLI`
+- Enable `gateway-powercontext` under Plugins and set your `Scope`; `onRequest` calls `context/prepare` to attach memory before forwarding, with optional `onResponse` write-back
+- `Logs` shows exact ms timing and injected items; recall makes **zero extra LLM calls** (async hook prototyped in a fork and merged upstream)</aside>
 </section>
 
 <section id="relay" class="foot">
@@ -307,7 +358,9 @@
 <p class="lead">A convention noted in your IME in the morning is picked up automatically by your coding agent at night</p>
 <div data-scene="relay" style="position:absolute;left:128px;top:344px;width:1664px;height:616px"></div>
 <div class="foot-row"><p class="foot-l">PowerContext · muShenzhen</p><p class="foot-r pg"></p></div>
-<aside>Putting all three parts together gives my daily workflow. At 10:24 AM, I hold Right Option in Notes and dictate through Arion: retry failed deliveries with exponential backoff, capped at one hour. The text lands in Notes while redacting and syncing into PowerContext. At 9:05 PM, I ask Codex to add retry logic to the outbox. The request goes through Magpie, which injects that morning's rule automatically, and Codex implements exponential backoff right away. A constraint noted casually in the morning takes effect in code at night.</aside>
+<aside>- **10:24 AM**: Hold Right `Option` in Notes and dictate via **Arion**: _"Retry failed deliveries with exponential backoff, max 1h"_, landing in Notes while redacting and syncing to **PowerContext**
+- **9:05 PM**: Ask `Codex` to add outbox retries; as the request passes **Magpie**, it injects the morning rule automatically and Codex writes exponential backoff straight away
+- A rule noted casually in the morning takes effect in code at night</aside>
 </section>
 
 <section id="section-craft" class="sec" data-transition="fade">
@@ -318,7 +371,7 @@
 <p class="sec-no rise" style="--i:2">03</p>
 <h1 class="h1 rise" style="--i:3">Open-source collaboration</h1>
 <p class="lead rise" style="--i:4;color:#e8e8e8;width:1100px">Lessons from contributing PRs to PowerContext</p>
-<aside>That covers the end-to-end pipeline. Part three shares a few practical habits from contributing pull requests to PowerContext.</aside>
+<aside>- That wraps up the end-to-end flow; part 3 closes with a few habits from contributing PRs to **PowerContext**</aside>
 </section>
 
 <section id="pr" style="padding:0px;flex-direction:row;gap:0px">
@@ -333,7 +386,10 @@
 </div>
 </div>
 <div data-scene="pr" style="position:absolute;left:790px;top:90px;width:1090px;height:900px"></div>
-<aside>Four habits helped a lot when shipping PRs with coding agents. First, have the agent read AGENTS.md before touching code so style and architectural boundaries stay consistent. Second, update Chinese and English docs together in the same PR, aligned line for line. Third, test externally observable behavior and add a regression test for every bug fix, rather than padding coverage. Fourth, be transparent in the PR description about what ran on a real host versus mocks, include exact verification commands, and disclose AI assistance. We are active on GitHub, Feishu, and Discord, and welcome new contributors.</aside>
+<aside>- **Read `AGENTS.md` first**: Have coding agents read repo conventions before writing code
+- **Sync EN/ZH docs together**: Update `docs/en` and `docs/zh` line for line in the same PR
+- **Test observable behavior**: Always add regression tests for bug fixes instead of padding coverage
+- **Separate real runs from mocks**: State what ran on a real host vs. mocked, list verification commands, and disclose AI assistance</aside>
 </section>
 
 <section id="qa" style="justify-content:center" data-transition="fade">
@@ -353,7 +409,12 @@
 <div class="col" style="gap:14px;align-items:center;width:212px"><img src="../assets/qr-arion.png" alt="Arion repository QR code" style="width:196px;height:196px;object-fit:contain"><p class="qrl">Arion</p><p class="qrs">Input Method</p></div>
 <div class="col" style="gap:14px;align-items:center;width:212px"><img src="../assets/qr-magpie.png" alt="Magpie repository QR code" style="width:196px;height:196px;object-fit:contain"><p class="qrl">Magpie</p><p class="qrs">Model Gateway</p></div>
 </div>
-<aside>That's all from me, and we have five minutes for questions. On screen are three questions I think about often: how to split long-term memory from temporary handoffs, when MCP tools fit better than automatic gateway injection, and how to balance fast on-device capture with strict privacy. On the right are QR codes for all three open-source projects from today. Raise your hand with questions or share how you handle context.</aside>
+<aside>> Five minutes for **Q&A**, with three open questions on screen:
+
+- How should long-term memory and temporary `Handoff` state be split?
+- When do explicit `MCP` tools fit better than automatic gateway injection?
+- How do you balance fast on-device capture with strict privacy?
+- Right: QR codes for **PowerContext**, **Arion**, and **Magpie**</aside>
 </section>
 
 <section id="contributors" style="padding:0px" data-transition="magic">
@@ -372,7 +433,8 @@
 <div class="row" style="gap:12px;justify-content:center"><svg aria-label="Star" viewBox="0 0 24 24" width="30" height="30" fill="#0f0f0f" stroke="#0f0f0f" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><p style="font-size:28px;font-weight:600;color:#0f0f0f">Scan to star on GitHub</p></div>
 <p class="mono" style="font-size:24px;color:#737373;text-align:center">github.com/oceanbase/powercontext</p>
 </div>
-<aside>PowerContext got here thanks to these 113 contributors who shipped real code, and my avatar is in there with the blue ring. If you're interested in context engineering or agent memory, scan the QR code on the right to star the repo and pick up an issue. Docs, client integrations, and tests are all welcome.</aside>
+<aside>- **PowerContext** got here thanks to these **113 contributors** who shipped real code (blue ring marks my avatar)
+- Scan on the right to `Star` on GitHub and pick up an issue; docs, client integrations, and tests are all welcome</aside>
 </section>
 
 <section id="contact" style="flex-direction:row;gap:36px;align-items:stretch">
@@ -397,7 +459,8 @@
 <div class="focus qr grow pop" style="animation-delay:1.15s"><img src="../assets/qr-discord.png" alt="FirstLab Discord community QR code" style="width:184px;height:184px;object-fit:contain"><p class="qrl">FirstLab</p><p class="qrs">Join Discord</p></div>
 </div>
 </div>
-<aside>Here is how to reach me. The four QR codes on the right link to my WeChat, the PowerContext Feishu group, the GitHub repository, and the FirstLab Discord channel. If you'd like to talk context engineering, Arion, or indie products, feel free to connect. I'll be around right after the talk, so grab me for a coffee. Thank you for your time.</aside>
+<aside>- The four QR codes link to my WeChat, **PowerContext** Feishu group, GitHub repo, and **FirstLab** Discord
+- I'll be around right after the talk; grab me for a coffee to chat about context engineering, Arion, or indie products</aside>
 </section>
 
 </main>
