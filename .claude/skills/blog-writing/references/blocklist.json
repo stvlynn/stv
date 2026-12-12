@@ -75,6 +75,24 @@
           "type": "literal",
           "label": "落盘",
           "reason": "Jargon; say 保存/写入/存到本地 instead"
+        },
+        {
+          "pattern": "契约",
+          "type": "literal",
+          "label": "契约",
+          "reason": "Avoid grand abstract AI-slop noun '契约'; state the everyday expectation or path directly."
+        },
+        {
+          "pattern": "长出来",
+          "type": "literal",
+          "label": "长出来",
+          "reason": "Avoid AI-slop pseudo-literary verb '长出来' ('长出来的审美/判断'); use natural Chinese phrasing."
+        },
+        {
+          "pattern": "厚起来",
+          "type": "literal",
+          "label": "厚起来",
+          "reason": "Avoid AI-slop pseudo-literary phrasing ('跟着年头一点点厚起来')."
         }
       ]
     },
@@ -128,6 +146,24 @@
           "type": "literal",
           "label": "倒是",
           "reason": "Overused transitional filler; state the contrast or turn directly."
+        },
+        {
+          "pattern": "偏偏",
+          "type": "literal",
+          "label": "偏偏",
+          "reason": "Avoid forced dramatic transitional filler ('偏偏在这种时候', '偏偏...'); state the fact directly."
+        },
+        {
+          "pattern": "更让人[^，。；！？\\n]{1,6}的是",
+          "type": "regex",
+          "label": "更让人xx的是",
+          "reason": "Avoid emotional throat-clearing sentence openers; start with the fact directly."
+        },
+        {
+          "pattern": "回头看",
+          "type": "literal",
+          "label": "回头看",
+          "reason": "Avoid cliché retrospective sentence opener ('有时候回头看'); state the observation directly."
         }
       ]
     }

@@ -38,6 +38,7 @@ English syntax leaks into Chinese drafts when abstract nouns act as subjects or 
 - **Drop em-dashes (`——`, `—`)**: split into two short sentences or use colons, commas, or periods.
 - **No hollow parallelism**: avoid mechanical 3-part or 4-part repetitive slogans that add rhythm without adding information.
 - **Cut cheap intensifiers**: drop oral or exaggerated padding (`真的`, `真正`, `非常`, `完全`, `极其`, `越来越`, `最`).
+- **Omit unnecessary sentence-initial transitions**: discourage meaningless opening connectors, emotional lead-ins, or summary back-references (`更让人泄气的是，`, `偏偏在这种时候，`, `旧的路子已经断了，`, `与此同时，`, `更重要的是，`). If a sentence reads naturally and means nearly the same thing without the leading transition, remove the transition and start directly with the subject or fact.
 
 ### D. Company & Brand Naming Boundary
 
@@ -50,8 +51,8 @@ The live blocklist lives in [references/blocklist.json](references/blocklist.jso
 
 | Level | Policy | Current Defaults |
 | --- | --- | --- |
-| `forbidden` | **Hard ban (must be 0 hits before finishing)** | `不`, `——`, `—`, `「`, `」`, `真的`, `拍板`, `账`, `反而`, `反倒`, `实感` |
-| `discouraged` | **Soft warning (review every hit and rewrite whenever natural)** | `最`, `越来越`, `从xxx到xxx` (regex), `真正`, `非常`, `完全`, `极其`, `倒是` |
+| `forbidden` | **Hard ban (must be 0 hits before finishing)** | `不`, `——`, `—`, `「`, `」`, `真的`, `拍板`, `账`, `反而`, `反倒`, `实感`, `落盘`, `契约`, `长出来`, `厚起来` |
+| `discouraged` | **Soft warning (review every hit and rewrite whenever natural)** | `最`, `越来越`, `从xxx到xxx` (regex), `真正`, `非常`, `完全`, `极其`, `倒是`, `偏偏`, `更让人xx的是` (regex), `回头看` |
 
 ### Managing the Blocklist Dynamically
 
