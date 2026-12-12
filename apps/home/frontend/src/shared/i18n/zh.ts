@@ -3,7 +3,7 @@ import type { Dictionary } from './types'
 export const zh: Dictionary = {
   meta: {
     title: 'Steven Lynn',
-    description: '为下一代人类与 Agent 构建基座。'
+    description: '一人行于旷野。'
   },
   intro: {
     name: 'Steven Lynn',

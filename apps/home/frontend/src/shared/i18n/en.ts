@@ -6,7 +6,7 @@
 export const en = {
   meta: {
     title: 'Steven Lynn',
-    description: 'Building foundations for the next generation of humans and agents.'
+    description: 'Alone in the wild.'
   },
   intro: {
     name: 'Steven Lynn',

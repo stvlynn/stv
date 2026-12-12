@@ -3,7 +3,7 @@ import type { Dictionary } from './types'
 export const ja: Dictionary = {
   meta: {
     title: 'Steven Lynn',
-    description: '次世代の人間とエージェントのための基盤をつくっています。'
+    description: 'ひとり、荒野をゆく。'
   },
   intro: {
     name: 'Steven Lynn',
