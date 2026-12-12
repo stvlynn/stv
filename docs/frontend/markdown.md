@@ -42,6 +42,10 @@ Translations are in the page and shown when the page's active locale matches `tr
 
 Body headings start at `#`; the pipeline moves them one level down so the page title is the only `h1`.
 
+## Dividers
+
+`***`, `---` or `___` alone on a line, with a blank line above it, is a thematic break: three dots centered in the column, with room above and below. Without the blank line, `---` turns the line above into a heading.
+
 ## Images
 
 `![caption](./image.png)` on its own line becomes a figure; non-empty alt text is the caption. Click to zoom.

@@ -248,7 +248,14 @@
   margin-top: 0.6em;
 }
 
+/*
+ * A thematic break (`***`, `---` or `___` on a line of its own) is three
+ * dots. Tailwind's preflight gives `hr` no height and browsers clip its
+ * overflow, which would hide them, so the rule takes the height of its dots.
+ */
 .prose hr {
+  height: auto;
+  overflow: visible;
   border: 0;
   margin-block: 2.8em;
   text-align: center;
