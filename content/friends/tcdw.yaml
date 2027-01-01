@@ -1,0 +1,12 @@
+name: 吐槽大王部落格
+url: https://tcdw.net/
+group: friends
+description: 正在学习接受不完美的世界！
+avatar: https://avatars.githubusercontent.com/u/8687182?v=4&s=200
+feed: https://tcdw.net/atom.xml
+socials:
+  x: "@tcdwww"
+  github: tcdw
+  youtube: "@tcdwww"
+  bluesky: tcdw.net
+hidden: false
