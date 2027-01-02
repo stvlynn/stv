@@ -2,4 +2,6 @@ name: xaitx.com
 url: https://www.xaitx.com/
 group: friends
 order: 32
-hidden: false
+hidden: true
+hiddenReason: "CERT_HAS_EXPIRED"
+lastChecked: "2027-01-02"

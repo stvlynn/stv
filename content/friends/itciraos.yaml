@@ -2,4 +2,6 @@ name: itciraos
 url: https://blog.itciraos.cn/
 group: friends
 order: 29
-hidden: false
+hidden: true
+hiddenReason: "ERR_TLS_CERT_ALTNAME_INVALID"
+lastChecked: "2027-01-02"

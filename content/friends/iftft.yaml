@@ -2,4 +2,6 @@ name: iftft.com
 url: https://www.iftft.com/
 group: friends
 order: 28
-hidden: false
+hidden: true
+hiddenReason: "ECONNREFUSED"
+lastChecked: "2027-01-02"

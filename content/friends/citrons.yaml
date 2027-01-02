@@ -2,4 +2,6 @@ name: citrons
 url: https://blog.citrons.cc/
 group: friends
 order: 17
-hidden: false
+hidden: true
+hiddenReason: "HTTP 526"
+lastChecked: "2027-01-02"
